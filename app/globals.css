@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* ---------- Theme tokens (measured from the original compiled CSS) ---------- */
+@theme {
+  --color-vanilla: #fdfbef;
+  --color-pine-green: #2e3a26;
+  --color-golden: #a68150;
+  --color-sand: #f4f0db;
+  --color-cream: #fff4d6;
+  --color-cream-dark: #ccbf99;
+  --color-navy: #314759;
+  --color-green: #60735c;
+  --color-accent: #e7fd55;
+  --color-dark-grey: #3c3c3c;
+  --color-light-grey: #dcdcdc;
+
+  --font-sans: var(--font-workSans);
+  --font-editorialOld: var(--font-editorialOld);
+
+  --breakpoint-sm: 481px;
+  --breakpoint-md: 601px;
+  --breakpoint-lg: 1121px;
+  --breakpoint-xl: 1441px;
+  --breakpoint-2xl: 1601px;
+  --breakpoint-3xl: 1921px;
+}
+
+:root {
+  --background: #fdfbef;
+  --foreground: #2e3a26;
+}
+
+/* Fluid root size: the whole layout scales with the viewport width */
+html { font-size: 16px; }
+@media (max-width: 1920px) { html { font-size: 0.83vw; } }
+@media (max-width: 1440px) { html { font-size: 1.11vw; } }
+@media (max-width: 1120px) { html { font-size: 2.08vw; } }
+@media (max-width: 600px) { html { font-size: 4.1vw; } }
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body[data-menu-open] { overflow: hidden; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis::-webkit-scrollbar { display: none; }
+.lenis { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ---------- Typography utilities ---------- */
+@utility hero {
+  font-family: var(--font-editorialOld);
+  font-weight: 400;
+  font-size: 10rem;
+  line-height: 1;
+  @media (max-width: 1120px) { font-size: 5.375rem; }
+  @media (max-width: 600px) { font-size: 3rem; }
+}
+@utility huge {
+  font-family: var(--font-editorialOld);
+  font-weight: 300;
+  font-size: 20rem;
+  line-height: 1;
+}
+@utility heading-1 {
+  font-family: var(--font-editorialOld);
+  font-weight: 300;
+  font-size: 6.25rem;
+  line-height: 1;
+  @media (max-width: 1120px) { font-size: 4.75rem; }
+  @media (max-width: 600px) { font-size: 3.25rem; }
+}
+@utility heading-2 {
+  font-family: var(--font-editorialOld);
+  font-weight: 300;
+  font-size: 3.5rem;
+  line-height: 1.1em;
+  letter-spacing: 0.02em;
+  @media (max-width: 1120px) { font-size: 3rem; }
+  @media (max-width: 600px) { font-size: 2.5rem; }
+}
+@utility heading-3 {
+  font-family: var(--font-editorialOld);
+  font-weight: 300;
+  font-size: 2rem;
+  line-height: 1.1em;
+  @media (max-width: 600px) { font-size: 2.5rem; }
+}
+@utility paragraph {
+  font-family: var(--font-workSans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.2em;
+}
+@utility kicker {
+  font-family: var(--font-workSans);
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+@utility small {
+  font-family: var(--font-workSans);
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.3em;
+}
+@utility detail {
+  font-family: var(--font-workSans);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.3em;
+}
+@utility link {
+  font-family: var(--font-workSans);
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-underline-offset: 0.2em;
+  text-decoration-line: underline;
+}
+@utility menu {
+  font-family: var(--font-workSans);
+  font-weight: 400;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+@utility wrapper {
+  width: 100%;
+  max-width: calc(var(--spacing) * 470);
+  padding-inline: calc(var(--spacing) * 16);
+  margin-inline: auto;
+  @media (max-width: 1120px) { padding-inline: calc(var(--spacing) * 9); }
+  @media (max-width: 600px) { padding-inline: calc(var(--spacing) * 6); }
+}
+
+/* Horizontal section: pin-spacer takes the page background */
+.horizontal .pin-spacer { background: var(--background); }
