@@ -107,3 +107,27 @@ Known gaps / not verified against the original:
 * Tablet and mobile variants of ResidenceOptions / BusinessSpacesOptions / AmenitiesOptions and the tablet "Around" map are *adapted* from the desktop components (the original lazy-loads separate chunks that were not captured at desktop width) – they are not pixel-matched.
 * Awwwards badge, analytics, newsletter API, routing/page-transition and sub-pages are not implemented.
 * MorphSVG/ScrollTrigger timing was ported 1:1 from the bundle, but intermediate scrub frames were only spot-checked (stops at 12 %, 33 %, 50 %, 90 % of the intro).
+
+## 8. Stillform sections (stillform.homes) appended after "Installment plan"
+Cloned from "Not every space needs to be grand." through the "Step inside." tour (footer "Space, considered." excluded; Belgrade Arbor's own footer follows).
+* `components/stillform/ApTransition.tsx` – 160vh section overlapping the previous one by 50vh: two cloud layers rise (scrub .8), white mask-gradient wash, then the serif heading reveals char-by-char (`textReveal01`, masked chars `yPercent:110`, `expo.out`).
+* `components/stillform/ResidenceTwo.tsx` – pinned 500 % scroller: clip-path card grows to full-bleed (white→#EDE6D6), then a stepped paused timeline (`hidden/s0..s3` labels driven by pin progress via `tweenTo`) moves three image cards between hero/main/prev/next slots with text pieces rising, plus a counter column. Uses `gsap.matchMedia` for desktop vs mobile slot layouts.
+* `components/stillform/ResidenceTour.tsx` – pinned card expands to full-bleed, copy/CTA animate in, tap-hint pulse; CTA text-roll (`hoverReveal`). The original CTA routes to a separate `/tour` page (a three.js walkthrough, not part of the homepage) – here it is an inert anchor.
+* Fonts: Familjen Grotesk + Instrument Serif (self-hosted); the sections use `.still-scope`, which pins Tailwind's spacing/text tokens to px because this project's root font-size is fluid.
+* Verified at 1440×900: section heights identical to the original (1440 / 5400 / 1800 px) and visually matching at 17 scroll stops; at 375px heights identical (650 / 4872 / 1624).
+
+## 9. Mobile / tablet pass
+The original swaps components below 1121px, so those were captured at 375/900px and ported:
+* **What's around** (≤1120): flat map with tappable dots + keen-slider card carousel (`AroundTablet.tsx`).
+* **Residence / Business / Amenities options**: ≤600 image + bottom dropdown panel; 601–1120 full-bleed image with two floating cards (`OptionVariants.tsx`). The tablet *Amenities* layout was inferred from the Residence/Business tablet code (its chunk was not read).
+* Fonts moved to CSS `@font-face` with the original `unicode-range` subsets (accented characters now render in the brand font).
+* Verified: mobile section heights equal the original (Around 1041, options 838/838/853, Installment top 21 764); no horizontal overflow at 320–1120px; no console errors.
+
+## 10. Contact and About-the-investor pages, mapped into the site
+New routes: `/contact` and `/about-the-investor` (+ `POST /api/contact/[kind]`).
+* **Shell** – `SiteShell` (Lenis, header, cursor trail, green curtain page transition) now lives in `app/layout.tsx`; `NavLink` routes internal links through it (same-page anchors scroll smoothly, other routes play the original's `scaleY` curtain + `y:-50vh` transition). The home hero scrolls to `/#Section` after its loader. The contact page has no footer, like the original.
+* **Contact** (`components/pages/ContactPage.tsx`) – left cover with mouse-parallax image (`quickTo`, .05), tabs Request / Callback / Business (sliding connectors, grey theme + `bg-dark-grey` for Business), react-hook-form + zod validation with the original messages, call-time select, consents, thank-you state, `?tab=` deep link. Business tab hidden-child spacing matched so the section height equals the original (1144px).
+* **About** (`components/pages/AboutPage.tsx`) – hero parallax, two masked-image statements, desktop Projects (two pinned scrollers, 10×vh, wipe-width image swaps) and the tablet/mobile variant (dropdown panel), footer. Section tops/heights identical to the original at 1440 and 375.
+* **Mapping** – header/menu/footer: Home → `/`, Contact → `/contact`, About the investor → `/about-the-investor`, Residences/Business/Retail/Location/Amenities → `/#Section`; Inquire and the residence "Submit a request" CTAs → `/contact`; About hero CTA → `/contact?tab=business`. "3D Experience" stays inert (page not cloned).
+* **Not wired**: delivery of enquiries (the API route validates and returns `{ok:true}` with a TODO for CRM/e-mail), `/privacy-policy`, Serbian locale.
+* Fix found while testing: drei `<Html>` map markers threw on route change, so the map is unmounted one tick before navigation (`site:leave` event).

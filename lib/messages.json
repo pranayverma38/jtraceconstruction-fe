@@ -242,5 +242,142 @@
    "phase5": "Technical acceptance",
    "cta": "Building permit"
   }
+ },
+ "Contact": {
+  "title": "Submit",
+  "request": "a request",
+  "description": "For more information regarding available properties at Belgrade Arbor, please fill out the form and we will contact you shortly.",
+  "tabs": {
+   "request": "Request",
+   "callback": "Callback",
+   "business": "Business"
+  },
+  "formFields": {
+   "firstName": {
+    "label": "First name",
+    "error": "First name is required"
+   },
+   "lastName": {
+    "label": "Last name",
+    "error": "Last name is required"
+   },
+   "fullName": {
+    "label": "Full name",
+    "error": "Full name is required"
+   },
+   "companyName": {
+    "label": "Company name",
+    "error": "Company name is required"
+   },
+   "email": {
+    "label": "Email",
+    "errorInvalid": "Invalid email address",
+    "error": "Email is required"
+   },
+   "phone": {
+    "label": "Phone",
+    "error": "Phone is required"
+   },
+   "time": {
+    "label": "Call Time",
+    "error": "Please select a time"
+   },
+   "whatsappConsent": {
+    "error": "Data protection notice must be accepted",
+    "label": "I want to receive notifications via WhatsApp and Viber"
+   },
+   "privacyConsent": {
+    "error": "Privacy notice must be accepted",
+    "label": "I have read and understand the <privacyLink>privacy policy</privacyLink>"
+   },
+   "marketingConsent": {
+    "error": "Marketing notice must be accepted",
+    "label": "I want to be informed about other projects of companies operating within Perose Property Group"
+   },
+   "submitRequest": "Submit a request",
+   "submitCallback": "Submit for a callback",
+   "submitting": "Submitting…",
+   "submitError": "Something went wrong. Please try again.",
+   "contactParagraph": "For direct inquiries, our team is available at"
+  },
+  "thankYou": {
+   "title": "Thank you for",
+   "reachingOut": "reaching out to us.",
+   "contactSoon": "We will contact you soon!",
+   "closePage": "Close page"
+  }
+ },
+ "AboutInvestor": {
+  "Hero": {
+   "heading": "ABOUT THE INVESTOR",
+   "tag": "Perose Property Group",
+   "paragraph": "Perose Property Group is a holding company specializing in the development, investment, and management of residential and commercial real estate projects across Serbia. Our portfolio includes developments such as AD Residence Zemun, Old City Residence and Harmony Homes in Kragujevac.",
+   "cta": "Contact us"
+  },
+  "Static1": {
+   "heading": "Each of our projects is defined by contemporary architecture, high construction standards, and carefully selected locations that provide long-term value for both owners and occupants.",
+   "paragraph": "Our mission is to create lasting value through innovative and sustainable developments that enhance urban environments and improve quality of life."
+  },
+  "Projects": {
+   "projects": [
+    {
+     "name": "Belgrade Arbor",
+     "location": "BELGRADE",
+     "image": "/about-the-investor/slide1.webp",
+     "descriptions": [
+      "Belgrade Arbor is one of our flagship projects and reflects our philosophy that every square meter should contribute to functionality, quality, and long-term value. Through a consistent approach to design, the careful selection of partners, and a strong commitment to detail, we are creating a modern mixed-use complex that meets the demands of contemporary living and working while contributing to the evolving urban identity of Belgrade."
+     ]
+    },
+    {
+     "name": "AD Residence",
+     "location": "BELGRADE",
+     "image": "/about-the-investor/slide6.webp",
+     "descriptions": [
+      "AD Residence is a modern residential and commercial complex, located in a tranquil part of Zemun, designed to combine quality construction, functional design, and everyday comfort. The project consists of two buildings offering a diverse selection of residential units and business premises, along with a spacious three-level underground garage. Thanks to its carefully chosen location, proximity to the Danube, and excellent connectivity to the rest of the city, AD Residence is an ideal choice for those seeking a modern home in a peaceful setting without giving up any advantages of urban living."
+     ]
+    },
+    {
+     "name": "Harmony Homes",
+     "location": "Kragujevac",
+     "image": "/about-the-investor/slide2.webp",
+     "descriptions": [
+      "Harmony Homes is a modern residential complex in Kragujevac, located between Gavrila Principa and Daničićeva streets. The development consists of two buildings featuring 86 apartments, a commercial unit, and dedicated green spaces designed for family-oriented living.",
+      "To ensure convenience for residents and visitors, the project includes extensive parking facilities, featuring a secure underground garage and accessible parking spaces. With its contemporary architecture and practical layouts, Harmony Homes balances urban functionality with high-quality, modern comfort."
+     ]
+    },
+    {
+     "name": "Stari Mlin",
+     "location": "Kragujevac",
+     "image": "/about-the-investor/slide4.webp",
+     "descriptions": [
+      "Developed by Perose Real Estate at Dr Jovana Ristića 170 in Kragujevac, Stari Mlin is a contemporary mixed-use complex built on the historic site of the city's former mill. The development currently features two buildings under construction with 34 apartments, two commercial spaces, and 42 parking spots. A planned third building, currently in the design phase, will add an underground garage and 12 more residential units.",
+      "Scheduled for completion in late 2027, the project blends local heritage with modern architecture to deliver high-quality urban living and long-term value."
+     ]
+    },
+    {
+     "name": "Old City Residence",
+     "location": "Kragujevac",
+     "image": "/about-the-investor/slide3.webp",
+     "descriptions": [
+      "Old City Residence is a landmark mixed-use development planned for a prime location in Kragujevac. Scheduled to break ground in late 2026, the project combines modern architecture with long-term value, creating a vibrant environment for contemporary lifestyles and businesses.",
+      "The development will feature 169 residential units, multiple commercial spaces, and 222 garage parking spaces distributed across two underground levels to ensure maximum convenience for future residents and visitors."
+     ]
+    },
+    {
+     "name": "Red Cross Center",
+     "location": "Kragujevac",
+     "image": "/about-the-investor/slide5.webp",
+     "descriptions": [
+      "Developed in cooperation with the City Red Cross Organization, the new Red Cross Center in Kragujevac replaces outdated facilities with a modern, functional space. Located at Vojvode Putnika 4 and Luja Pastera Street, the 1,198 m² fully accessible development includes the reconstruction and expansion of the existing building.",
+      "The new hub will feature modern offices, a public kitchen, spaces for humanitarian programs, and dedicated areas for volunteer training, strengthening the organization's capacity to serve the local community."
+     ]
+    }
+   ]
+  },
+  "Static2": {
+   "heading": "At Perose Property Group, we believe that successful developments are built on a foundation of quality, responsibility, and long-term vision.",
+   "description": "Through every residential, commercial, and mixed-use project we undertake, our goal is to create spaces that deliver lasting value, enhance urban environments, and improve the everyday lives of the people who use them.",
+   "description2": "As we continue to grow, we remain committed to the same principles that define our work today - thoughtful planning, high construction standards, sustainable development, and attention to detail. Looking ahead, we will continue to invest in innovative projects that contribute to the future of Serbia's cities while building communities designed for generations to come."
+  }
  }
 }

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useScope } from "@/lib/useScope";
 import { M } from "@/lib/messages";
 import { SplitReveal } from "./SplitReveal";
-import { useLenis } from "./SmoothScroll";
+import { NavLink } from "./NavLink";
 
 const labelCls = "small mb-2 block text-golden uppercase";
 const inputCls = "paragraph border-pine-green text-pine-green placeholder:text-pine-green focus:border-green w-full border-0 border-b bg-transparent pb-1 outline-none transition-colors";
@@ -13,33 +13,26 @@ const SOCIALS = [
   { href: "https://www.facebook.com/belgradearbor/", label: "Facebook" },
 ];
 const NAV = [
-  { key: "home", href: "#" },
+  { key: "home", href: "/" },
   { key: "3d", href: "#" },
-  { key: "residences", href: "#ResidenceOptions" },
-  { key: "business", href: "#BusinessSpaces" },
-  { key: "retailSpaces", href: "#BusinessSpacesOptions" },
-  { key: "location", href: "#Around" },
-  { key: "amenities", href: "#Amenities" },
-  { key: "contact", href: "#footer" },
-  { key: "about", href: "#" },
+  { key: "residences", href: "/#ResidenceOptions" },
+  { key: "business", href: "/#BusinessSpaces" },
+  { key: "retailSpaces", href: "/#BusinessSpacesOptions" },
+  { key: "location", href: "/#Around" },
+  { key: "amenities", href: "/#Amenities" },
+  { key: "contact", href: "/contact" },
+  { key: "about", href: "/about-the-investor" },
 ] as const;
 
 export function Footer() {
   const f = M.Footer;
   const links = M.Header.links;
-  const lenisRef = useLenis();
   const [consent, setConsent] = useState(false);
 
   const ref = useScope<HTMLElement>((g) => {
     g.from(".fadeElement", { opacity: 0, y: "2rem", x: "-2rem", duration: 1, stagger: 0.1, scrollTrigger: { trigger: ".wrapper" } });
     g.to(".front", { y: "10rem", scrollTrigger: { trigger: ".scroller", start: "top bottom", end: "bottom bottom", scrub: true } });
   });
-
-  const go = (e: React.MouseEvent, href: string) => {
-    e.preventDefault();
-    const target = href === "#" ? 0 : (document.querySelector(href) as HTMLElement | null);
-    if (target !== null) lenisRef.current?.scrollTo(target as number | HTMLElement, { duration: 2 });
-  };
 
   return (
     <footer ref={ref} id="footer" className="to-vanilla relative bg-linear-to-t from-[#8AB6D2]">
@@ -86,11 +79,11 @@ export function Footer() {
             <ul className="space-y-3">
               {NAV.map((l) => (
                 <li key={l.key} className="fadeElement max-md:text-center">
-                  <a href={l.href} onClick={(e) => go(e, l.href)} className="hover:text-green paragraph font-normal uppercase transition">{links[l.key]}</a>
+                  <NavLink href={l.href} className="hover:text-green paragraph font-normal uppercase transition">{links[l.key]}</NavLink>
                 </li>
               ))}
             </ul>
-            <a href="#" onClick={(e) => e.preventDefault()} className="paragraph fadeElement hover:text-green transition mt-10 inline-block font-normal max-md:mt-4">{f.privacyPolicy}</a>
+            <NavLink href="#" className="paragraph fadeElement hover:text-green mt-10 inline-block font-normal max-md:mt-4">{f.privacyPolicy}</NavLink>
           </div>
           <div className="w-1/12 max-lg:w-1/6 max-md:w-full">
             <ul className="space-y-3 max-md:flex max-md:flex-col max-md:items-center">

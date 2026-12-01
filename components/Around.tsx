@@ -5,11 +5,18 @@ import { useScope } from "@/lib/useScope";
 import { Home } from "@/lib/messages";
 import { Icon } from "./Icon";
 import { SplitReveal } from "./SplitReveal";
+import { AroundTablet } from "./AroundTablet";
 
 const AroundMap = dynamic(() => import("./AroundMap"), { ssr: false });
 
 function MapStage({ hoveredIndex, onHoverChange, className = "" }: { hoveredIndex: number | null; onHoverChange: (i: number | null) => void; className?: string }) {
   const [wide, setWide] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    const leave = () => setLeaving(true);
+    window.addEventListener("site:leave", leave);
+    return () => window.removeEventListener("site:leave", leave);
+  }, []);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1121px)");
     const h = () => setWide(mq.matches);
@@ -29,7 +36,7 @@ function MapStage({ hoveredIndex, onHoverChange, className = "" }: { hoveredInde
         </defs>
       </svg>
       <div className="absolute inset-0" style={{ mask: "url(#feathered-mask)", WebkitMask: "url(#feathered-mask)" }}>
-        {wide && <AroundMap hoveredIndex={hoveredIndex} onHoverChange={onHoverChange} />}
+        {wide && !leaving && <AroundMap hoveredIndex={hoveredIndex} onHoverChange={onHoverChange} />}
       </div>
     </div>
   );
@@ -95,20 +102,7 @@ export function Around() {
           </div>
         </div>
         <MapStage hoveredIndex={active} onHoverChange={onHover} className="reveal-image max-lg:hidden" />
-        {/* tablet / mobile: static map + location cards */}
-        <div className="wrapper hidden max-lg:block">
-          <SplitReveal as="p" className="kicker mb-8 uppercase">{t.whatsAround}</SplitReveal>
-          <img src="/home/around/map-t.webp" alt="Map tablet" className="mb-10 w-full" />
-          <div className="grid grid-cols-2 gap-8 max-md:grid-cols-1">
-            {t.locations.map((l) => (
-              <div key={l.name}>
-                <img src={l.image} alt={l.name} className="mb-4 aspect-[1.44/1] w-full rounded-[1.25rem] object-cover" />
-                <p className="heading-2 text-golden">{l.name}</p>
-                <p className="paragraph mt-2">{[l.carDistance, l.walkDistance].filter(Boolean).join(" · ")}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <AroundTablet />
       </div>
     </section>
   );

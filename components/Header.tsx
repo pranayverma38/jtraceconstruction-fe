@@ -6,17 +6,18 @@ import { Icon } from "./Icon";
 import { Button } from "./Button";
 import { useMenu } from "./MenuContext";
 import { useLenis } from "./SmoothScroll";
+import { NavLink } from "./NavLink";
 
 const LINKS = [
-  { key: "home", href: "#" },
+  { key: "home", href: "/" },
   { key: "3d", href: "#" },
-  { key: "residences", href: "#ResidenceOptions" },
-  { key: "business", href: "#BusinessSpaces" },
-  { key: "retailSpaces", href: "#BusinessSpacesOptions" },
-  { key: "location", href: "#Around" },
-  { key: "amenities", href: "#Amenities" },
-  { key: "contact", href: "#footer" },
-  { key: "about", href: "#" },
+  { key: "residences", href: "/#ResidenceOptions" },
+  { key: "business", href: "/#BusinessSpaces" },
+  { key: "retailSpaces", href: "/#BusinessSpacesOptions" },
+  { key: "location", href: "/#Around" },
+  { key: "amenities", href: "/#Amenities" },
+  { key: "contact", href: "/contact" },
+  { key: "about", href: "/about-the-investor" },
 ] as const;
 
 export function Header() {
@@ -78,19 +79,6 @@ export function Header() {
     return () => { stop = true; lenis?.off("scroll", onScroll); };
   }, [isMenuOpen, lenisRef]);
 
-  const goTo = (e: React.MouseEvent, href: string) => {
-    if (href.startsWith("#") && href.length > 1) {
-      e.preventDefault();
-      const el = document.querySelector(href);
-      if (el) lenisRef.current?.scrollTo(el as HTMLElement, { duration: 2 });
-      closeMenu();
-    } else if (href === "#") {
-      e.preventDefault();
-      if (href === "#") lenisRef.current?.scrollTo(0, { duration: 2 });
-      closeMenu();
-    }
-  };
-
   return (
     <div
       className={cn(
@@ -122,50 +110,49 @@ export function Header() {
               <span className="max-md:hidden">{h.menu}</span>
             </button>
           </div>
-          <a href="#" onClick={(e) => goTo(e, "#")} className="relative z-10">
+          <NavLink href="/" className="relative z-10">
             <Icon name="logo_symbol" className={cn("text-golden h-9 w-9 transition-all max-md:absolute max-md:top-1/2 max-md:left-0 max-md:-translate-y-1/2", isMenuOpen && "max-md:opacity-0")} />
             <Icon name="logotype" className={cn("text-golden hidden opacity-0 transition-all max-md:block", isMenuOpen ? "h-12 w-25 max-md:opacity-100" : "h-9 w-9")} />
-          </a>
+          </NavLink>
           <div className="relative z-10 flex flex-1 justify-end max-md:hidden">
-            <a href="#footer" onClick={(e) => goTo(e, "#footer")}>
+            <NavLink href="/contact">
               <Button variant="darkOutline" className="text-sand h-10 min-w-0" spanClassName="gap-4">
                 {h.cta}
                 <Icon name="arrow_right" className="text-green h-2.25 w-6" />
               </Button>
-            </a>
+            </NavLink>
           </div>
         </div>
 
         {/* expanding menu */}
         <div className={cn("grid grid-cols-1 transition-all max-md:h-9/10 max-md:flex-1", isMenuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr] max-md:grid-rows-[1fr]")}>
           <div className="flex h-full flex-col items-center justify-start overflow-hidden transition-all duration-500 max-md:justify-between max-md:gap-5">
-            <a href="#" onClick={(e) => goTo(e, "#")} className="flex-1 max-md:hidden">
+            <NavLink href="/" className="flex-1 max-md:hidden">
               <Icon name="logotype" className={cn("text-golden mx-auto mt-12 h-20 w-40 max-w-none shrink-0 transition-all max-xl:h-14", isMenuOpen ? "opacity-100 delay-500" : "opacity-0")} />
-            </a>
+            </NavLink>
             <nav className="mt-12 flex flex-col max-md:mt-10">
               {LINKS.map((l, i) => (
-                <a
+                <NavLink
                   key={l.key}
                   href={l.href}
-                  onClick={(e) => goTo(e, l.href)}
                   style={{ transitionDelay: isMenuOpen ? `${(i + 1) * 70}ms` : "0ms" }}
                   className={cn("group heading-3 relative w-full overflow-hidden text-center transition max-md:text-[2rem]", isMenuOpen ? "opacity-100" : "opacity-0")}
                 >
                   <span className="text-cream-dark block translate-y-0 py-1 leading-tight transition group-hover:-translate-y-full">{h.links[l.key]}</span>
                   <span className="text-accent absolute top-1/2 left-0 block w-full translate-y-full py-1 text-center italic transition group-hover:-translate-y-1/2">{h.links[l.key]}</span>
-                </a>
+                </NavLink>
               ))}
             </nav>
             <div className="mt-8 flex gap-4 uppercase">
               <span className="text-cream-dark">ENG</span>
               <span className="text-green">SRB</span>
             </div>
-            <a href="#footer" onClick={(e) => goTo(e, "#footer")} className="button mt-15 hidden w-full max-md:mt-0 max-md:inline-block max-md:px-4">
+            <NavLink href="/contact" className="button mt-15 hidden w-full max-md:mt-0 max-md:inline-block max-md:px-4">
               <Button variant="darkOutline" className="w-full">
                 {h.cta}
                 <Icon name="arrow_right" className="text-green h-2.25 w-6" />
               </Button>
-            </a>
+            </NavLink>
           </div>
         </div>
       </div>

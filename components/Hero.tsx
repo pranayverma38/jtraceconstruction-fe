@@ -36,6 +36,10 @@ export function Hero({ src = "/home/hero.mp4", mobileSrc = "/home/hero-m.webm" }
               setLoading(false);
               v.play().catch(() => {});
               lenisRef.current?.start();
+              // arriving from another page via "/#Section": jump to that section once the loader is gone
+              const hash = window.location.hash;
+              const target = hash ? document.querySelector(hash) : null;
+              if (target) requestAnimationFrame(() => lenisRef.current?.scrollTo(target as HTMLElement, { immediate: true, force: true }));
             },
           });
         },
