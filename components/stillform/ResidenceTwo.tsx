@@ -8,23 +8,23 @@ const SEP = " · ";
 const APARTMENT = [
   {
     image: { src: "/stillform/images/apartment-living.webp", alt: "Sunlit living area with a linen sofa and oak floor", position: "50% 50%" },
-    eyebrow: "The living area",
+    eyebrow: "",
     lines: ["Everything", "within reach."],
     copy: "A considered space for everyday living. Thoughtfully arranged rooms, warm materials, and the essentials for a comfortable stay.",
-    details: ["Two bedrooms", "Living area", "Kitchen", "Bathroom"].join(SEP),
+    details: "",
   },
   {
     image: { src: "/stillform/images/apartment-bedroom.webp", alt: "Bedroom with a deep red headboard and a window onto the trees", position: "50% 50%" },
-    eyebrow: "The bedroom",
+    eyebrow: "",
     lines: ["Slow mornings,", "softly lit."],
     copy: "Warm linen, deep tones, and a window onto the trees. A room that asks nothing of you but rest.",
-    details: ["Garden view", "Natural textiles"].join(SEP),
+    details: "",
   },
   {
     image: { src: "/stillform/images/apartment-bedroom-2.webp", alt: "Second bedroom with sheer curtains and an olive tree", position: "45% 50%" },
-    eyebrow: "The second room",
+    eyebrow: "",
     lines: ["Room for", "one more."],
-    copy: "A second bedroom kept just as considered, with filtered light, woven textures and a quiet corner of green.",
+    copy: "A second bedroom kept just as considered, with a quiet corner of green.",
     details: ["Filtered light", "Woven textures"].join(SEP),
   },
 ];
@@ -184,10 +184,12 @@ export function ResidenceTwo() {
           </div>
           <div className="absolute bottom-[16%] left-[6%] right-[6%] top-[56%] desk:bottom-[24%] desk:left-[74%] desk:right-[3%] desk:top-[18%] landscape-short:bottom-[14%] landscape-short:left-[73%] landscape-short:right-[3%] landscape-short:top-[12%]">
             {APARTMENT.map((a) => (
-              <div key={a.eyebrow} className="ap-text absolute inset-0 flex flex-col justify-center gap-3 desk:gap-5 landscape-short:gap-2">
-                <Mask>
-                  <p className="ap-piece text-[10px] uppercase tracking-[0.2em]">{a.eyebrow}</p>
-                </Mask>
+              <div key={a.image.src} className="ap-text absolute inset-0 flex flex-col justify-center gap-3 desk:gap-5 landscape-short:gap-2">
+                {a.eyebrow ? (
+                  <Mask>
+                    <p className="ap-piece text-[10px] uppercase tracking-[0.2em]">{a.eyebrow}</p>
+                  </Mask>
+                ) : null}
                 <h2 className="font-still-sans text-[clamp(28px,6.5vw,44px)] leading-[0.98] tracking-[-0.04em] desk:text-[2.8vw] landscape-short:text-[2.8vw]">
                   {a.lines.map((l) => (
                     <Mask key={l}>
@@ -198,9 +200,11 @@ export function ResidenceTwo() {
                 <Mask>
                   <p className="ap-piece max-w-[384px] text-xs leading-[1.5] tracking-[-0.01em] tab:text-sm landscape-short:text-[11px] landscape-short:leading-[1.4]">{a.copy}</p>
                 </Mask>
-                <Mask>
-                  <p className="ap-piece text-[10px] uppercase leading-[1.6] tracking-[0.16em] opacity-70 landscape-short:text-[9px]">{a.details}</p>
-                </Mask>
+                {a.details ? (
+                  <Mask>
+                    <p className="ap-piece text-[10px] uppercase leading-[1.6] tracking-[0.16em] opacity-70 landscape-short:text-[9px]">{a.details}</p>
+                  </Mask>
+                ) : null}
               </div>
             ))}
           </div>

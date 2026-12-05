@@ -88,7 +88,6 @@ export function ApTransition() {
       </div>
       <div className="sticky top-0 z-40 flex h-[100svh] w-full items-center justify-center px-6 desk:h-screen">
         <div className="ap-transition-copy flex flex-col items-center text-center opacity-0">
-          <p className="mb-4 text-[10px] uppercase tracking-[0.24em] desk:mb-5 desk:text-xs">Residence 02</p>
           <h2
             data-reveal-01=""
             data-reveal-local=""
