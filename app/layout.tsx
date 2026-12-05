@@ -3,7 +3,7 @@ import "./globals.css";
 import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
-  title: "Belgrade Arbor | Residential & Business Complex in New Belgrade",
+  title: "JTrace Construction",
   description: "Premium apartments and business spaces in New Belgrade.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };

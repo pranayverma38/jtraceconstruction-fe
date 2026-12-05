@@ -5,6 +5,7 @@ import { useScope } from "@/lib/useScope";
 import { cn } from "@/lib/cn";
 import { M } from "@/lib/messages";
 import { Button } from "@/components/Button";
+import { ContactDetails } from "@/components/ContactDetails";
 import { Icon } from "@/components/Icon";
 import { NavLink } from "@/components/NavLink";
 import { SplitReveal } from "@/components/SplitReveal";
@@ -384,6 +385,22 @@ function ProjectsTablet() {
   );
 }
 
+function ContactSection() {
+  return (
+    <section className="bg-sand py-20 max-md:py-12">
+      <div className="wrapper flex items-start justify-between gap-10 max-lg:flex-col">
+        <div className="max-w-3xl">
+          <p className="kicker text-golden uppercase">Contact</p>
+          <h2 className="heading-2 text-pine-green mt-4 max-md:text-[2.25rem]">Reach out to JTrace Construction.</h2>
+        </div>
+        <div className="w-1/3 max-lg:w-full">
+          <ContactDetails labelClassName="text-golden" valueClassName="text-pine-green" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function AboutPage() {
   return (
     <>
@@ -393,6 +410,7 @@ export function AboutPage() {
         <ProjectsDesktop />
         <ProjectsTablet />
         <Static2 />
+        <ContactSection />
       </div>
       <Footer />
     </>

@@ -8,6 +8,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 import { M } from "@/lib/messages";
 import { Button } from "@/components/Button";
+import { ContactDetails } from "@/components/ContactDetails";
 import { Icon } from "@/components/Icon";
 import { NavLink } from "@/components/NavLink";
 import { SplitReveal } from "@/components/SplitReveal";
@@ -150,11 +151,13 @@ function SubmitBlock({ theme, submitting, label, rootError }: { theme: Theme; su
       <Button type="submit" variant="darkFill" className="max-md:w-full" disabled={submitting}>
         {submitting ? F.submitting : label} <Icon name="arrow_right" className="h-2.25 w-6" />
       </Button>
-      <div className="mt-6 flex flex-row items-center gap-2 max-md:flex-col max-md:items-start max-md:gap-1">
-        <div className={cn("small", T[theme].note)}>{F.contactParagraph}</div>
-        <div>
-          <a href="tel:+38169684444" className="text-golden detail">+381 69 68 44 44</a>
-        </div>
+      <div className="mt-6 border-t border-current/20 pt-6">
+        <div className={cn("small mb-4", T[theme].note)}>{F.contactParagraph}</div>
+        <ContactDetails
+          className="grid gap-4"
+          labelClassName={theme === "green" ? "text-golden" : "text-grey"}
+          valueClassName={theme === "green" ? "text-golden" : "text-light-grey"}
+        />
       </div>
     </>
   );
@@ -394,11 +397,11 @@ export function ContactPage() {
   const [business, setBusiness] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   return (
-    <section className={cn("flex min-h-screen transition max-lg:flex-col", business ? "bg-dark-grey" : "bg-pine-green")}>
-      <div className="w-1/2 max-xl:w-[55%] max-lg:w-full">
+    <section className={cn("flex min-h-screen transition lg:h-screen lg:overflow-hidden max-lg:flex-col", business ? "bg-dark-grey" : "bg-pine-green")}>
+      <div className="w-1/2 lg:h-screen max-xl:w-[55%] max-lg:w-full">
         <Cover isSubmitted={submitted} />
       </div>
-      <div className="w-1/2 pt-40 transition max-xl:w-[45%] max-lg:w-full max-lg:pt-0">
+      <div data-lenis-prevent className="w-1/2 pt-40 transition lg:h-screen lg:overflow-y-auto lg:overscroll-contain max-xl:w-[45%] max-lg:w-full max-lg:pt-0">
         <div className="flex max-w-219 items-stretch gap-5 max-lg:max-w-full max-md:px-6">
           <div className="w-1/6 max-xl:hidden" />
           <div className={cn("w-2/3 max-xl:w-full max-xl:px-17 max-lg:w-5/6 max-lg:px-10 max-md:w-full max-md:px-0", submitted && "max-lg:w-full")}>

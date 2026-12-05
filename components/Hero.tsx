@@ -4,9 +4,10 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { Icon } from "./Icon";
 import { useLenis } from "./SmoothScroll";
 
-/** Loader (0→100 % over 2 s) → hero video plays → "BELGRADE ARBOR" types in when the video ends. */
-export function Hero({ src = "/home/hero.mp4", mobileSrc = "/home/hero-m.webm" }) {
+/** Loader (0→100 % over 2 s) → hero video plays → "JTRACE CONSTRUCTION" types in when the video ends. */
+export function Hero({ src = "/home/hero2.mp4", mobileSrc = "/home/hero2.mp4" }) {
   const video = useRef<HTMLVideoElement>(null);
+  const shadow = useRef<HTMLDivElement>(null);
   const textWrap = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -53,13 +54,19 @@ export function Hero({ src = "/home/hero.mp4", mobileSrc = "/home/hero-m.webm" }
     gsap.set(split.chars, { opacity: 0, y: "2rem" });
     gsap
       .timeline()
-      .to(textWrap.current, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0)
-      .to(split.chars, { opacity: 1, y: 0, duration: 0.9, stagger: 0.05, ease: "power2.out" }, 0);
+      .to(shadow.current, { opacity: 1, duration: 1.6, ease: "power2.inOut" }, 0)
+      .to(textWrap.current, { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.85)
+      .to(split.chars, { opacity: 1, y: 0, duration: 1, stagger: 0.05, ease: "power2.out" }, 1);
   };
 
   return (
     <div ref={root} className="relative h-svh">
       <video ref={video} muted playsInline preload="none" onEnded={onEnded} className="block h-full w-full object-cover" />
+      <div
+        ref={shadow}
+        className="pointer-events-none absolute inset-0 opacity-0"
+        style={{ background: "linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.42) 45%, rgba(0, 0, 0, 0.12) 100%)" }}
+      />
       {loading && (
         <div className="loader text-golden bg-vanilla fixed inset-0 z-1000 flex flex-col items-center justify-center gap-10">
           <Icon name="logo_symbol" className="text-golden h-20 w-20" />
@@ -69,9 +76,10 @@ export function Hero({ src = "/home/hero.mp4", mobileSrc = "/home/hero-m.webm" }
           <p className="heading-3 mt-4">{Math.round(pct)}%</p>
         </div>
       )}
-      <div ref={textWrap} className="absolute inset-0 flex items-end justify-center bg-transparent py-20 opacity-0 max-md:py-10">
-        <h1 ref={title} className="heading huge text-sand text-center text-[10.5vw] font-normal uppercase max-md:text-[17vw]">
-          Belgrade Arbor
+      <div ref={textWrap} className="absolute inset-0 z-10 flex items-end justify-center bg-transparent px-4 py-20 opacity-0 md:px-10 lg:px-14 max-md:py-10">
+        <h1 ref={title} className="heading huge text-sand text-center text-[7.8vw] leading-[0.92] font-normal uppercase whitespace-nowrap max-md:text-[12vw] max-md:leading-[0.95] max-md:whitespace-normal">
+          <span className="block whitespace-nowrap md:inline">JTRACE</span>
+          <span className="block whitespace-nowrap md:inline md:ml-[0.28em]">Construction</span>
         </h1>
       </div>
     </div>

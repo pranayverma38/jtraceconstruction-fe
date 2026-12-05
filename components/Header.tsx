@@ -10,7 +10,6 @@ import { NavLink } from "./NavLink";
 
 const LINKS = [
   { key: "home", href: "/" },
-  { key: "3d", href: "#" },
   { key: "residences", href: "/#ResidenceOptions" },
   { key: "business", href: "/#BusinessSpaces" },
   { key: "retailSpaces", href: "/#BusinessSpacesOptions" },

@@ -4,14 +4,10 @@ import { useScope } from "@/lib/useScope";
 import { M } from "@/lib/messages";
 import { SplitReveal } from "./SplitReveal";
 import { NavLink } from "./NavLink";
+import { ContactDetails } from "./ContactDetails";
 
 const labelCls = "small mb-2 block text-golden uppercase";
 const inputCls = "paragraph border-pine-green text-pine-green placeholder:text-pine-green focus:border-green w-full border-0 border-b bg-transparent pb-1 outline-none transition-colors";
-const SOCIALS = [
-  { href: "https://www.instagram.com/belgradearbor/", label: "Instagram" },
-  { href: "https://www.linkedin.com/company/belgrade-arbor", label: "Linkedin" },
-  { href: "https://www.facebook.com/belgradearbor/", label: "Facebook" },
-];
 const NAV = [
   { key: "home", href: "/" },
   { key: "3d", href: "#" },
@@ -85,23 +81,14 @@ export function Footer() {
             </ul>
             <NavLink href="#" className="paragraph fadeElement hover:text-green mt-10 inline-block font-normal max-md:mt-4">{f.privacyPolicy}</NavLink>
           </div>
-          <div className="w-1/12 max-lg:w-1/6 max-md:w-full">
-            <ul className="space-y-3 max-md:flex max-md:flex-col max-md:items-center">
-              {SOCIALS.map((s) => (
-                <li key={s.label} className="fadeElement">
-                  <a target="_blank" rel="noopener noreferrer" className="hover:text-green text-golden paragraph font-normal transition" href={s.href}>{s.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
           <div className="w-1/12 max-2xl:hidden" />
-          <div className="w-1/4 max-lg:w-5/12 max-md:w-full">
+          <div className="w-1/3 max-lg:w-5/12 max-md:w-full">
             <SplitReveal as="p" type="paragraph" className="small">{f.disclaimer}</SplitReveal>
             <div className="mt-6 flex flex-col max-sm:w-2/3">
               <SplitReveal as="span">{f.contact}</SplitReveal>
-              <SplitReveal>
-                <a href="tel:+38169684444" className="text-golden detail">+381 69 68 44 44</a>
-              </SplitReveal>
+              <div className="mt-4">
+                <ContactDetails labelClassName="text-golden" valueClassName="text-golden" />
+              </div>
             </div>
           </div>
         </div>

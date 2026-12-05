@@ -2,8 +2,6 @@
 import { gsap, ScrollTrigger, MorphSVGPlugin } from "@/lib/gsap";
 import { useScope } from "@/lib/useScope";
 import { Home } from "@/lib/messages";
-import { Icon } from "./Icon";
-import { Button } from "./Button";
 
 void MorphSVGPlugin;
 
@@ -65,11 +63,6 @@ function Screen1() {
         <div className="w-5/12 space-y-10 max-xl:w-1/2 max-lg:w-full">
           <p className="kicker preheading1 text-accent uppercase">{t.tag}</p>
           <h2 className="heading-2 heading1">{t.heading}</h2>
-          <div className="button1Wrap mt-20 max-xl:mt-10">
-            <a href="#">
-              <Button variant="darkOutline">{t.cta} <Icon name="cube" className="h-8 w-8" /></Button>
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -82,11 +75,6 @@ function Screen2() {
       <div className="wrapper max flex justify-end">
         <div className="w-1/2 pt-15 max-lg:w-full max-lg:pt-[40vh]">
           <h2 className="heading-2 heading2">{t.heading}</h2>
-          <div className="button2Wrap mt-30 max-xl:mt-20 max-lg:mt-10">
-            <a href="#">
-              <Button variant="darkOutline">{t.cta} <Icon name="cube" className="h-8 w-8" /></Button>
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -117,7 +105,7 @@ function IntroDesktop() {
       heading3: new Split(".heading3", { type: "chars, words" }),
       paragraph1: new Split(".paragraph1", { type: "words" }),
     };
-    g.set([sp.preheading1.chars, sp.heading1.words, sp.heading2.words, sp.heading3.chars, sp.paragraph1.words, ".button1Wrap", ".button2Wrap", ".link"], HIDE);
+    g.set([sp.preheading1.chars, sp.heading1.words, sp.heading2.words, sp.heading3.chars, sp.paragraph1.words, ".link"], HIDE);
     g.set(".morphWrapper", { scale: 1.1, filter: "blur(4px)", opacity: 0 });
     g.set([".screen1", ".screen2", ".screen3"], { pointerEvents: "none" });
     g.set(".progress-num-1", { y: 0, opacity: 1, filter: "blur(0px)" });
@@ -150,8 +138,8 @@ function IntroDesktop() {
       .set(".screen2", { pointerEvents: "none" })
       .set(".screen3", { pointerEvents: "auto" });
 
-    const tl1 = g.timeline({ paused: true }).to(sp.preheading1.chars, { ...SHOW, duration: 0.7, stagger: 0.1 }, 0).to(sp.heading1.words, { ...SHOW, duration: 0.7, stagger: 0.05 }, 0).to(".button1Wrap", { ...SHOW, duration: 0.7 }, 0);
-    const tl2 = g.timeline({ paused: true }).to(sp.heading2.words, { ...SHOW, duration: 0.7, stagger: 0.05 }, 0).to(".button2Wrap", { ...SHOW, duration: 0.7 }, 0);
+    const tl1 = g.timeline({ paused: true }).to(sp.preheading1.chars, { ...SHOW, duration: 0.7, stagger: 0.1 }, 0).to(sp.heading1.words, { ...SHOW, duration: 0.7, stagger: 0.05 }, 0);
+    const tl2 = g.timeline({ paused: true }).to(sp.heading2.words, { ...SHOW, duration: 0.7, stagger: 0.05 }, 0);
     const tl3 = g.timeline({ paused: true }).to(sp.heading3.chars, { ...SHOW, duration: 0.7, stagger: 0.05 }, 0).to(sp.paragraph1.words, { ...SHOW, duration: 0.9, stagger: 0.05 }, 0).to(".link", { ...SHOW, duration: 0.9 }, 0);
     const playOnRange = (start: string, end: string, tl: gsap.core.Timeline) =>
       ScrollTrigger.create({ trigger: ".scroller", start, end, onEnter: () => tl.play(), onLeave: () => tl.reverse(), onEnterBack: () => tl.play(), onLeaveBack: () => tl.reverse() });
@@ -304,9 +292,6 @@ function IntroMobile() {
             <div className="bg-green relative h-px w-32"><div className="progress-fill bg-accent absolute top-0 left-0 h-full w-0" /></div>
             <ProgressNumbers count={5} />
           </div>
-          <a href="#" className="absolute bottom-15 left-6 w-[calc(100%-3rem)]">
-            <Button variant="darkOutline" className="w-full">{t.Screen1.cta} <Icon name="cube" className="h-8 w-8" /></Button>
-          </a>
         </div>
       </div>
     </section>
