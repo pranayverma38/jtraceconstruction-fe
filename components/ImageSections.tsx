@@ -13,13 +13,13 @@ export function Location() {
   return (
     <section ref={ref} id="Location" className="relative z-1">
       <div className="trigger relative flex min-h-screen w-full items-stretch overflow-clip">
-        <img src="/home/location/location.webp" alt="Location" className="background absolute top-1/3 h-[calc(100%+20rem)] w-full -translate-y-1/2 object-cover object-[20%_50%]" loading="eager" />
+        <img src="https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/finalSM-46-optimized.webp" alt="Location" className="background absolute top-1/3 h-[calc(100%+20rem)] w-full -translate-y-1/2 object-cover object-[20%_50%]" loading="eager" />
         <div className="pointer-events-none absolute inset-0 bg-black/20" />
         <div className="wrapper relative z-1 flex items-stretch max-lg:flex-col">
           <div className="w-1/12 max-2xl:hidden" />
-          <div className="w-1/3 pt-30 max-lg:w-2/3 max-lg:pt-10 max-md:w-3/4 max-md:self-end max-md:pt-20">
-            <div className="videoWrap relative aspect-[1.43/1] w-full overflow-hidden rounded-[1.25rem]">
-              <LazyVideo src="/home/location/location.mp4" className="portrait absolute -top-25 left-1/2 h-auto w-[150%] max-w-none -translate-x-1/2 object-cover" />
+          <div className="w-1/3 pt-30 max-lg:w-full max-lg:pt-10 max-md:self-center max-md:pt-16">
+            <div className="videoWrap relative mx-auto aspect-[9/16] w-full max-w-[20rem] overflow-hidden rounded-[2.5rem] border border-white/15 bg-black shadow-[0_20px_60px_rgba(0,0,0,0.35)] max-lg:max-w-[18rem] max-md:max-w-[16rem]">
+              <LazyVideo src="https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/copy_EDE6BFBD-59B8-4A95-BFBD-BCC2BBB2F5EC.MOV" className="absolute inset-0 h-full w-full scale-[1.12] -translate-y-[4%] object-cover" />
             </div>
           </div>
           <div className="flex w-7/12 flex-col items-end justify-between py-30 max-2xl:w-2/3 max-lg:h-full max-lg:w-full max-lg:pt-50 max-lg:pb-10 max-md:items-start max-md:gap-10 max-md:pt-23">
