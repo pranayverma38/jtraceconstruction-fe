@@ -13,7 +13,6 @@ export function Hero({ src = "/home/hero2.mp4", mobileSrc = "/home/hero2.mp4" })
   const root = useRef<HTMLDivElement>(null);
   const lenisRef = useLenis();
   const [loading, setLoading] = useState(true);
-  const [pct, setPct] = useState(0);
 
   useGSAP(
     () => {
@@ -21,29 +20,21 @@ export function Hero({ src = "/home/hero2.mp4", mobileSrc = "/home/hero2.mp4" })
       lenisRef.current?.stop();
       v.src = window.matchMedia("(max-width: 600px)").matches && mobileSrc ? mobileSrc : src;
       v.load();
-      const counter = { value: 0 };
-      gsap.to(counter, {
-        value: 100,
-        duration: 2,
-        ease: "power1.inOut",
-        onUpdate: () => setPct(counter.value),
-        onComplete: () => {
-          setPct(100);
-          gsap.to(".loader", {
-            opacity: 0,
-            duration: 0.5,
-            ease: "power2.out",
-            onComplete: () => {
-              setLoading(false);
-              v.play().catch(() => {});
-              lenisRef.current?.start();
-              // arriving from another page via "/#Section": jump to that section once the loader is gone
-              const hash = window.location.hash;
-              const target = hash ? document.querySelector(hash) : null;
-              if (target) requestAnimationFrame(() => lenisRef.current?.scrollTo(target as HTMLElement, { immediate: true, force: true }));
-            },
-          });
-        },
+      gsap.delayedCall(2, () => {
+        gsap.to(".loader", {
+          opacity: 0,
+          duration: 0.5,
+          ease: "power2.out",
+          onComplete: () => {
+            setLoading(false);
+            v.play().catch(() => {});
+            lenisRef.current?.start();
+            // arriving from another page via "/#Section": jump to that section once the loader is gone
+            const hash = window.location.hash;
+            const target = hash ? document.querySelector(hash) : null;
+            if (target) requestAnimationFrame(() => lenisRef.current?.scrollTo(target as HTMLElement, { immediate: true, force: true }));
+          },
+        });
       });
     },
     { scope: root },
@@ -68,12 +59,11 @@ export function Hero({ src = "/home/hero2.mp4", mobileSrc = "/home/hero2.mp4" })
         style={{ background: "linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.42) 45%, rgba(0, 0, 0, 0.12) 100%)" }}
       />
       {loading && (
-        <div className="loader text-golden bg-vanilla fixed inset-0 z-1000 flex flex-col items-center justify-center gap-10">
-          <Icon name="logo_symbol" className="text-golden h-20 w-20" />
-          <div className="bg-sand h-0.5 w-75 overflow-hidden rounded-full">
-            <div className="bg-golden h-0.5 rounded-full" style={{ width: `${pct}%` }} />
+        <div className="loader fixed inset-0 z-1000 flex flex-col items-center justify-center gap-6 bg-vanilla text-golden">
+          <Icon name="logo_symbol" className="loader-core h-20 w-20 text-golden max-md:h-16 max-md:w-16" />
+          <div className="h-px w-32 overflow-hidden rounded-full bg-golden/12 max-md:w-24">
+            <div className="loader-line-fill loader-progress-fill h-full rounded-full bg-golden/85" />
           </div>
-          <p className="heading-3 mt-4">{Math.round(pct)}%</p>
         </div>
       )}
       <div ref={textWrap} className="absolute inset-0 z-10 flex items-end justify-center bg-transparent px-4 py-20 opacity-0 md:px-10 lg:px-14 max-md:py-10">

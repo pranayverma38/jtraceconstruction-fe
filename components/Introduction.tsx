@@ -20,18 +20,18 @@ const BLOB2_END = "M536.07 261.245L562.89 534.277C564.225 547.866 553.215 559.50
 
 type Img = { className: string; href: string; width: number; height: number; x?: number; y?: number; preserveAspectRatio?: string; opacity: number };
 const FRAME1_IMGS: Img[] = [
-  { className: "morph1ImgA", href: "/home/introduction/image1.webp", width: 900, height: 900, x: -200, y: -50, preserveAspectRatio: "xMaxYMax slice", opacity: 1 },
-  { className: "morph1ImgB", href: "/home/introduction/image2.webp", width: 612, height: 824, opacity: 0 },
+  { className: "morph1ImgA", href: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/4001university-42.webp", width: 900, height: 900, x: -144, y: -38, preserveAspectRatio: "xMidYMid slice", opacity: 1 },
+  { className: "morph1ImgB", href: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/DSC06152.webp", width: 612, height: 824, preserveAspectRatio: "xMidYMid slice", opacity: 0 },
 ];
 const FRAME2_IMGS: Img[] = [
-  { className: "morph2ImgA", href: "/home/introduction/image4.webp", width: 1500, height: 800, opacity: 1, x: -750 },
-  { className: "morph2ImgB", href: "/home/introduction/image3.webp", width: 2000, height: 1000, opacity: 0, x: -1400, y: -370 },
+  { className: "morph2ImgA", href: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/DSC06125.webp", width: 1100, height: 700, x: -260, y: -72, preserveAspectRatio: "xMidYMid slice", opacity: 1 },
+  { className: "morph2ImgB", href: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/DSC06188.webp", width: 2000, height: 1000, x: -719, y: -221, preserveAspectRatio: "xMidYMid slice", opacity: 0 },
 ];
 
 function MorphFrame({ frameId, className, viewBox, clipId, startPath, images }: { frameId: string; className: string; viewBox: string; clipId: string; startPath: string; images: Img[] }) {
   return (
     <div id={frameId} style={{ position: "absolute" }} className={className}>
-      <svg viewBox={viewBox} preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", height: "100%", overflow: "visible" }}>
+      <svg viewBox={viewBox} preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", height: "100%", overflow: "visible" }}>
         <defs>
           <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
             <path d={startPath} />
@@ -200,9 +200,9 @@ const at = (frac: number, dist: number) => `top+=${Math.round(frac * dist)} top`
 function MobileImage({ className, viewBox, clipId, clipPath, href }: { className: string; viewBox: string; clipId: string; clipPath: string; href: string }) {
   return (
     <div className={`mobile-image ${className}`}>
-      <svg viewBox={viewBox} preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" className="h-full w-full overflow-visible">
+      <svg viewBox={viewBox} preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full overflow-visible">
         <defs><clipPath id={clipId} clipPathUnits="userSpaceOnUse"><path d={clipPath} /></clipPath></defs>
-        <image href={href} x="0" y="0" width="612" height="824" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clipId})`} />
+        <image href={href} x="0" y="0" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clipId})`} />
       </svg>
     </div>
   );
@@ -261,8 +261,8 @@ function IntroMobile() {
           <div className="screen2 absolute inset-0 h-full w-full">
             <div className="wrapper relative flex h-full justify-end">
               <div className="relative h-full w-full">
-                <MobileImage className="absolute top-1/2 right-0 w-64 -translate-y-1/2" viewBox="0 0 612 824" clipId="introMobileClip1" clipPath={BLOB1_START} href="/home/introduction/image1.webp" />
-                <MobileImage className="absolute top-1/2 left-0 w-46" viewBox="0 0 563 559" clipId="introMobileClip2" clipPath={BLOB2_START} href="/home/introduction/image3.webp" />
+                <MobileImage className="absolute top-1/2 right-0 w-64 -translate-y-1/2" viewBox="0 0 612 824" clipId="introMobileClip1" clipPath={BLOB1_START} href="https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/4001university-42.webp" />
+                <MobileImage className="absolute top-1/2 left-0 w-46" viewBox="0 0 563 559" clipId="introMobileClip2" clipPath={BLOB2_START} href="https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/DSC06125.webp" />
               </div>
             </div>
           </div>
@@ -274,8 +274,8 @@ function IntroMobile() {
           <div className="screen4 absolute inset-0 h-full w-full">
             <div className="wrapper relative flex h-full justify-end">
               <div className="relative h-full w-full">
-                <MobileImage className="absolute top-1/6 right-0 w-46" viewBox="0 0 612 824" clipId="introMobileClip3" clipPath={BLOB1_END} href="/home/introduction/image2.webp" />
-                <MobileImage className="absolute top-[40%] left-0 w-75" viewBox="0 0 563 559" clipId="introMobileClip4" clipPath={BLOB2_END} href="/home/introduction/image4.webp" />
+                <MobileImage className="absolute top-1/6 right-0 w-46" viewBox="0 0 612 824" clipId="introMobileClip3" clipPath={BLOB1_END} href="https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/DSC06152.webp" />
+                <MobileImage className="absolute top-[40%] left-0 w-75" viewBox="0 0 563 559" clipId="introMobileClip4" clipPath={BLOB2_END} href="https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/DSC06188.webp" />
               </div>
             </div>
           </div>
