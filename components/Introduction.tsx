@@ -88,7 +88,7 @@ function Screen3() {
         <h2 className="hero heading3 w-full uppercase max-xl:text-[7.5rem] max-lg:text-[5.375rem]">{t.heading}</h2>
         <div className="w-1/2 self-end pt-25 max-xl:w-5/12 max-xl:pt-0 max-lg:w-1/2 max-lg:pt-20">
           <p className="paragraph1 paragraph w-1/2 max-xl:w-3/5 max-lg:w-full">{t.paragraph}</p>
-          <a href="#ResidenceOptions" className="link text-accent mt-10 inline-block">{t.cta}</a>
+          <a href="/contact" className="link text-accent mt-10 inline-block">{t.cta}</a>
         </div>
       </div>
     </div>
@@ -284,7 +284,7 @@ function IntroMobile() {
               <h2 className="hero mobile-heading3 text-cream leading-[1.1] uppercase">{t.Screen3.heading}</h2>
               <div className="w-3/4 self-end">
                 <p className="paragraph mobile-paragraph1 text-cream">{t.Screen3.paragraph}</p>
-                <a href="#ResidenceOptions" className="mobile-link link text-accent mt-10 inline-block uppercase">{t.Screen3.cta}</a>
+                <a href="/contact" className="mobile-link link text-accent mt-10 inline-block uppercase">{t.Screen3.cta}</a>
               </div>
             </div>
           </div>
