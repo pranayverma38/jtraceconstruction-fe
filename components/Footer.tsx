@@ -24,57 +24,57 @@ export function Footer() {
   const links = M.Header.links;
 
   const ref = useScope<HTMLElement>((g) => {
-    g.from(".fadeElement", { opacity: 0, y: "2rem", x: "-2rem", duration: 1, stagger: 0.1, scrollTrigger: { trigger: ".wrapper" } });
-    g.to(".front", { y: "6rem", scrollTrigger: { trigger: ".scroller", start: "top bottom", end: "bottom bottom", scrub: true } });
+    g.from(".fadeElement", { opacity: 0, y: "1.5rem", duration: 0.9, stagger: 0.08, ease: "power2.out", scrollTrigger: { trigger: ".footer-card", start: "top 90%" } });
   });
 
   return (
-    <footer ref={ref} id="footer" className="relative overflow-hidden bg-[#171411]">
-      <div className="scroller pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-0 overflow-hidden select-none">
-        <img
-          src="/stillform/images/apartment-tour.webp"
-          alt="Modern residence exterior at sunset"
-          width={1280}
-          height={720}
-          className="front absolute inset-x-0 -top-56 -bottom-24 h-[calc(100%+20rem)] w-full scale-115 object-cover object-center max-md:-top-40 max-md:-bottom-20 max-md:h-[calc(100%+15rem)] max-md:scale-120 max-md:object-[58%_center]"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,12,10,0.72)_0%,rgba(15,12,10,0.56)_34%,rgba(15,12,10,0.78)_68%,rgba(15,12,10,0.96)_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(216,174,96,0.20),transparent_38%)]" />
-      </div>
-      <div className="wrapper relative z-10 pt-25 pb-60 max-lg:pb-48 max-md:pb-36">
-        <div className="content text-cream rounded-[2rem] border border-white/12 bg-black/40 p-8 shadow-[0_20px_80px_rgba(0,0,0,0.35)] backdrop-blur-md max-md:rounded-[1.5rem] max-md:p-6">
-          <div className="flex gap-5 max-2xl:gap-15 max-lg:flex-wrap max-lg:justify-start max-lg:gap-5 max-lg:gap-y-22 max-md:gap-y-12!">
-            <div className="w-1/6 max-lg:w-1/3 max-md:flex max-md:w-full max-md:flex-col max-md:items-center">
-              <ul className="space-y-3">
-                {VISIBLE_NAV.map((l) => (
-                  <li key={l.key} className="fadeElement max-md:text-center">
-                    <NavLink href={l.href} className="text-cream hover:text-green paragraph font-normal uppercase transition">{links[l.key]}</NavLink>
-                  </li>
-                ))}
-              </ul>
-              <NavLink href="#" className="text-cream paragraph fadeElement hover:text-green mt-10 inline-block font-normal max-md:mt-4">{f.privacyPolicy}</NavLink>
-            </div>
-            <div className="w-1/12 max-2xl:hidden" />
-            <div className="w-1/3 max-lg:w-5/12 max-md:w-full">
-              {f.disclaimer ? <SplitReveal as="p" type="paragraph" className="small">{f.disclaimer}</SplitReveal> : null}
-              <div className={`${f.disclaimer ? "mt-6" : ""} flex flex-col max-sm:w-2/3`}>
-                {f.contact ? <SplitReveal as="span">{f.contact}</SplitReveal> : null}
-                <div className={f.contact ? "mt-4" : ""}>
-                  <ContactDetails labelClassName="text-golden" valueClassName="text-golden" />
-                </div>
-              </div>
-            </div>
-          </div>
+    <footer ref={ref} id="footer" className="relative isolate flex min-h-svh w-full flex-col overflow-hidden bg-sand">
+      {/* Background photo: shown as-is, no overlay, tint or filter */}
+      <img
+        src="/stillform/images/apartment-tour.webp"
+        alt="Modern residence exterior at sunset"
+        width={1672}
+        height={941}
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center max-md:object-[48%_center] select-none"
+        loading="lazy"
+        decoding="async"
+      />
+
+      {/* Brand, set in the sky */}
+      <div className="wrapper pt-32 max-md:pt-28">
+        <div className="text-black mix-blend-overlay font-editorialOld text-center text-[7.2vw] leading-[0.95] font-normal uppercase max-lg:text-[9vw] max-md:text-[10vw]">
+          <SplitReveal as="span">{f.brand}</SplitReveal>
         </div>
       </div>
-      <div className="absolute bottom-15 left-0 z-10 w-full max-md:bottom-10">
-        <div className="wrapper flex items-end justify-between max-lg:flex-col-reverse max-lg:items-center max-lg:gap-5">
-          <div className="small text-cream w-1/6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)] max-lg:w-full max-lg:text-center max-md:text-[0.625rem]">©{new Date().getFullYear()}. {f.copyright}</div>
-          <div className="heading-1 text-cream w-7/12 text-right font-light uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)] max-xl:w-2/3 max-lg:w-full max-lg:text-center">
-            <SplitReveal as="span">{f.brand}</SplitReveal>
+
+      {/* Light info card pinned to the bottom, full width */}
+      <div className="wrapper mt-auto pt-16 pb-8 max-md:pt-10 max-md:pb-4">
+        <div className="footer-card text-pine-green rounded-[2rem] border border-white bg-white/95 p-10 shadow-[0_12px_48px_rgba(46,58,38,0.14)] max-lg:p-8 max-md:rounded-[1.25rem] max-md:p-5">
+          <ul className="flex flex-wrap gap-x-10 gap-y-3 max-md:gap-x-4 max-md:gap-y-2">
+            {VISIBLE_NAV.map((l) => (
+              <li key={l.key} className="fadeElement">
+                <NavLink href={l.href} className="paragraph hover:text-golden font-normal uppercase transition-colors max-md:text-[0.72rem] max-md:tracking-wide">
+                  {links[l.key]}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+
+          <div className="fadeElement border-pine-green/15 mt-8 border-t pt-8 max-md:mt-5 max-md:pt-5">
+            <ContactDetails
+              className="flex flex-wrap gap-x-14 gap-y-6 space-y-0 max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-4 max-md:[&>*]:min-w-0 max-md:[&>*:nth-child(1)]:order-1 max-md:[&>*:nth-child(3)]:order-2 max-md:[&>*:nth-child(2)]:order-3 max-md:[&>*:nth-child(2)]:col-span-2 max-md:[&>*:nth-child(4)]:order-4 max-md:[&>*:nth-child(4)]:col-span-2"
+              labelClassName="text-golden max-md:text-[0.6rem] max-md:tracking-wider"
+              valueClassName="text-pine-green break-words max-md:text-[0.8rem] hover:text-golden hover:opacity-100"
+            />
+          </div>
+
+          <div className="fadeElement border-pine-green/15 mt-8 flex items-center justify-between gap-4 border-t pt-6 max-md:mt-6 max-md:flex-col-reverse max-md:items-start max-md:gap-3 max-md:pt-5">
+            <div className="small text-pine-green/70 max-md:text-[0.6rem]">
+              ©{new Date().getFullYear()} {f.brand}. {f.copyright}
+            </div>
+            <NavLink href="#" className="small hover:text-golden transition-colors max-md:text-[0.68rem]">
+              {f.privacyPolicy}
+            </NavLink>
           </div>
         </div>
       </div>
