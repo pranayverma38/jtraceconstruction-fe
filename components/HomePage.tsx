@@ -1,15 +1,16 @@
 "use client";
 import { Hero } from "./Hero";
 import { Introduction } from "./Introduction";
-import { Location, Residences, BusinessSpaces, Amenities, Installment } from "./ImageSections";
+import { Location, BusinessSpaces, Installment } from "./ImageSections";
 import { Around } from "./Around";
-import { ResidenceOptions, BusinessSpacesOptions, AmenitiesOptions } from "./OptionVariants";
+import { BusinessSpacesOptions } from "./OptionVariants";
 import { Roots } from "./Roots";
 import { Horizontal } from "./Horizontal";
 import { Footer } from "./Footer";
 import { ApTransition } from "./stillform/ApTransition";
 import { ResidenceTwo } from "./stillform/ResidenceTwo";
-import { ResidenceTour } from "./stillform/ResidenceTour";
+
+const SHOW_BUSINESS_SECTION = false;
 
 export function HomePage() {
   return (
@@ -19,18 +20,13 @@ export function HomePage() {
         <Introduction />
         <Location />
         <Around />
-        <Residences />
-        <ResidenceOptions />
-        <BusinessSpaces />
-        <BusinessSpacesOptions />
+        {SHOW_BUSINESS_SECTION ? <BusinessSpaces /> : null}
+        {SHOW_BUSINESS_SECTION ? <BusinessSpacesOptions /> : null}
         <Roots />
-        <Amenities />
-        <AmenitiesOptions />
         <Horizontal />
         <Installment />
         <ApTransition />
         <ResidenceTwo />
-        <ResidenceTour />
       </div>
       <Footer />
     </>

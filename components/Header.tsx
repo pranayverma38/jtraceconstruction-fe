@@ -8,16 +8,18 @@ import { useMenu } from "./MenuContext";
 import { useLenis } from "./SmoothScroll";
 import { NavLink } from "./NavLink";
 
+const SHOW_BUSINESS_SECTION = false;
+
 const LINKS = [
   { key: "home", href: "/" },
-  { key: "residences", href: "/#ResidenceOptions" },
   { key: "business", href: "/#BusinessSpaces" },
   { key: "retailSpaces", href: "/#BusinessSpacesOptions" },
   { key: "location", href: "/#Around" },
-  { key: "amenities", href: "/#Amenities" },
   { key: "contact", href: "/contact" },
   { key: "about", href: "/about-the-investor" },
 ] as const;
+
+const VISIBLE_LINKS = LINKS.filter((link) => SHOW_BUSINESS_SECTION || (link.key !== "business" && link.key !== "retailSpaces"));
 
 export function Header() {
   const h = M.Header;
@@ -130,7 +132,7 @@ export function Header() {
               <Icon name="logotype" className={cn("text-golden mx-auto mt-12 h-20 w-40 max-w-none shrink-0 transition-all max-xl:h-14", isMenuOpen ? "opacity-100 delay-500" : "opacity-0")} />
             </NavLink>
             <nav className="mt-12 flex flex-col max-md:mt-10">
-              {LINKS.map((l, i) => (
+              {VISIBLE_LINKS.map((l, i) => (
                 <NavLink
                   key={l.key}
                   href={l.href}
