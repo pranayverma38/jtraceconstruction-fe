@@ -4,7 +4,6 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { Mask } from "./Mask";
 
 const HEADING = ["A different", "way to stay."];
-const SEP = " · ";
 const APARTMENT = [
   {
     image: { src: "/stillform/images/apartment-living.webp", alt: "Sunlit living area with a linen sofa and oak floor", position: "50% 50%" },
@@ -25,7 +24,7 @@ const APARTMENT = [
     eyebrow: "",
     lines: ["Room for", "one more."],
     copy: "A second bedroom kept just as considered, with a quiet corner of green.",
-    details: ["Filtered light", "Woven textures"].join(SEP),
+    details: "",
   },
 ];
 const N = APARTMENT.length;
@@ -209,7 +208,7 @@ export function ResidenceTwo() {
             ))}
           </div>
           <div className="ap-label absolute bottom-[3.4%] left-[2.6%] z-20 hidden items-center gap-4 text-[11px] uppercase tracking-[0.18em] desk:flex landscape-short:flex">
-            <span>Inside the apartment</span>
+            <span>INSIDE THE HOUSE</span>
             <span className="flex items-center gap-1 tabular-nums">
               <span className="block h-[1.4em] overflow-hidden leading-[1.4em]">
                 <span className="ap-count-col flex flex-col">

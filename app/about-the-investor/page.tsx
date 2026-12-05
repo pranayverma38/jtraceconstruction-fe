@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/pages/AboutPage";
+import { SHOW_ABOUT_INVESTOR_PAGE } from "@/lib/siteFlags";
 
 export const metadata: Metadata = {
   title: "About the Investor | JTrace Construction",
@@ -7,5 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  if (!SHOW_ABOUT_INVESTOR_PAGE) notFound();
   return <AboutPage />;
 }

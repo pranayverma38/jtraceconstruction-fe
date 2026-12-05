@@ -1,11 +1,10 @@
 "use client";
 import { useScope } from "@/lib/useScope";
 import { M } from "@/lib/messages";
+import { SHOW_ABOUT_INVESTOR_PAGE, SHOW_BUSINESS_SECTION, SHOW_FOOTER_3D_EXPERIENCE } from "@/lib/siteFlags";
 import { SplitReveal } from "./SplitReveal";
 import { NavLink } from "./NavLink";
 import { ContactDetails } from "./ContactDetails";
-
-const SHOW_BUSINESS_SECTION = false;
 
 const NAV = [
   { key: "home", href: "/" },
@@ -17,7 +16,12 @@ const NAV = [
   { key: "about", href: "/about-the-investor" },
 ] as const;
 
-const VISIBLE_NAV = NAV.filter((link) => SHOW_BUSINESS_SECTION || (link.key !== "business" && link.key !== "retailSpaces"));
+const VISIBLE_NAV = NAV.filter((link) => {
+  if (!SHOW_FOOTER_3D_EXPERIENCE && link.key === "3d") return false;
+  if (!SHOW_BUSINESS_SECTION && (link.key === "business" || link.key === "retailSpaces")) return false;
+  if (!SHOW_ABOUT_INVESTOR_PAGE && link.key === "about") return false;
+  return true;
+});
 
 export function Footer() {
   const f = M.Footer;

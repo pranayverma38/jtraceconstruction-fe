@@ -7,8 +7,7 @@ import { Button } from "./Button";
 import { useMenu } from "./MenuContext";
 import { useLenis } from "./SmoothScroll";
 import { NavLink } from "./NavLink";
-
-const SHOW_BUSINESS_SECTION = false;
+import { SHOW_ABOUT_INVESTOR_PAGE, SHOW_BUSINESS_SECTION } from "@/lib/siteFlags";
 
 const LINKS = [
   { key: "home", href: "/" },
@@ -19,7 +18,11 @@ const LINKS = [
   { key: "about", href: "/about-the-investor" },
 ] as const;
 
-const VISIBLE_LINKS = LINKS.filter((link) => SHOW_BUSINESS_SECTION || (link.key !== "business" && link.key !== "retailSpaces"));
+const VISIBLE_LINKS = LINKS.filter((link) => {
+  if (!SHOW_BUSINESS_SECTION && (link.key === "business" || link.key === "retailSpaces")) return false;
+  if (!SHOW_ABOUT_INVESTOR_PAGE && link.key === "about") return false;
+  return true;
+});
 
 export function Header() {
   const h = M.Header;
