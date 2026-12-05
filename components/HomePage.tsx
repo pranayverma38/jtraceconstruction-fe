@@ -11,6 +11,9 @@ import { ApTransition } from "./stillform/ApTransition";
 import { ResidenceTwo } from "./stillform/ResidenceTwo";
 
 const SHOW_BUSINESS_SECTION = false;
+// "View from above" (pinned horizontal aerial). Flip to true to bring it back.
+const SHOW_VIEW_FROM_ABOVE = false;
+const SHOW_ROOTS_SECTION = false;
 
 export function HomePage() {
   return (
@@ -22,8 +25,8 @@ export function HomePage() {
         <Around />
         {SHOW_BUSINESS_SECTION ? <BusinessSpaces /> : null}
         {SHOW_BUSINESS_SECTION ? <BusinessSpacesOptions /> : null}
-        <Roots />
-        <Horizontal />
+        {SHOW_ROOTS_SECTION ? <Roots /> : null}
+        {SHOW_VIEW_FROM_ABOVE ? <Horizontal /> : null}
         <ApTransition />
         <ResidenceTwo />
       </div>

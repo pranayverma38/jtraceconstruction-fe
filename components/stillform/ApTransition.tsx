@@ -12,6 +12,11 @@ const WASH_MASK =
 // section above keeps showing through instead of being covered by a solid white mass.
 const CLOUD_MAX = [0.85, 0.75];
 const CLOUD_FADE = "linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%)";
+// Aspect ratios (h/w) of the cloud PNGs, which row counts as their top edge (fraction of height; 0 = image top, so nothing peeks in early), and a small
+// extra delay so the front cloud trails the back one.
+const CLOUD_RATIO = [550 / 1440, 900 / 1440];
+const CLOUD_EDGE = 0;
+const CLOUD_LAG = [0.04, 0];
 const cloudStyle = { WebkitMaskImage: CLOUD_FADE, maskImage: CLOUD_FADE };
 
 /** "Not every space needs to be grand." — clouds rise over the previous section, a white wash fades in, then the heading reveals. */
@@ -22,17 +27,43 @@ export function ApTransition() {
     () => {
       const root = ref.current;
       if (!root) return;
-      const clouds = root.querySelectorAll(".ap-transition-cloud");
+      const clouds = gsap.utils.toArray<HTMLImageElement>(root.querySelectorAll(".ap-transition-cloud"));
       const wash = root.querySelector(".ap-transition-wash");
       const copy = root.querySelector(".ap-transition-copy");
+      const solid = root.querySelector(".ap-transition-solid");
       const cleanupText = textReveal01(root);
-      gsap
-        .timeline({ scrollTrigger: { trigger: root, start: "top bottom", end: "top 10%", scrub: 0.8, invalidateOnRefresh: true } })
-        .fromTo(clouds[1], { yPercent: 10, opacity: 0 }, { yPercent: -30, opacity: CLOUD_MAX[1], ease: "none", duration: 0.3 }, 0)
-        .fromTo(clouds[0], { yPercent: 20, opacity: 0 }, { yPercent: -20, opacity: CLOUD_MAX[0], ease: "none", duration: 0.5 }, 0)
-        .fromTo(wash, { opacity: 0 }, { opacity: 1, ease: "none", duration: 0.3 }, 0.5)
-        .fromTo(copy, { y: 36, opacity: 0 }, { y: 0, opacity: 1, ease: "power3.out", duration: 0.55 }, 0.85)
-        .to({}, { duration: 0.01 }, 1.55);
+
+      // Where the visible (soft) top edge of a cloud sits inside the section when its transform is 0.
+      // Uses layout offsets + the image's known aspect ratio, so it doesn't depend on the image having loaded.
+      const edgeInSection = (img: HTMLImageElement, i: number) => {
+        const box = img.offsetParent as HTMLElement;
+        return box.offsetTop + img.offsetTop + img.clientWidth * CLOUD_RATIO[i] * CLOUD_EDGE;
+      };
+      // Section-top positions (as a fraction of viewport height) that the stages are keyed to.
+      // 1) START: previous section's bottom edge reaches the bottom of the screen -> it has been fully seen.
+      // 2) RISE:  cloud edge climbs from below the screen to 20% up from the bottom.
+      // 3) END:   clouds + wash cover the screen and the heading is revealed.
+      const START = 0.5, RISE_END = 0.3, END = -0.1;
+      const vh = () => window.innerHeight;
+      const startY = (img: HTMLImageElement, i: number) => vh() * (1 + CLOUD_LAG[i] - START) - edgeInSection(img, i);
+      const endY = (img: HTMLImageElement, i: number) => vh() * (-0.2 - END) - edgeInSection(img, i);
+
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: root, start: `top ${START * 100}%`, end: `top ${END * 100}%`, scrub: 0.8, invalidateOnRefresh: true },
+      });
+      const rise = (START - RISE_END) / (START - END); // share of the scrub spent on stage 2
+      clouds.forEach((img, i) => {
+        // Held just below the screen while scrolling normally (the section's own scroll lifts it into view
+        // = stage 2), then pushed up faster than the page for stage 3.
+        tl.set(img, { opacity: CLOUD_MAX[i] }, 0)
+          .fromTo(img, { y: () => startY(img, i) }, { y: () => startY(img, i), ease: "none", duration: rise }, 0)
+          .to(img, { y: () => endY(img, i), ease: "none", duration: 1 - rise }, rise);
+      });
+      // Mobile/tablet only (hidden on desk): the clouds are short there, so a solid white layer under them
+      // fades in over the overlap and the previous section is fully gone by the time the heading shows.
+      if (solid) tl.fromTo(solid, { opacity: 0 }, { opacity: 1, ease: "none", duration: (1 - rise) * 0.35 }, rise + (1 - rise) * 0.4);
+      tl.fromTo(wash, { opacity: 0 }, { opacity: 1, ease: "none", duration: 0.3 }, rise + (1 - rise) * 0.35)
+        .fromTo(copy, { y: 36, opacity: 0 }, { y: 0, opacity: 1, ease: "power3.out", duration: 0.35 }, rise + (1 - rise) * 0.7);
       return cleanupText;
     },
     { scope: ref, revertOnUpdate: true },
@@ -50,6 +81,7 @@ export function ApTransition() {
         className="ap-transition-wash pointer-events-none absolute inset-x-0 bottom-0 top-0 z-[35] bg-white opacity-0"
         style={{ WebkitMaskImage: WASH_MASK, maskImage: WASH_MASK }}
       />
+      <div aria-hidden="true" className="ap-transition-solid pointer-events-none absolute inset-x-0 top-0 z-[25] h-[50vh] bg-white opacity-0 desk:hidden" />
       <div aria-hidden="true" className="pointer-events-none absolute left-0 top-[-42vh] tab:top-[-52vh] z-30 h-[112vh] w-full">
         <img src="/stillform/images/cloud-1-cropped.webp" alt="" className="ap-transition-cloud absolute left-0 top-[25%] h-auto w-full max-w-none opacity-0 desk:top-0" style={cloudStyle} />
         <img src="/stillform/images/cloud-2-full.webp" alt="" className="ap-transition-cloud absolute left-0 top-[20%] h-auto w-full max-w-none opacity-0 desk:top-[8%]" style={cloudStyle} />
