@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Html, useTexture } from "@react-three/drei";
 import { cn } from "@/lib/cn";
 import { Home } from "@/lib/messages";
+import { clampKm, offsetKm } from "@/lib/aroundGeo";
 import { Icon } from "./Icon";
 
 /* ---- custom map shader: textured plane + soft circular "light" that follows the pointer (uv-space) ---- */
@@ -40,16 +41,19 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-const BASE_ROT_X = (-Math.PI / 2) * 0.7;
-const BASE_ROT_Z = 0.35 * Math.PI;
-const POSITIONS: [number, number, number][] = [
-  [-2.7, -0.9, 0],
-  [-2.02, -1.24, 0],
-  [-2.15, -1.38, 0],
-  [-2.4, -1.45, 0],
-  [-2.55, -1.23, 0],
-  [-2.38, -0.4, 0],
-];
+const BASE_ROT_X = (-Math.PI / 2) * 0.42;
+const BASE_ROT_Z = 0.08 * Math.PI;
+// Plane position of the office pin. The map texture (public/home/mapc.webp, 11.2 km square, office at its centre)
+// is offset so that the office lands here.
+const ANCHOR: [number, number] = [-2.42, -1.08];
+const KM_PER_UNIT = 11.2 / 7;
+// Landmarks farther than this sit on the map edge along their true bearing (their real travel times are in the copy).
+const MAX_KM = 4.0;
+const positionFor = (lat: number, lng: number): [number, number, number] => {
+  const o = offsetKm(lat, lng);
+  const { dx, dy } = clampKm(o.dx, o.dy, MAX_KM);
+  return [ANCHOR[0] + dx / KM_PER_UNIT, ANCHOR[1] + dy / KM_PER_UNIT, 0];
+};
 
 function Marker({ position, name, image, icon, isActive, onEnter, onLeave }: { position: [number, number, number]; name: string; image: string; icon: string; isActive: boolean; onEnter: () => void; onLeave: () => void }) {
   return (
@@ -63,7 +67,7 @@ function Marker({ position, name, image, icon, isActive, onEnter, onLeave }: { p
           className={cn("pointer-events-none absolute -top-4 left-1/2 aspect-[1.44/1] w-66 max-w-none origin-bottom -translate-x-1/2 -translate-y-full rounded-[1.25rem] object-cover transition-all duration-500 group-hover:scale-100", isActive ? "scale-100" : "scale-0")}
         />
         <Icon name={icon} className={cn("text-golden group-hover:text-pine-green origin-bottom transition-all group-hover:scale-130", isActive && "text-pine-green scale-130", icon === "airport" ? "h-12 w-12" : "h-9 w-9")} />
-        <p className={cn("text-golden small group-hover:text-pine-green w-30 text-center transition", isActive && "text-pine-green")}>{name}</p>
+        <p className={cn("text-golden small group-hover:text-pine-green w-20 text-center transition", isActive && "text-pine-green")}>{name}</p>
       </div>
     </Html>
   );
@@ -71,7 +75,7 @@ function Marker({ position, name, image, icon, isActive, onEnter, onLeave }: { p
 
 function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: number | null; onHoverChange: (i: number | null) => void }) {
   const locations = useMemo(
-    () => Home.Around.locations.map((l, i) => ({ ...l, position: POSITIONS[i], icon: l.name === "Airport Nikola Tesla" ? "airport" : "pin" })),
+    () => Home.Around.locations.map((l) => ({ ...l, position: positionFor(l.lat, l.lng) })),
     [],
   );
   const group = useRef<THREE.Group>(null);
@@ -129,27 +133,28 @@ function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: number | null; o
       <directionalLight position={[10, 0, 20]} intensity={10} />
       <group
         ref={group}
-        position={[-0, 1.28, 0.44]}
+        position={[2.05, 1.26, 0.44]}
         rotation={[BASE_ROT_X, 0, BASE_ROT_Z]}
-        scale={1.2}
+        scale={0.68}
         onPointerMove={(e) => {
           if (e.uv && mat.current) mat.current.uniforms.uMouse.value.copy(e.uv);
         }}
         onPointerOver={() => (hoverTarget.current = 1)}
         onPointerOut={() => (hoverTarget.current = 0)}
       >
-        <mesh>
+        <mesh position={[ANCHOR[0], ANCHOR[1], 0]}>
           <planeGeometry args={[7, 7]} />
           <shaderMaterial ref={mat} uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} transparent fog />
         </mesh>
-        {/* the Arbor building: gold bar + pin */}
-        <group position={[-2.42, -1.08, 0.01]}>
+        {/* the office: gold bar + JTrace pin + address */}
+        <group position={[ANCHOR[0], ANCHOR[1], 0.01]}>
           <mesh rotation-z={1.09}>
-            <boxGeometry args={[0.03, 0.3, 0.03]} />
+            <boxGeometry args={[0.03, 0.22, 0.03]} />
             <meshStandardMaterial color="#A68150" />
           </mesh>
-          <Html as="div" center position={[0, 0, 0.06]} className="w-9">
-            <img className="h-16 w-full" src="/icons/arbor-pin.svg" alt="Arbor pin" />
+          <Html as="div" center position={[0, 0, 0.06]} className="w-7">
+            <img className="h-12 w-full" src="/icons/jtrace-pin.svg" alt="JTrace Construction" />
+            <p className="small text-pine-green absolute top-[calc(100%+0.25rem)] left-1/2 -translate-x-1/2 text-center font-medium whitespace-nowrap">{Home.Around.office.address}</p>
           </Html>
         </group>
         {locations.map((l, i) => (

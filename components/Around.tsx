@@ -38,6 +38,7 @@ function MapStage({ hoveredIndex, onHoverChange, className = "" }: { hoveredInde
       <div className="absolute inset-0" style={{ mask: "url(#feathered-mask)", WebkitMask: "url(#feathered-mask)" }}>
         {wide && !leaving && <AroundMap hoveredIndex={hoveredIndex} onHoverChange={onHoverChange} />}
       </div>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="xsmall text-golden/70 hover:text-golden pointer-events-auto absolute right-8 bottom-4 z-20 transition">Map data © OpenStreetMap contributors</a>
     </div>
   );
 }

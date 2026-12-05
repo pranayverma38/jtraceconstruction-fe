@@ -51,48 +51,67 @@
   },
   "Around": {
    "whatsAround": "What's around",
+   "office": { "name": "JTrace Construction", "address": "9514 Alta Mira Dr", "lat": 32.8256339, "lng": -96.6959819 },
    "locations": [
     {
-     "name": "Railway Station",
-     "carDistance": "1 min",
-     "walkDistance": "3 min",
-     "description": "Tošin Bunar is a railway station located in the municipality of Novi Beograd. It is served by BG Voz. The railroad continues to Zemun in one direction, and New Belgrade and Old Belgrade in the other direction. Tošin Bunar railway station consists of 2 railway tracks with 2 side platforms.",
-     "image": "/home/around/tosin.webp"
-    },
-    {
-     "name": "Savremena Elementary School",
-     "carDistance": "1 min",
-     "walkDistance": "2 min",
-     "description": "Savremena Elementary School is a part of an education system unique in the region, with over 20 years' experience. It was built on the foundation of Savremena International School, whose results serve as the best proof of their leadership position at all levels of education.",
-     "image": "/home/around/savremena.webp"
-    },
-    {
-     "name": "West 65",
-     "carDistance": "1 min",
-     "walkDistance": "3 min",
-     "description": "West 65 is a modern residential and business complex located in New Belgrade's Block 65, known for its luxury apartments, shopping center, and a 155-meter skyscraper tower. The complex includes multiple residential buildings, pedestrian areas, restaurants, shops, and recreational facilities, all positioned in a well-connected part of the city.",
-     "image": "/home/around/west.webp"
-    },
-    {
-     "name": "Airport City",
+     "name": "Casa Linda Plaza",
+     "lat": 32.83347,
+     "lng": -96.70025,
+     "icon": "pin",
      "carDistance": "2 min",
-     "walkDistance": "4 min",
-     "description": "Airport City Belgrade is the largest business and commercial complex in Belgrade. It consists mainly of modern office buildings that host international companies, restaurants, cafes, shops, and other business-related services. Developed as one of the first modern business parks in Serbia, Airport City has become an important corporate and economic hub in Belgrade.",
-     "image": "/home/around/airportcity.webp"
+     "walkDistance": "15 min",
+     "description": "Casa Linda Plaza is a neighborhood shopping center at Garland Road and Buckner Boulevard, the closest everyday stop to 9514 Alta Mira Dr. It brings together grocery, dining, shops and services, so errands and a quick bite are a short drive away.",
+     "image": "/home/around/casa-linda-plaza.webp"
     },
     {
-     "name": "Hangar Food Market",
-     "carDistance": "2 min",
-     "walkDistance": "4 min",
-     "description": "Hangar Food Market at Airport City Belgrade is a modern food and social hub that brings together a variety of local and international cuisines in one vibrant space. With its contemporary design and lively atmosphere, it has become a popular destination for business meetings, casual dining, and after-work gatherings.",
-     "image": "/home/around/hangar.webp"
-    },
-    {
-     "name": "Airport Nikola Tesla",
-     "carDistance": "9 min",
+     "name": "White Rock Lake",
+     "lat": 32.83671,
+     "lng": -96.71472,
+     "icon": "pin",
+     "carDistance": "5 min",
      "walkDistance": null,
-     "description": "Nikola Tesla Airport, officially Belgrade Nikola Tesla Airport, is the main international airport in Serbia. It serves as the country's busiest airport and the primary hub for Air Serbia, connecting Belgrade with destinations across Europe, Middle East, North America, and other regions. Named after the famous Serbian-American inventor Nikola Tesla, the airport has undergone major modernization and expansion in recent years to support growing passenger traffic.",
-     "image": "/home/around/aerodrom.webp"
+     "description": "White Rock Lake is one of Dallas's best-loved outdoor destinations: a reservoir completed in 1911, ringed by parkland and a roughly nine-mile hike-and-bike trail. Walkers, cyclists, sailors and picnickers all share the shoreline just northwest of the neighborhood.",
+     "image": "/home/around/white-rock-lake.webp"
+    },
+    {
+     "name": "Dallas Arboretum",
+     "lat": 32.82325,
+     "lng": -96.71687,
+     "icon": "pin",
+     "carDistance": "6 min",
+     "walkDistance": null,
+     "description": "The Dallas Arboretum and Botanical Garden spreads across 66 acres on the southeastern shore of White Rock Lake. Known for its seasonal displays, including the spring Dallas Blooms festival and the autumn pumpkin patch, plus the Children's Adventure Garden and lakeside views.",
+     "image": "/home/around/dallas-arboretum.webp"
+    },
+    {
+     "name": "Lakewood Theater",
+     "lat": 32.81194,
+     "lng": -96.75325,
+     "icon": "pin",
+     "carDistance": "11 min",
+     "walkDistance": null,
+     "description": "Opened in 1938, the Lakewood Theater is a historic neighborhood landmark on Abrams Road. Today it hosts live performances and anchors the Lakewood shopping and dining district, one of the most characterful corners of East Dallas.",
+     "image": "/home/around/lakewood-theater.webp"
+    },
+    {
+     "name": "Fair Park",
+     "lat": 32.7802,
+     "lng": -96.7594,
+     "icon": "pin",
+     "carDistance": "13 min",
+     "walkDistance": null,
+     "description": "Fair Park is a 277-acre National Historic Landmark and home of the State Fair of Texas. Its Art Deco buildings date from the 1936 Texas Centennial Exposition, and the grounds also include the Cotton Bowl Stadium, museums, and year-round concerts and events.",
+     "image": "/home/around/fair-park.webp"
+    },
+    {
+     "name": "Dallas Love Field",
+     "lat": 32.84524,
+     "lng": -96.84732,
+     "icon": "airport",
+     "carDistance": "25 min",
+     "walkDistance": null,
+     "description": "Dallas Love Field is the city's close-in commercial airport, about six miles northwest of downtown Dallas, and the home base of Southwest Airlines. Its compact terminal makes it a convenient gateway for business and leisure travel across the United States.",
+     "image": "/home/around/dallas-love-field.webp"
     }
    ]
   },
