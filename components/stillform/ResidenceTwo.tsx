@@ -6,24 +6,24 @@ import { Mask } from "./Mask";
 const HEADING = ["A different", "way to stay."];
 const APARTMENT = [
   {
-    image: { src: "/stillform/images/apartment-living.webp", alt: "Sunlit living area with a linen sofa and oak floor", position: "50% 50%" },
+    image: { src: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/untitled-11.webp", alt: "Interior living space", position: "50% 50%" },
     eyebrow: "",
     lines: ["Everything", "within reach."],
     copy: "A considered space for everyday living. Thoughtfully arranged rooms, warm materials, and the essentials for a comfortable stay.",
     details: "",
   },
   {
-    image: { src: "/stillform/images/apartment-bedroom.webp", alt: "Bedroom with a deep red headboard and a window onto the trees", position: "50% 50%" },
+    image: { src: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/untitled-23.webp", alt: "Bedroom interior", position: "50% 50%" },
     eyebrow: "",
     lines: ["Slow mornings,", "softly lit."],
-    copy: "Warm linen, deep tones, and a window onto the trees. A room that asks nothing of you but rest.",
+    copy: "A room that asks nothing of you but rest.",
     details: "",
   },
   {
-    image: { src: "/stillform/images/apartment-bedroom-2.webp", alt: "Second bedroom with sheer curtains and an olive tree", position: "45% 50%" },
+    image: { src: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/finalSMfirstset-45.webp", alt: "Architectural pool design", position: "45% 50%" },
     eyebrow: "",
-    lines: ["Room for", "one more."],
-    copy: "A second bedroom kept just as considered, with a quiet corner of green.",
+    lines: ["Bespoke Aquatic", "Architecture"],
+    copy: "Transforming private estates into timeless sanctuaries of serene water.",
     details: "",
   },
 ];
@@ -107,6 +107,9 @@ export function ResidenceTwo() {
           const tl = gsap.timeline({ paused: true });
           tl.addLabel("hidden", 0);
           tl.fromTo(heroPieces, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.09, ease: "power3.out", immediateRender: false }, 0);
+          // Bring in the first room copy as the lead image reaches its full-bleed state
+          // so the transition feels immediate on both desktop and mobile.
+          tl.to(texts[0], { yPercent: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out" }, 0.72);
           tl.addLabel("s0", 1);
           for (let step = 1; step <= N; step++) {
             const t = 1 + (step - 1) * 1.2;
@@ -128,7 +131,7 @@ export function ResidenceTwo() {
             }
             if (first) tl.fromTo(heroPieces, { yPercent: 0, opacity: 1 }, { yPercent: -110, opacity: 0, duration: 0.4, stagger: 0.05, ease: "power2.in", immediateRender: false }, t);
             if (!first) tl.fromTo(texts[step - 2], { yPercent: 0, opacity: 1 }, { yPercent: -110, opacity: 0, duration: 0.2, stagger: 0.03, ease: "power2.in", immediateRender: false }, t);
-            tl.to(texts[step - 1], { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: "power3.out" }, t + (first ? 0.55 : 0.35));
+            if (!first) tl.to(texts[step - 1], { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: "power3.out" }, t + 0.35);
             if (first) tl.to(label, { opacity: 1, duration: 0.6 }, t + 0.6);
             else tl.to(countCol, { yPercent: -(100 / N) * (step - 1), duration: 0.6, ease: "power3.inOut" }, t);
             tl.set({}, {}, t + 1.2);
@@ -181,15 +184,15 @@ export function ResidenceTwo() {
               ))}
             </h2>
           </div>
-          <div className="absolute bottom-[16%] left-[6%] right-[6%] top-[56%] desk:bottom-[24%] desk:left-[74%] desk:right-[3%] desk:top-[18%] landscape-short:bottom-[14%] landscape-short:left-[73%] landscape-short:right-[3%] landscape-short:top-[12%]">
+          <div className="absolute inset-x-[6%] bottom-[8%] top-auto desk:bottom-[24%] desk:left-[74%] desk:right-[3%] desk:top-[18%] landscape-short:bottom-[14%] landscape-short:left-[73%] landscape-short:right-[3%] landscape-short:top-[12%]">
             {APARTMENT.map((a) => (
-              <div key={a.image.src} className="ap-text absolute inset-0 flex flex-col justify-center gap-3 desk:gap-5 landscape-short:gap-2">
+              <div key={a.image.src} className="ap-text absolute inset-0 flex flex-col justify-end gap-3 desk:justify-center desk:gap-5 landscape-short:gap-2">
                 {a.eyebrow ? (
                   <Mask>
                     <p className="ap-piece text-[10px] uppercase tracking-[0.2em]">{a.eyebrow}</p>
                   </Mask>
                 ) : null}
-                <h2 className="font-still-sans text-[clamp(28px,6.5vw,44px)] leading-[0.98] tracking-[-0.04em] desk:text-[2.8vw] landscape-short:text-[2.8vw]">
+                <h2 className="font-still-sans text-[clamp(24px,6.5vw,44px)] leading-[0.98] tracking-[-0.04em] desk:text-[2.8vw] landscape-short:text-[2.8vw]">
                   {a.lines.map((l) => (
                     <Mask key={l}>
                       <span className="ap-piece block">{l}</span>
