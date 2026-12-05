@@ -1,7 +1,7 @@
 "use client";
 import { Hero } from "./Hero";
 import { Introduction } from "./Introduction";
-import { Location, BusinessSpaces, Installment } from "./ImageSections";
+import { Location, BusinessSpaces } from "./ImageSections";
 import { Around } from "./Around";
 import { BusinessSpacesOptions } from "./OptionVariants";
 import { Roots } from "./Roots";
@@ -24,7 +24,6 @@ export function HomePage() {
         {SHOW_BUSINESS_SECTION ? <BusinessSpacesOptions /> : null}
         <Roots />
         <Horizontal />
-        <Installment />
         <ApTransition />
         <ResidenceTwo />
       </div>
