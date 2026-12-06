@@ -266,11 +266,6 @@
   "title": "Submit",
   "request": "a request",
   "description": "For more information regarding available properties at Belgrade Arbor, please fill out the form and we will contact you shortly.",
-  "tabs": {
-   "request": "Request",
-   "callback": "Callback",
-   "business": "Business"
-  },
   "formFields": {
    "firstName": {
     "label": "First name",
@@ -279,14 +274,6 @@
    "lastName": {
     "label": "Last name",
     "error": "Last name is required"
-   },
-   "fullName": {
-    "label": "Full name",
-    "error": "Full name is required"
-   },
-   "companyName": {
-    "label": "Company name",
-    "error": "Company name is required"
    },
    "email": {
     "label": "Email",
@@ -297,32 +284,20 @@
     "label": "Phone",
     "error": "Phone is required"
    },
-   "time": {
-    "label": "Call Time",
-    "error": "Please select a time"
+   "budget": {
+    "label": "What is your approximate budget for this project?"
    },
-   "whatsappConsent": {
-    "error": "Data protection notice must be accepted",
-    "label": "I want to receive notifications via WhatsApp and Viber"
-   },
-   "privacyConsent": {
-    "error": "Privacy notice must be accepted",
-    "label": "I have read and understand the <privacyLink>privacy policy</privacyLink>"
-   },
-   "marketingConsent": {
-    "error": "Marketing notice must be accepted",
-    "label": "I want to be informed about other projects of companies operating within Perose Property Group"
+   "projectDescription": {
+    "label": "Please describe your project requirements.",
+    "error": "Please describe your project requirements"
    },
    "submitRequest": "Submit a request",
-   "submitCallback": "Submit for a callback",
    "submitting": "Submitting…",
    "submitError": "Something went wrong. Please try again.",
    "contactParagraph": "For direct inquiries, our team is available at"
   },
   "thankYou": {
-   "title": "Thank you for",
-   "reachingOut": "reaching out to us.",
-   "contactSoon": "We will contact you soon!",
+   "message": "Thank you! We’ll be in touch with you shortly.",
    "closePage": "Close page"
   }
  },

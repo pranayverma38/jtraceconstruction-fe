@@ -1,12 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-const consent = { privacyConsent: z.literal(true), marketingConsent: z.boolean().optional(), whatsappConsent: z.boolean().optional() };
 const utm = { utmSource: z.string().optional(), utmMedium: z.string().optional(), utmCampaign: z.string().optional(), utmTerm: z.string().optional(), utmContent: z.string().optional() };
+const BUDGET_THRESHOLD = 40;
 const schemas = {
-  request: z.object({ firstName: z.string().min(1), lastName: z.string().min(1), email: z.email(), phone: z.string().min(6), ...consent, ...utm }),
-  callback: z.object({ firstName: z.string().min(1), lastName: z.string().min(1), phone: z.string().min(6), callTime: z.string().min(1), ...consent, ...utm }),
-  business: z.object({ fullName: z.string().min(1), companyName: z.string().min(1), email: z.email(), phone: z.string().min(6), ...consent, ...utm }),
+  request: z
+    .object({ firstName: z.string().min(1), lastName: z.string().min(1), email: z.email(), phone: z.string().min(6), budget: z.number().min(10).max(100), projectDescription: z.string().optional(), ...utm })
+    .superRefine((v, ctx) => {
+      if (v.budget < BUDGET_THRESHOLD && !v.projectDescription?.trim()) {
+        ctx.addIssue({ code: "custom", path: ["projectDescription"], message: "Project description is required" });
+      }
+    }),
 } as const;
 
 /**

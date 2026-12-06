@@ -131,9 +131,6 @@ export function Header() {
         {/* expanding menu */}
         <div className={cn("grid grid-cols-1 transition-all max-md:h-9/10 max-md:flex-1", isMenuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr] max-md:grid-rows-[1fr]")}>
           <div className="flex h-full flex-col items-center justify-start overflow-hidden transition-all duration-500 max-md:justify-between max-md:gap-5">
-            <NavLink href="/" className="flex-1 max-md:hidden">
-              <Icon name="logotype" className={cn("text-golden mx-auto mt-12 h-20 w-40 max-w-none shrink-0 transition-all max-xl:h-14", isMenuOpen ? "opacity-100 delay-500" : "opacity-0")} />
-            </NavLink>
             <nav className="mt-12 flex flex-col max-md:mt-10">
               {VISIBLE_LINKS.map((l, i) => (
                 <NavLink
