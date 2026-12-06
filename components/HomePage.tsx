@@ -7,6 +7,7 @@ import { BusinessSpacesOptions } from "./OptionVariants";
 import { Roots } from "./Roots";
 import { Horizontal } from "./Horizontal";
 import { Footer } from "./Footer";
+import { GalleryZoom } from "./GalleryZoom";
 import { ApTransition } from "./stillform/ApTransition";
 import { ResidenceTwo } from "./stillform/ResidenceTwo";
 
@@ -29,6 +30,7 @@ export function HomePage() {
         {SHOW_VIEW_FROM_ABOVE ? <Horizontal /> : null}
         <ApTransition />
         <ResidenceTwo />
+        <GalleryZoom />
       </div>
       <Footer />
     </>
