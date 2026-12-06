@@ -3,26 +3,36 @@ import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
-type Tile = { src: string; alt: string; className: string; zoom: number };
+type Tile = {
+  src: string;
+  alt: string;
+  className: string;
+  /** Exit speed multiplier: >1 clears the screen sooner (nearer to the viewer). */
+  speed: number;
+  /** Entrance drift (% of own height) while the section scrolls into view. */
+  drift: number;
+};
 
 /**
- * Six supporting photos packed tightly around the centre photo (mixed portrait/landscape).
- * `zoom` = final scale (outer photos zoom at different rates).
- * Desktop/landscape positions come first; `portrait:` overrides give a compact stack for phones and portrait tablets.
+ * Layout is authored on a 2000×1163 grid with ONE uniform gap (28 units) between every neighbouring photo:
+ *   left column | centre column (top / feature / bottom) | right column
+ * Positions are % of that box, so the gaps scale with the screen and never collapse.
+ * Portrait screens (phones, portrait tablets) switch to a 390×796 grid with a uniform 12-unit gap:
+ *   2×2 photos around the centre feature. Photos 3 and 4 are hidden there.
  */
 const TILES: Tile[] = [
-  // tall left
-  { src: "/home/residences-options/1.webp", alt: "Residence interior", zoom: 5, className: "left-[11%] top-[19%] w-[17.7%] aspect-[2/3] portrait:left-[5%] portrait:top-[15%] portrait:w-[42%] portrait:aspect-[1.15]" },
-  // left, below the tall one
-  { src: "/home/residences-options/7.webp", alt: "Residence kitchen", zoom: 6, className: "left-[12.2%] top-[65.5%] w-[17.7%] aspect-[1.26] portrait:left-[5%] portrait:top-[70%] portrait:w-[42%] portrait:aspect-[1.25]" },
-  // top centre
-  { src: "/home/residences-options/4.webp", alt: "Residence detail", zoom: 4.5, className: "left-[38.7%] top-[5%] w-[25.2%] aspect-[1.62] portrait:left-[52%] portrait:top-[9%] portrait:w-[43%] portrait:aspect-[1.3]" },
-  // bottom centre
-  { src: "/home/residences-options/10.webp", alt: "Residence living space", zoom: 6, className: "left-[34.3%] top-[69.5%] w-[26.5%] aspect-[1.56] portrait:hidden" },
-  // right, upper
-  { src: "/home/residences-options/11.webp", alt: "Residence bedroom", zoom: 5, className: "left-[68.4%] top-[13%] w-[24%] aspect-[1.29] portrait:hidden" },
-  // right, lower
-  { src: "/home/residences-options/9.webp", alt: "Residence exterior", zoom: 7, className: "left-[72.2%] top-[55%] w-[18.9%] aspect-[1.22] portrait:left-[54%] portrait:top-[68%] portrait:w-[41%] portrait:aspect-[0.9]" },
+  // left column, tall (right edge sits 28 from the centre column)
+  { src: "/home/residences-options/1.webp", alt: "Residence interior", speed: 1.0, drift: 16, className: "left-[11.85%] top-[9.29%] w-[21%] aspect-[0.665] portrait:left-[5.13%] portrait:top-[7.66%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
+  // left column, below the tall one (28 gap)
+  { src: "/home/residences-options/7.webp", alt: "Residence kitchen", speed: 1.3, drift: 26, className: "left-[14.85%] top-[66.03%] w-[18%] aspect-[1.259] portrait:left-[5.13%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[1]" },
+  // above the feature (28 gap)
+  { src: "/home/residences-options/4.webp", alt: "Residence detail", speed: 1.0, drift: 12, className: "left-[34.25%] top-[3.27%] w-[31.5%] aspect-[1.909] portrait:left-[51.54%] portrait:top-[10.3%] portrait:w-[43.33%] portrait:aspect-[1]" },
+  // below the feature (28 gap)
+  { src: "/home/residences-options/10.webp", alt: "Residence living space", speed: 1.15, drift: 22, className: "left-[34.25%] top-[68.27%] w-[31.5%] aspect-[1.881] portrait:hidden" },
+  // right column, upper (28 from the feature)
+  { src: "/home/residences-options/11.webp", alt: "Residence bedroom", speed: 1.1, drift: 14, className: "left-[67.15%] top-[19.43%] w-[21%] aspect-[1.1] portrait:hidden" },
+  // right column, lower (28 gap)
+  { src: "/home/residences-options/9.webp", alt: "Residence exterior", speed: 1.35, drift: 28, className: "left-[67.15%] top-[54.69%] w-[18%] aspect-[1.2] portrait:left-[51.54%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
 ];
 
 const FEATURE = {
@@ -43,51 +53,88 @@ export function GalleryZoom() {
         const stage = root.current!.querySelector<HTMLElement>(".gz-stage")!;
         const cluster = stage.querySelector<HTMLElement>(".gz-cluster")!;
         const feature = stage.querySelector<HTMLElement>(".gz-feature")!;
+        const featureImg = feature.querySelector<HTMLElement>("img")!;
         const tiles = gsap.utils.toArray<HTMLElement>(".gz-tile", stage);
 
+        // 1) Entrance parallax: while the section scrolls into view each photo drifts up from a different depth,
+        //    settling exactly on the gapped grid the moment the pin begins.
+        tiles.forEach((el, i) => {
+          gsap.fromTo(
+            el,
+            { yPercent: TILES[i].drift },
+            { yPercent: 0, ease: "none", scrollTrigger: { trigger: stage, start: "top bottom", end: "top top", scrub: 0.6 } },
+          );
+        });
+
+        // 2) Pinned zoom: the camera pushes through the cluster.
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: stage,
             start: "top top",
-            end: "+=220%",
+            end: "+=260%",
             pin: true,
-            scrub: 0.6,
+            scrub: 0.8,
             invalidateOnRefresh: true,
           },
         });
 
-        // Outer tiles scale about the viewport centre, each at its own rate, then slip out of frame.
+        // Stage-space geometry of a tile (layout values, unaffected by transforms).
+        const geo = (el: HTMLElement) => {
+          const left = cluster.offsetLeft + el.offsetLeft;
+          const top = cluster.offsetTop + el.offsetTop;
+          return { left, top, right: left + el.offsetWidth, bottom: top + el.offsetHeight };
+        };
+        // Scale (about the viewport centre) at which a tile has fully left the frame.
+        const clearScale = (el: HTMLElement) => {
+          const cx = stage.clientWidth / 2;
+          const cy = stage.clientHeight / 2;
+          const g = geo(el);
+          const dx = g.left > cx ? g.left - cx : g.right < cx ? cx - g.right : Infinity;
+          const dy = g.top > cy ? g.top - cy : g.bottom < cy ? cy - g.bottom : Infinity;
+          // An axis the tile straddles can never carry it out of frame, so it imposes no limit (Infinity).
+          const sx = Number.isFinite(dx) ? cx / dx : Infinity;
+          const sy = Number.isFinite(dy) ? cy / dy : Infinity;
+          return Math.min(sx, sy) * 1.12;
+        };
+
+        // Every photo accelerates toward the viewer, nearer ones (higher `speed`) clearing the frame first,
+        // so the layers peel away one after another instead of fading.
         tiles.forEach((el, i) => {
           tl.to(
             el,
             {
-              scale: TILES[i].zoom,
-              transformOrigin: () => `${stage.clientWidth / 2 - cluster.offsetLeft - el.offsetLeft}px ${stage.clientHeight / 2 - cluster.offsetTop - el.offsetTop}px`,
+              scale: () => clearScale(el) * TILES[i].speed,
+              transformOrigin: () => {
+                const g = geo(el);
+                return `${stage.clientWidth / 2 - g.left}px ${stage.clientHeight / 2 - g.top}px`;
+              },
               duration: 1,
-              ease: "power1.in",
+              ease: "power2.in",
             },
             0,
-          ).to(el, { opacity: 0, duration: 0.25 }, 0.75);
+          );
         });
 
-        // Centre photo grows until it covers the viewport.
+        // Centre photo pushes out to fill the viewport while its image settles (counter-zoom = depth).
         tl.to(
           feature,
           {
-            scale: () => Math.max(stage.clientWidth / feature.offsetWidth, stage.clientHeight / feature.offsetHeight),
+            // +1% bleed: offsetWidth/Height are rounded, which can leave a 1px sliver at the edge
+            scale: () => Math.max(stage.clientWidth / feature.offsetWidth, stage.clientHeight / feature.offsetHeight) * 1.01,
             borderRadius: 0,
             duration: 1,
             ease: "power2.inOut",
           },
           0,
         );
+        tl.fromTo(featureImg, { scale: 1.28 }, { scale: 1, duration: 1, ease: "power2.out" }, 0);
 
-        // Finale: gradient + caption fade up over the full-screen photo.
-        tl.fromTo(".gz-shade", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.7);
-        tl.fromTo(".gz-caption > *", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.85);
+        // Finale: soft dim + button fade up over the full-screen photo.
+        tl.fromTo(".gz-shade", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.72);
+        tl.fromTo(".gz-caption > *", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.88);
         // Hold the finished frame briefly before the pin releases.
-        tl.to({}, { duration: 0.25 });
+        tl.to({}, { duration: 0.2 });
 
         return () => ScrollTrigger.getAll().forEach((t) => t.trigger === stage && t.kill());
       });
@@ -108,9 +155,9 @@ export function GalleryZoom() {
       </div>
 
       <div className="gz-stage relative h-svh w-full overflow-hidden">
-        {/* Fixed-aspect box (1.72:1) that scales to fit the viewport, so the photos keep their relative
+        {/* Fixed-aspect box (≈1.72:1) that scales to fit the viewport, so the photos keep their relative
             positions and can never overlap on wide or short screens. Portrait screens use a 0.49:1 box. */}
-        <div className="gz-cluster absolute inset-0 m-auto h-[min(86svh,calc(94vw/1.72))] w-[min(94vw,calc(86svh*1.72))] portrait:h-[min(100svh,calc(100vw/0.49))] portrait:w-[min(100vw,calc(100svh*0.49))]">
+        <div className="gz-cluster absolute inset-0 m-auto h-[min(84svh,calc(92vw/1.72))] w-[min(92vw,calc(84svh*1.72))] portrait:h-[min(100svh,calc(100vw/0.49))] portrait:w-[min(100vw,calc(100svh*0.49))]">
           {TILES.map((t) => (
             <img
               key={t.src}
@@ -118,11 +165,11 @@ export function GalleryZoom() {
               alt={t.alt}
               loading="lazy"
               decoding="async"
-              className={cn("gz-tile absolute rounded-2xl object-cover will-change-transform select-none", t.className)}
+              className={cn("gz-tile absolute rounded-2xl object-cover select-none", t.className)}
             />
           ))}
 
-          <div className="gz-feature absolute top-1/2 left-1/2 aspect-[1.7] w-[31.5%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl will-change-transform portrait:w-[52%] portrait:aspect-[3/4]">
+          <div className="gz-feature absolute top-1/2 left-1/2 aspect-[1.703] w-[31.5%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl portrait:w-[52%] portrait:aspect-[3/4]">
             <img src={FEATURE.src} alt={FEATURE.alt} loading="lazy" decoding="async" className="h-full w-full object-cover select-none" />
           </div>
         </div>

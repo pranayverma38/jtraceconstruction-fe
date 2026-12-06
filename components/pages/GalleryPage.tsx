@@ -1,0 +1,210 @@
+"use client";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { gsap } from "@/lib/gsap";
+import { cn } from "@/lib/cn";
+import { Footer } from "@/components/Footer";
+
+const IMG_BASE = "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/gallery/";
+
+type Category = "Living" | "Bathroom" | "Exterior" | "Dining" | "Bedroom";
+
+const CATEGORIES: Category[] = ["Living", "Bathroom", "Exterior", "Dining", "Bedroom"];
+
+/**
+ * Supplied photos spread across the gallery categories (shuffled once, fixed here so the
+ * layout is stable across renders/SSR instead of re-randomizing on every load).
+ */
+const toUrls = (nums: string[]) => nums.map((n) => `${IMG_BASE}4001university-${n}.jpg`);
+
+const IMAGES_BY_CATEGORY: Record<Category, string[]> = {
+  Living: toUrls(["26", "25", "12", "24", "15"]),
+  Bathroom: toUrls(["23", "27", "22", "32", "16"]),
+  Exterior: toUrls(["19", "11", "29", "21"]),
+  Dining: toUrls(["20", "31", "14", "28"]),
+  Bedroom: toUrls(["17", "18", "10", "13"]),
+};
+
+/** Cycled per tile so the masonry columns have an organic, varied rhythm. */
+const HEIGHTS = ["h-56", "h-72", "h-64", "h-84", "h-48", "h-76"];
+
+const POOL_SIZE = 32; // each category is padded out (by repeating its photos) so there's enough to paginate
+const INITIAL_BATCH = 8;
+const BATCH_SIZE = 8;
+
+type Tile = { key: string; src: string };
+
+/** Builds a `POOL_SIZE`-long list for a category by cycling through its (smaller) set of real photos. */
+function buildPool(category: Category): Tile[] {
+  const sources = IMAGES_BY_CATEGORY[category];
+  return Array.from({ length: POOL_SIZE }, (_, i) => ({ key: `${category}-${i}`, src: sources[i % sources.length] }));
+}
+
+const POOLS: Record<Category, Tile[]> = Object.fromEntries(CATEGORIES.map((c) => [c, buildPool(c)])) as Record<Category, Tile[]>;
+
+/** Matches the sm/lg breakpoints used below - kept in sync so the column count is known on the client. */
+function getColumnCount() {
+  if (typeof window === "undefined") return 4;
+  if (window.matchMedia("(min-width: 1024px)").matches) return 4;
+  if (window.matchMedia("(min-width: 640px)").matches) return 3;
+  return 2;
+}
+
+function GalleryTabs({ active, onChange }: { active: Category; onChange: (c: Category) => void }) {
+  return (
+    <div className="-mx-6 flex gap-3 overflow-x-auto px-6 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:justify-center md:px-0">
+      {CATEGORIES.map((c) => (
+        <button
+          key={c}
+          type="button"
+          onClick={() => onChange(c)}
+          aria-pressed={active === c}
+          className={cn(
+            "menu shrink-0 cursor-pointer rounded-full border px-6 py-3 uppercase transition-all max-md:px-5 max-md:py-2.5",
+            active === c
+              ? "border-golden bg-pine-green text-cream"
+              : "border-cream-dark bg-transparent text-pine-green hover:border-golden hover:bg-sand",
+          )}
+        >
+          {c}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function GallerySection() {
+  const [category, setCategory] = useState<Category>("Living");
+  const [count, setCount] = useState(INITIAL_BATCH);
+  const [columnCount, setColumnCount] = useState(4);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const enteredRef = useRef<Set<string>>(new Set());
+  const switchingRef = useRef(false);
+
+  const pool = POOLS[category];
+  const visible = useMemo(() => pool.slice(0, count), [pool, count]);
+
+  // Track the responsive column count in JS (instead of CSS multi-column) so appending new
+  // tiles only extends a column instead of re-balancing/reflowing every column's content.
+  useEffect(() => {
+    const update = () => setColumnCount(getColumnCount());
+    update();
+    const mqLg = window.matchMedia("(min-width: 1024px)");
+    const mqSm = window.matchMedia("(min-width: 640px)");
+    mqLg.addEventListener("change", update);
+    mqSm.addEventListener("change", update);
+    return () => {
+      mqLg.removeEventListener("change", update);
+      mqSm.removeEventListener("change", update);
+    };
+  }, []);
+
+  // Deterministically bucket tiles into columns by index, so a tile's column never changes
+  // once assigned - new tiles only ever append to the end of a column.
+  const columns = useMemo(() => {
+    const cols: { tile: Tile; index: number }[][] = Array.from({ length: columnCount }, () => []);
+    visible.forEach((tile, i) => cols[i % columnCount].push({ tile, index: i }));
+    return cols;
+  }, [visible, columnCount]);
+
+  // Fade/scale/slide in any tile that hasn't played its entrance yet - covers both the
+  // initial batch of a category and every batch appended by the scroll pagination below.
+  useEffect(() => {
+    const els = containerRef.current?.querySelectorAll<HTMLElement>(".gallery-tile") ?? [];
+    const fresh: HTMLElement[] = [];
+    els.forEach((el) => {
+      const key = el.dataset.key;
+      if (key && !enteredRef.current.has(key)) {
+        fresh.push(el);
+        enteredRef.current.add(key);
+      }
+    });
+    if (!fresh.length) return;
+    gsap.fromTo(
+      fresh,
+      { opacity: 0, y: 36, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power2.out", stagger: 0.06 },
+    );
+  }, [category, count]);
+
+  // Pagination on scroll: load the next batch once the sentinel nears the viewport.
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setCount((c) => (c >= pool.length ? c : Math.min(c + BATCH_SIZE, pool.length)));
+        }
+      },
+      { rootMargin: "0px 0px 250px 0px" },
+    );
+    io.observe(sentinel);
+    return () => io.disconnect();
+  }, [category, pool.length]);
+
+  const handleTabChange = (next: Category) => {
+    if (next === category || switchingRef.current) return;
+    const tiles = containerRef.current?.querySelectorAll<HTMLElement>(".gallery-tile");
+    const finishSwitch = () => {
+      enteredRef.current.clear();
+      setCategory(next);
+      setCount(INITIAL_BATCH);
+      switchingRef.current = false;
+    };
+    if (!tiles || !tiles.length) return void finishSwitch();
+
+    switchingRef.current = true;
+    // Gradually hide the current photos before the new category's photos mount and fade in.
+    gsap.to(tiles, {
+      opacity: 0,
+      y: -24,
+      scale: 0.94,
+      duration: 0.35,
+      stagger: 0.015,
+      ease: "power1.in",
+      onComplete: finishSwitch,
+    });
+  };
+
+  return (
+    <>
+      <GalleryTabs active={category} onChange={handleTabChange} />
+      <div ref={containerRef} className="mt-10 flex gap-4 max-md:mt-8">
+        {columns.map((col, ci) => (
+          <div key={ci} className="flex flex-1 flex-col gap-4">
+            {col.map(({ tile, index }) => (
+              <div
+                key={tile.key}
+                data-key={tile.key}
+                className={cn("gallery-tile w-full overflow-hidden rounded-2xl will-change-transform", HEIGHTS[index % HEIGHTS.length])}
+              >
+                <img
+                  src={tile.src}
+                  alt={`${category} interior`}
+                  loading={index < 4 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="h-full w-full object-cover select-none"
+                />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div ref={sentinelRef} aria-hidden className="h-1 w-full" />
+    </>
+  );
+}
+
+export function GalleryPage() {
+  return (
+    <>
+      <section className="bg-sand text-pine-green overflow-x-clip">
+        <div className="wrapper pt-40 pb-24 max-md:pt-28 max-md:pb-14">
+          <GallerySection />
+        </div>
+      </section>
+      <Footer />
+    </>
+  );
+}

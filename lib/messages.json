@@ -10,6 +10,7 @@
    "retailSpaces": "Retail Spaces",
    "location": "Location",
    "amenities": "Amenities",
+   "gallery": "Gallery",
    "contact": "Contact",
    "about": "About the investor"
   }
@@ -54,16 +55,6 @@
    "office": { "name": "JTrace Construction", "address": "9514 Alta Mira Dr", "lat": 32.8256339, "lng": -96.6959819 },
    "locations": [
     {
-     "name": "Casa Linda Plaza",
-     "lat": 32.83347,
-     "lng": -96.70025,
-     "icon": "pin",
-     "carDistance": "2 min",
-     "walkDistance": "15 min",
-     "description": "Casa Linda Plaza is a neighborhood shopping center at Garland Road and Buckner Boulevard, the closest everyday stop to 9514 Alta Mira Dr. It brings together grocery, dining, shops and services, so errands and a quick bite are a short drive away.",
-     "image": "/home/around/casa-linda-plaza.webp"
-    },
-    {
      "name": "White Rock Lake",
      "lat": 32.83671,
      "lng": -96.71472,
@@ -72,46 +63,6 @@
      "walkDistance": null,
      "description": "White Rock Lake is one of Dallas's best-loved outdoor destinations: a reservoir completed in 1911, ringed by parkland and a roughly nine-mile hike-and-bike trail. Walkers, cyclists, sailors and picnickers all share the shoreline just northwest of the neighborhood.",
      "image": "/home/around/white-rock-lake.webp"
-    },
-    {
-     "name": "Dallas Arboretum",
-     "lat": 32.82325,
-     "lng": -96.71687,
-     "icon": "pin",
-     "carDistance": "6 min",
-     "walkDistance": null,
-     "description": "The Dallas Arboretum and Botanical Garden spreads across 66 acres on the southeastern shore of White Rock Lake. Known for its seasonal displays, including the spring Dallas Blooms festival and the autumn pumpkin patch, plus the Children's Adventure Garden and lakeside views.",
-     "image": "/home/around/dallas-arboretum.webp"
-    },
-    {
-     "name": "Lakewood Theater",
-     "lat": 32.81194,
-     "lng": -96.75325,
-     "icon": "pin",
-     "carDistance": "11 min",
-     "walkDistance": null,
-     "description": "Opened in 1938, the Lakewood Theater is a historic neighborhood landmark on Abrams Road. Today it hosts live performances and anchors the Lakewood shopping and dining district, one of the most characterful corners of East Dallas.",
-     "image": "/home/around/lakewood-theater.webp"
-    },
-    {
-     "name": "Fair Park",
-     "lat": 32.7802,
-     "lng": -96.7594,
-     "icon": "pin",
-     "carDistance": "13 min",
-     "walkDistance": null,
-     "description": "Fair Park is a 277-acre National Historic Landmark and home of the State Fair of Texas. Its Art Deco buildings date from the 1936 Texas Centennial Exposition, and the grounds also include the Cotton Bowl Stadium, museums, and year-round concerts and events.",
-     "image": "/home/around/fair-park.webp"
-    },
-    {
-     "name": "Dallas Love Field",
-     "lat": 32.84524,
-     "lng": -96.84732,
-     "icon": "airport",
-     "carDistance": "25 min",
-     "walkDistance": null,
-     "description": "Dallas Love Field is the city's close-in commercial airport, about six miles northwest of downtown Dallas, and the home base of Southwest Airlines. Its compact terminal makes it a convenient gateway for business and leisure travel across the United States.",
-     "image": "/home/around/dallas-love-field.webp"
     }
    ]
   },

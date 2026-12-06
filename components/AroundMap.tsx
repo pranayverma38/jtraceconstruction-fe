@@ -133,9 +133,9 @@ function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: number | null; o
       <directionalLight position={[10, 0, 20]} intensity={10} />
       <group
         ref={group}
-        position={[2.05, 1.26, 0.44]}
+        position={[2.15, 1.15, 0.44]}
         rotation={[BASE_ROT_X, 0, BASE_ROT_Z]}
-        scale={0.68}
+        scale={0.9}
         onPointerMove={(e) => {
           if (e.uv && mat.current) mat.current.uniforms.uMouse.value.copy(e.uv);
         }}
@@ -167,7 +167,7 @@ function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: number | null; o
 
 export default function AroundMap({ hoveredIndex, onHoverChange }: { hoveredIndex: number | null; onHoverChange: (i: number | null) => void }) {
   return (
-    <Canvas camera={{ position: [0, -0.2, 4.5], fov: 45 }} className="absolute top-0 left-0 h-full w-full">
+    <Canvas camera={{ position: [0, -0.1, 4.1], fov: 42 }} className="absolute top-0 left-0 h-full w-full">
       <fog attach="fog" args={["#FDFBEF", 4, 8]} />
       <Scene hoveredIndex={hoveredIndex} onHoverChange={onHoverChange} />
     </Canvas>

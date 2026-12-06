@@ -1,7 +1,7 @@
 "use client";
 import { Hero } from "./Hero";
 import { Introduction } from "./Introduction";
-import { Location, BusinessSpaces } from "./ImageSections";
+import { BusinessSpaces } from "./ImageSections";
 import { Around } from "./Around";
 import { BusinessSpacesOptions } from "./OptionVariants";
 import { Roots } from "./Roots";
@@ -22,7 +22,6 @@ export function HomePage() {
       <div className="overflow-x-clip">
         <Hero />
         <Introduction />
-        <Location />
         <Around />
         {SHOW_BUSINESS_SECTION ? <BusinessSpaces /> : null}
         {SHOW_BUSINESS_SECTION ? <BusinessSpacesOptions /> : null}

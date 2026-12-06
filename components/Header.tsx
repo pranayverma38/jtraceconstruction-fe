@@ -14,6 +14,7 @@ const LINKS = [
   { key: "business", href: "/#BusinessSpaces" },
   { key: "retailSpaces", href: "/#BusinessSpacesOptions" },
   { key: "location", href: "/#Around" },
+  { key: "gallery", href: "/gallery" },
   { key: "contact", href: "/contact" },
   { key: "about", href: "/about-the-investor" },
 ] as const;
