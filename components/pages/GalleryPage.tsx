@@ -49,9 +49,80 @@ function getColumnCount() {
   return 2;
 }
 
+type LightboxImage = { src: string; alt: string };
+
+/** Fullscreen preview with a gradual open/close animation; works for mouse and touch alike. */
+function Lightbox({ image, onClose }: { image: LightboxImage | null; onClose: () => void }) {
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closingRef = useRef(false);
+
+  useEffect(() => {
+    if (!image) return;
+    closingRef.current = false;
+    const overlay = overlayRef.current;
+    const dialog = dialogRef.current;
+    if (!overlay || !dialog) return;
+    gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" });
+    gsap.fromTo(dialog, { opacity: 0, scale: 0.85, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power3.out" });
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [image]);
+
+  const close = () => {
+    if (closingRef.current || !image) return;
+    closingRef.current = true;
+    const overlay = overlayRef.current;
+    const dialog = dialogRef.current;
+    if (!overlay || !dialog) return void onClose();
+    gsap.to(dialog, { opacity: 0, scale: 0.85, y: 24, duration: 0.3, ease: "power1.in" });
+    gsap.to(overlay, { opacity: 0, duration: 0.3, ease: "power1.in", onComplete: onClose });
+  };
+
+  if (!image) return null;
+  return (
+    <div
+      ref={overlayRef}
+      onClick={close}
+      className="fixed inset-0 z-200 flex items-center justify-center bg-black/85 p-6 backdrop-blur-sm max-md:p-4"
+    >
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          close();
+        }}
+        aria-label="Close image"
+        className="border-cream-dark/60 text-cream fixed top-6 right-6 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border bg-black/50 backdrop-blur-sm transition-colors hover:bg-black/80 max-md:top-4 max-md:right-4"
+      >
+        <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true">
+          <path d="M1 1L15 15M15 1L1 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      </button>
+      <div ref={dialogRef} onClick={(e) => e.stopPropagation()} className="relative max-h-full max-w-full">
+        <img
+          src={image.src}
+          alt={image.alt}
+          className="max-h-[85svh] max-w-[90vw] rounded-2xl object-contain shadow-2xl max-md:max-h-[80svh] max-md:max-w-[94vw]"
+        />
+      </div>
+    </div>
+  );
+}
+
 function GalleryTabs({ active, onChange }: { active: Category; onChange: (c: Category) => void }) {
   return (
-    <div className="-mx-6 flex gap-3 overflow-x-auto px-6 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:justify-center md:px-0">
+    <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:justify-center md:gap-3 md:px-0">
       {CATEGORIES.map((c) => (
         <button
           key={c}
@@ -59,7 +130,7 @@ function GalleryTabs({ active, onChange }: { active: Category; onChange: (c: Cat
           onClick={() => onChange(c)}
           aria-pressed={active === c}
           className={cn(
-            "menu shrink-0 cursor-pointer rounded-full border px-6 py-3 uppercase transition-all max-md:px-5 max-md:py-2.5",
+            "menu shrink-0 cursor-pointer rounded-full border px-6 py-3 uppercase transition-all max-md:px-4 max-md:py-1.5 max-md:text-[0.6875rem]",
             active === c
               ? "border-golden bg-pine-green text-cream"
               : "border-cream-dark bg-transparent text-pine-green hover:border-golden hover:bg-sand",
@@ -76,6 +147,7 @@ function GallerySection() {
   const [category, setCategory] = useState<Category>("Living");
   const [count, setCount] = useState(INITIAL_BATCH);
   const [columnCount, setColumnCount] = useState(4);
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const enteredRef = useRef<Set<string>>(new Set());
@@ -177,14 +249,27 @@ function GallerySection() {
               <div
                 key={tile.key}
                 data-key={tile.key}
-                className={cn("gallery-tile w-full overflow-hidden rounded-2xl will-change-transform", HEIGHTS[index % HEIGHTS.length])}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${category} photo`}
+                onClick={() => setLightbox({ src: tile.src, alt: `${category} interior` })}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setLightbox({ src: tile.src, alt: `${category} interior` });
+                  }
+                }}
+                className={cn(
+                  "gallery-tile group w-full cursor-pointer overflow-hidden rounded-2xl will-change-transform",
+                  HEIGHTS[index % HEIGHTS.length],
+                )}
               >
                 <img
                   src={tile.src}
                   alt={`${category} interior`}
                   loading={index < 4 ? "eager" : "lazy"}
                   decoding="async"
-                  className="h-full w-full object-cover select-none"
+                  className="h-full w-full object-cover select-none transition-transform duration-500 ease-out group-hover:scale-110"
                 />
               </div>
             ))}
@@ -192,6 +277,7 @@ function GallerySection() {
         ))}
       </div>
       <div ref={sentinelRef} aria-hidden className="h-1 w-full" />
+      <Lightbox image={lightbox} onClose={() => setLightbox(null)} />
     </>
   );
 }
