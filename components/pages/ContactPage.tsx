@@ -46,7 +46,7 @@ function Cover({ isSubmitted }: { isSubmitted: boolean }) {
   return (
     <div ref={root} className="relative flex h-full w-full items-end pb-25 pl-24 max-lg:items-start max-lg:px-10 max-lg:pt-30 max-lg:pb-20 max-md:px-6 max-md:pt-27 max-md:pb-15">
       <div className={cn("absolute inset-0 overflow-hidden", isSubmitted ? "max-lg:block" : "max-lg:hidden")}>
-        <img ref={img} src="/contact/contact.webp" alt="Contact cover image" draggable={false} loading="eager" className="absolute inset-0 h-full w-full scale-120 object-cover" />
+        <img ref={img} src="https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/4001university-43.webp" alt="Contact cover image" draggable={false} loading="eager" className="absolute inset-0 h-full w-full scale-120 object-cover" />
       </div>
       <div className={cn("text-cream relative z-1 gap-5 max-lg:flex max-lg:w-full max-lg:justify-between max-md:flex-col", isSubmitted ? "max-lg:pointer-events-none max-lg:opacity-0" : "max-lg:pointer-events-auto max-lg:opacity-100")}>
         <SplitReveal as="h1" className="heading-1 text-sand uppercase max-lg:flex-1">
