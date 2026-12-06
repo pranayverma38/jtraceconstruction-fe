@@ -286,3 +286,28 @@ html.lenis, html.lenis body { height: auto; }
 .budget-slider-bubble {
   pointer-events: none;
 }
+
+/* ---------- Form field overrides ---------- */
+input,
+textarea,
+select {
+  color: inherit;
+  caret-color: var(--color-cream);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-sand);
+  -webkit-box-shadow: 0 0 0 1000px transparent inset;
+  box-shadow: 0 0 0 1000px transparent inset;
+  background-color: transparent;
+  caret-color: var(--color-cream);
+  transition: background-color 9999s ease-out 0s;
+}
