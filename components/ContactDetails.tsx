@@ -21,8 +21,8 @@ type ContactDetailsProps = {
 
 const ITEMS = [
   { label: "Instagram", value: CONTACT_DETAILS.instagramHandle, href: CONTACT_DETAILS.instagramUrl, external: true },
-  { label: "Email", value: CONTACT_DETAILS.email, href: `mailto:${CONTACT_DETAILS.email}` },
-  { label: "Phone", value: CONTACT_DETAILS.phoneDisplay, href: CONTACT_DETAILS.phoneHref },
+  { label: "Email", value: CONTACT_DETAILS.email, href: `mailto:${CONTACT_DETAILS.email}`, external: false },
+  { label: "Phone", value: CONTACT_DETAILS.phoneDisplay, href: CONTACT_DETAILS.phoneHref, external: false },
   { label: "Address", value: CONTACT_DETAILS.address, href: CONTACT_DETAILS.addressUrl, external: true },
 ] as const;
 
