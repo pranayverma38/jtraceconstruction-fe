@@ -38,8 +38,7 @@ const TILES: Tile[] = [
 const FEATURE = {
   src: "/stillform/images/apartment-living.webp",
   alt: "Featured J-Trace residence",
-  // Placeholder: point this at the real gallery page/route once it exists.
-  href: "#",
+  href: "/gallery",
   cta: "View Gallery",
 };
 
