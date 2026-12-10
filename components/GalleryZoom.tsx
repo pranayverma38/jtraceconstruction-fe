@@ -45,7 +45,7 @@ const FEATURE = {
 };
 
 /** Gallery room categories, kept in sync with GalleryPage's `CATEGORIES`. */
-const CATEGORIES = ["Living", "Bathroom", "Exterior", "Dining", "Bedroom"];
+const CATEGORIES = ["Living", "Bathroom", "Exterior", "Dining", "Bedroom", "Kitchen", "Details"];
 
 export function GalleryZoom() {
   const root = useRef<HTMLElement>(null);

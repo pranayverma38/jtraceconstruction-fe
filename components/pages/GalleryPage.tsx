@@ -7,9 +7,9 @@ import { Footer } from "@/components/Footer";
 
 const IMG_BASE = "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/gallery/";
 
-type Category = "Living" | "Bathroom" | "Exterior" | "Dining" | "Bedroom";
+type Category = "Living" | "Bathroom" | "Exterior" | "Dining" | "Bedroom" | "Kitchen" | "Details";
 
-const CATEGORIES: Category[] = ["Living", "Bathroom", "Exterior", "Dining", "Bedroom"];
+const CATEGORIES: Category[] = ["Living", "Bathroom", "Exterior", "Dining", "Bedroom", "Kitchen", "Details"];
 
 /**
  * Supplied photos spread across the gallery categories (shuffled once, fixed here so the
@@ -23,6 +23,8 @@ const IMAGES_BY_CATEGORY: Record<Category, string[]> = {
   Exterior: toUrls(["19", "11", "29", "21"]),
   Dining: toUrls(["20", "31", "14", "28"]),
   Bedroom: toUrls(["17", "18", "10", "13"]),
+  Kitchen: toUrls(["12", "13", "14", "15", "17", "18", "20", "21", "22", "23", "26"]),
+  Details: toUrls(["10", "11", "16", "19", "24", "25", "27", "28", "29", "30", "31", "32"]),
 };
 
 /** Cycled per tile so the masonry columns have an organic, varied rhythm. */
@@ -51,6 +53,10 @@ function getColumnCount() {
 }
 
 type LightboxImage = { src: string; alt: string };
+
+function getImageAlt(category: Category) {
+  return category === "Details" ? "Architectural detail photo" : `${category} photo`;
+}
 
 /** Fullscreen preview with a gradual open/close animation; works for mouse and touch alike. */
 function Lightbox({ image, onClose }: { image: LightboxImage | null; onClose: () => void }) {
@@ -264,11 +270,11 @@ function GallerySection() {
                 role="button"
                 tabIndex={0}
                 aria-label={`Open ${category} photo`}
-                onClick={() => setLightbox({ src: tile.src, alt: `${category} interior` })}
+                onClick={() => setLightbox({ src: tile.src, alt: getImageAlt(category) })}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setLightbox({ src: tile.src, alt: `${category} interior` });
+                    setLightbox({ src: tile.src, alt: getImageAlt(category) });
                   }
                 }}
                 className={cn(
@@ -278,7 +284,7 @@ function GallerySection() {
               >
                 <img
                   src={tile.src}
-                  alt={`${category} interior`}
+                  alt={getImageAlt(category)}
                   loading={index < 4 ? "eager" : "lazy"}
                   decoding="async"
                   className="h-full w-full object-cover select-none transition-transform duration-500 ease-out group-hover:scale-110"

@@ -13,10 +13,17 @@ const NUM2_AT = 0.33, NUM3_AT = 0.75, NUM_DUR = 0.14;
 const SCRUB = { trigger: ".scroller", start: "top top", end: "bottom bottom", scrub: true } as const;
 const pct = (n: number) => `${100 * n}% top`;
 
-const BLOB1_START = "M553.198 0.00122967L189.96 2.32976C163.484 2.49949 140.431 20.4481 133.781 46.0702L1.88108 554.296C-5.39412 582.328 8.9737 611.457 35.6469 622.752L499.834 819.32C537.355 835.208 579.21 808.786 580.992 768.087L611.943 60.9657C613.404 27.5877 586.616 -0.212979 553.198 0.00122967Z";
-const BLOB1_END = "M612.999 748.068V103C612.999 53.8486 568.667 17.6575 522.631 29.2268L295.544 86.2962C274.234 91.6517 256.362 106.645 246.852 127.146L7.28559 616.516C-13.3912 661.088 11.8848 713.945 58.5972 723.818L525.25 822.446C570.586 832.028 612.999 796.077 612.999 748.068Z";
-const BLOB2_START = "M0.00102513 662.73L1.39093e-10 67.2785C-8.67027e-05 23.7338 40.7156 -8.32866 82.9967 1.92087L291.561 52.4799C311.134 57.2245 327.547 70.5073 336.282 88.67L556.309 546.185C575.299 585.673 552.085 632.5 509.182 641.246L80.5926 728.624C38.9549 737.112 0.00109921 705.263 0.00102513 662.73Z";
-const BLOB2_END = "M536.07 261.245L562.89 534.277C564.225 547.866 553.215 559.504 539.519 558.983L39.3218 539.961C27.4842 539.511 18.0011 530.038 17.5825 518.245L0.0149346 23.3565C-0.589468 6.32949 17.2665 -5.17794 32.6102 2.35034L523.555 243.229C530.574 246.673 535.308 253.488 536.07 261.245Z";
+// Builds a rounded-rectangle clip path (as an SVG path "d" string) filling the given viewBox.
+const roundedRectPath = (width: number, height: number, radius: number) => {
+  const r = Math.min(radius, width / 2, height / 2);
+  return `M${r},0 H${width - r} A${r},${r} 0 0 1 ${width},${r} V${height - r} A${r},${r} 0 0 1 ${width - r},${height} H${r} A${r},${r} 0 0 1 0,${height - r} V${r} A${r},${r} 0 0 1 ${r},0 Z`;
+};
+// Frame clip shapes - rectangular with rounded corners (START/END are identical since the frame's
+// size/position change is already animated separately via CSS; only the crop shape is fixed here).
+const BLOB1_START = roundedRectPath(612, 824, 36);
+const BLOB1_END = roundedRectPath(612, 824, 36);
+const BLOB2_START = roundedRectPath(563, 559, 36);
+const BLOB2_END = roundedRectPath(563, 559, 36);
 
 type Img = { className: string; href: string; width: number; height: number; x?: number; y?: number; preserveAspectRatio?: string; opacity: number };
 const FRAME1_IMGS: Img[] = [
@@ -123,6 +130,9 @@ function IntroDesktop() {
     const master = g.timeline({ scrollTrigger: SCRUB }).set(".screen1", { pointerEvents: "auto" }).to(".morphWrapper", { scale: 1, filter: "blur(0px)", opacity: 1, ease: "power1.inOut", duration: T_FADE_IN }, T_START);
     master
       .to("#morphClip1 path", { morphSVG: BLOB1_END, ease: "none", duration: T_MORPH_DUR }, T_MORPH_AT)
+      // Frame2 renders above frame1 while it's the small accent photo (screen1); once it grows into
+      // the dominant image (screen2) frame1 becomes the smaller accent and should sit on top instead.
+      .set("#frame2", { zIndex: 0 }, T_MORPH_AT)
       .to("#frame1", { width: s.w1, right: s.r1, top: s.t1, height: s.h1, ease: "power1.inOut", duration: T_MORPH_DUR }, T_MORPH_AT)
       .to(".morph1ImgA", { opacity: 0, duration: T_MORPH_DUR }, T_MORPH_AT)
       .to(".morph1ImgB", { opacity: 1, duration: T_MORPH_DUR }, T_MORPH_AT)
@@ -168,7 +178,7 @@ function IntroDesktop() {
               <div className="wrapper relative flex h-full justify-end">
                 <div className="morphWrapper relative h-full w-1/2 max-lg:w-full">
                   <MorphFrame frameId="frame1" className="absolute top-0 right-0 z-1 h-full w-150 max-xl:w-103 max-lg:h-[50vh] max-lg:top-auto max-lg:bottom-10 max-lg:-right-10" viewBox="0 0 612 824" clipId="morphClip1" startPath={BLOB1_START} images={FRAME1_IMGS} />
-                  <MorphFrame frameId="frame2" className="absolute bottom-25 -left-10 h-108 w-82 max-xl:w-56 max-lg:bottom-10 max-lg:left-0" viewBox="0 0 563 559" clipId="morphClip2" startPath={BLOB2_START} images={FRAME2_IMGS} />
+                  <MorphFrame frameId="frame2" className="absolute z-2 bottom-25 -left-6 h-81 w-62 shadow-2xl max-xl:w-42 max-lg:bottom-10 max-lg:left-4 max-lg:h-[26vh]" viewBox="0 0 563 559" clipId="morphClip2" startPath={BLOB2_START} images={FRAME2_IMGS} />
                 </div>
               </div>
             </div>

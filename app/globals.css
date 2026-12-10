@@ -97,6 +97,12 @@ body[data-menu-open] { overflow: hidden; }
   to { width: 100%; }
 }
 
+/* Failsafe: if JS/hydration is very slow or fails, never leave the visitor on the loader forever. */
+@keyframes loader-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+.loader { animation: loader-failsafe 0.4s ease-out 10s forwards; }
+
 .loader-orbit { animation: loader-spin 12s linear infinite; }
 .loader-orbit-reverse { animation: loader-spin-reverse 8s linear infinite; }
 .loader-core { animation: loader-core-float 2.8s ease-in-out infinite; }

@@ -5,7 +5,7 @@ import { Icon } from "./Icon";
 import { useLenis } from "./SmoothScroll";
 
 /** Loader (0→100 % over 2 s) → hero video plays → "JTRACE CONSTRUCTION" types in when the video ends. */
-export function Hero({ src = "/home/hero2.mp4", mobileSrc = "/home/hero2.mp4" }) {
+export function Hero({ src = "/home/hero2.mp4" }) {
   const video = useRef<HTMLVideoElement>(null);
   const shadow = useRef<HTMLDivElement>(null);
   const textWrap = useRef<HTMLDivElement>(null);
@@ -18,7 +18,7 @@ export function Hero({ src = "/home/hero2.mp4", mobileSrc = "/home/hero2.mp4" })
     () => {
       const v = video.current!;
       lenisRef.current?.stop();
-      v.src = window.matchMedia("(max-width: 600px)").matches && mobileSrc ? mobileSrc : src;
+      v.src = src; // same video on mobile and desktop
       v.load();
       gsap.delayedCall(2, () => {
         gsap.to(".loader", {
