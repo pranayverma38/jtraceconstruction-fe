@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 import { Footer } from "@/components/Footer";
@@ -143,8 +144,17 @@ function GalleryTabs({ active, onChange }: { active: Category; onChange: (c: Cat
   );
 }
 
+/** Resolves the `?category=` query param (case-insensitive) to a known category, falling back to "Living". */
+function resolveCategory(raw: string | null): Category {
+  const match = CATEGORIES.find((c) => c.toLowerCase() === raw?.toLowerCase());
+  return match ?? "Living";
+}
+
 function GallerySection() {
-  const [category, setCategory] = useState<Category>("Living");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [category, setCategory] = useState<Category>(() => resolveCategory(searchParams.get("category")));
   const [count, setCount] = useState(INITIAL_BATCH);
   const [columnCount, setColumnCount] = useState(4);
   const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
@@ -223,6 +233,8 @@ function GallerySection() {
       setCategory(next);
       setCount(INITIAL_BATCH);
       switchingRef.current = false;
+      // Keep the URL shareable/bookmarkable without triggering a route transition.
+      router.replace(`${pathname}?category=${encodeURIComponent(next)}`, { scroll: false });
     };
     if (!tiles || !tiles.length) return void finishSwitch();
 
@@ -287,7 +299,9 @@ export function GalleryPage() {
     <>
       <section className="bg-sand text-pine-green overflow-x-clip">
         <div className="wrapper pt-40 pb-24 max-md:pt-28 max-md:pb-14">
-          <GallerySection />
+          <Suspense fallback={<GalleryTabs active="Living" onChange={() => {}} />}>
+            <GallerySection />
+          </Suspense>
         </div>
       </section>
       <Footer />

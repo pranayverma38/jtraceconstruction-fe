@@ -2,6 +2,8 @@
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
+import { NavLink } from "./NavLink";
+import { Icon } from "./Icon";
 
 type Tile = {
   src: string;
@@ -41,6 +43,9 @@ const FEATURE = {
   href: "/gallery",
   cta: "View Gallery",
 };
+
+/** Gallery room categories, kept in sync with GalleryPage's `CATEGORIES`. */
+const CATEGORIES = ["Living", "Bathroom", "Exterior", "Dining", "Bedroom"];
 
 export function GalleryZoom() {
   const root = useRef<HTMLElement>(null);
@@ -173,15 +178,38 @@ export function GalleryZoom() {
           </div>
         </div>
 
-        {/* Subtle dim so the button reads over the full-screen photo (animation only; reduced-motion keeps the plain layout) */}
+        {/* Subtle dim so the text reads over the full-screen photo (animation only; reduced-motion keeps the plain layout) */}
         <div className="gz-shade pointer-events-none absolute inset-0 bg-black/30 opacity-0 motion-reduce:hidden" />
-        <div className="gz-caption pointer-events-none absolute inset-0 flex items-center justify-center motion-reduce:items-end motion-reduce:pb-10">
-          <a
+        <div className="gz-caption pointer-events-none absolute inset-0 flex items-center justify-between gap-10 px-12 motion-reduce:items-end motion-reduce:pb-8 max-md:flex-col max-md:justify-end max-md:gap-6 max-md:px-6 max-md:pb-10">
+          {/* Left: plain large white text, vertically centred - deliberately not styled as a button */}
+          <NavLink
             href={FEATURE.href}
-            className="menu pointer-events-auto inline-flex h-14 items-center rounded-full border border-white/80 bg-white/10 px-9 text-white uppercase opacity-0 backdrop-blur-sm transition-colors hover:bg-white hover:text-black max-md:h-12 max-md:px-7 motion-reduce:border-pine-green motion-reduce:bg-transparent motion-reduce:text-pine-green motion-reduce:opacity-100 motion-reduce:hover:bg-pine-green motion-reduce:hover:text-white"
+            className="font-editorialOld pointer-events-auto text-[3.4vw] leading-[0.95] text-white uppercase opacity-0 transition-opacity hover:opacity-80 max-lg:text-[5.5vw] max-md:text-[8vw] motion-reduce:opacity-100"
           >
             {FEATURE.cta}
-          </a>
+          </NavLink>
+
+          {/* Right: category links straight into the gallery, filtered to that room */}
+          <nav
+            aria-label="Gallery categories"
+            className="flex flex-col items-end gap-6 opacity-0 max-md:w-full max-md:items-stretch max-md:gap-0 max-md:divide-y max-md:divide-white/25 motion-reduce:opacity-100"
+          >
+            {CATEGORIES.map((c) => (
+              <NavLink
+                key={c}
+                href={`/gallery?category=${encodeURIComponent(c)}`}
+                className="font-sans group pointer-events-auto inline-flex items-center gap-4 text-[1.5vw] font-normal tracking-[0.03em] text-white uppercase transition-opacity max-lg:text-[2.1vw] max-md:w-full max-md:justify-between max-md:py-3 max-md:text-[4.4vw] max-md:active:opacity-70"
+              >
+                <span className="relative block overflow-hidden">
+                  <span className="block transition-transform duration-400 ease-out group-hover:-translate-y-full">{c}</span>
+                  <span aria-hidden className="absolute top-full left-0 block transition-transform duration-400 ease-out group-hover:-translate-y-full">
+                    {c}
+                  </span>
+                </span>
+                <Icon name="arrow_right" className="h-[1.6vw] w-[4.2vw] shrink-0 text-white transition-transform duration-400 ease-out group-hover:translate-x-2 max-lg:h-4 max-lg:w-9 max-md:h-4 max-md:w-8" />
+              </NavLink>
+            ))}
+          </nav>
         </div>
       </div>
     </section>

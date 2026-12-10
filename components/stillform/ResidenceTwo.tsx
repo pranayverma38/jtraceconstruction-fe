@@ -6,7 +6,7 @@ import { Mask } from "./Mask";
 const HEADING = ["A different", "way to stay."];
 const APARTMENT = [
   {
-    image: { src: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/untitled-11.webp", alt: "Interior living space", position: "50% 50%" },
+    image: { src: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/DSC06169.webp", alt: "Interior living space", position: "50% 50%" },
     eyebrow: "",
     lines: ["Everything", "within reach."],
     copy: "A considered space for everyday living. Thoughtfully arranged rooms, warm materials, and the essentials for a comfortable stay.",
@@ -211,7 +211,7 @@ export function ResidenceTwo() {
             ))}
           </div>
           <div className="ap-label absolute bottom-[3.4%] left-[2.6%] z-20 hidden items-center gap-4 text-[11px] uppercase tracking-[0.18em] desk:flex landscape-short:flex">
-            <span>INSIDE THE HOUSE</span>
+            <span>IMAGES</span>
             <span className="flex items-center gap-1 tabular-nums">
               <span className="block h-[1.4em] overflow-hidden leading-[1.4em]">
                 <span className="ap-count-col flex flex-col">
