@@ -15,11 +15,12 @@ const LINKS = [
   { key: "retailSpaces", href: "/#BusinessSpacesOptions" },
   { key: "location", href: "/#Around" },
   { key: "gallery", href: "/gallery" },
+  { key: "team", href: "/our-team" },
   { key: "contact", href: "/contact" },
   { key: "about", href: "/about-the-investor" },
 ] as const;
 
-const VISIBLE_LINKS = LINKS.filter((link) => {
+export const VISIBLE_LINKS = LINKS.filter((link) => {
   if (!SHOW_BUSINESS_SECTION && (link.key === "business" || link.key === "retailSpaces")) return false;
   if (!SHOW_ABOUT_INVESTOR_PAGE && link.key === "about") return false;
   return true;
