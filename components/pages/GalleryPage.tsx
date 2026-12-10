@@ -4,42 +4,25 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 import { Footer } from "@/components/Footer";
+import { GALLERY_CATEGORIES, GALLERY_IMAGES, type GalleryCategory } from "@/lib/galleryManifest";
 
-const IMG_BASE = "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/gallery/";
+type Category = GalleryCategory;
 
-type Category = "Living" | "Bathroom" | "Exterior" | "Dining" | "Bedroom" | "Kitchen" | "Details";
-
-const CATEGORIES: Category[] = ["Living", "Bathroom", "Exterior", "Dining", "Bedroom", "Kitchen", "Details"];
-
-/**
- * Supplied photos spread across the gallery categories (shuffled once, fixed here so the
- * layout is stable across renders/SSR instead of re-randomizing on every load).
- */
-const toUrls = (nums: string[]) => nums.map((n) => `${IMG_BASE}4001university-${n}.jpg`);
-
-const IMAGES_BY_CATEGORY: Record<Category, string[]> = {
-  Living: toUrls(["26", "25", "12", "24", "15"]),
-  Bathroom: toUrls(["23", "27", "22", "32", "16"]),
-  Exterior: toUrls(["19", "11", "29", "21"]),
-  Dining: toUrls(["20", "31", "14", "28"]),
-  Bedroom: toUrls(["17", "18", "10", "13"]),
-  Kitchen: toUrls(["12", "13", "14", "15", "17", "18", "20", "21", "22", "23", "26"]),
-  Details: toUrls(["10", "11", "16", "19", "24", "25", "27", "28", "29", "30", "31", "32"]),
-};
+const CATEGORIES = GALLERY_CATEGORIES;
+const IMAGES_BY_CATEGORY = GALLERY_IMAGES;
 
 /** Cycled per tile so the masonry columns have an organic, varied rhythm. */
 const HEIGHTS = ["h-56", "h-72", "h-64", "h-84", "h-48", "h-76"];
 
-const POOL_SIZE = 32; // each category is padded out (by repeating its photos) so there's enough to paginate
 const INITIAL_BATCH = 8;
 const BATCH_SIZE = 8;
 
 type Tile = { key: string; src: string };
 
-/** Builds a `POOL_SIZE`-long list for a category by cycling through its (smaller) set of real photos. */
+/** Builds the tile list for a category from the published R2 objects. */
 function buildPool(category: Category): Tile[] {
   const sources = IMAGES_BY_CATEGORY[category];
-  return Array.from({ length: POOL_SIZE }, (_, i) => ({ key: `${category}-${i}`, src: sources[i % sources.length] }));
+  return sources.map((src, i) => ({ key: `${category}-${i}`, src }));
 }
 
 const POOLS: Record<Category, Tile[]> = Object.fromEntries(CATEGORIES.map((c) => [c, buildPool(c)])) as Record<Category, Tile[]>;

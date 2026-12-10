@@ -11,8 +11,8 @@ import { VISIBLE_LINKS } from "./Header";
 const [STREET, ...CITY] = CONTACT_DETAILS.address.split(", ");
 const ADDRESS_LINES = [STREET, CITY.join(", ")];
 
-const heading = "font-bre-heading text-[23px] leading-6 font-normal uppercase bsm:text-[26px] bmd:text-[29px] short:leading-5";
-const body = "font-bre-mono text-[14px] leading-[185.714%] font-normal bsm:text-[16px] bsm:leading-[187.5%] bmd:text-[18px] bmd:leading-[177.778%] short:leading-[140%] short:bmd:text-[16px] tiny:leading-[120%]";
+const heading = "[font-family:Roboto,Arial,sans-serif] text-[28px] leading-[0.95] font-bold uppercase bsm:text-[32px] bmd:text-[38px]";
+const body = "font-sans text-[14px] leading-[1.45] font-normal tracking-[0.04em] bsm:text-[15px] bmd:text-[16px]";
 const linkBase = `${body} block py-1 text-[#fff4d6] short:py-0`;
 const link = `${linkBase} uppercase`;
 
@@ -28,9 +28,15 @@ export function Footer() {
           <svg viewBox={LETS_DO_WORK_VIEWBOX} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Let's do work!" dangerouslySetInnerHTML={{ __html: LETS_DO_WORK_PATHS }} />
         </div>
         <div className="relative mt-3 flex w-full shrink-0 justify-center bmd:mt-4">
-          <img src="/brethren/bros-landscape.webp" alt="" width={2000} height={1092} className="relative z-[1] h-auto w-full max-w-[325px] px-5 bmd:max-w-[825px]" />
-          <div className="absolute bottom-0 left-0 h-[90%] w-full overflow-hidden rounded-[16px] bg-[#f7819e] bsm:rounded-[24px]">
-            <img src="/brethren/pattern.webp" alt="" className="h-full w-full object-cover opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-20" />
+          <div aria-hidden="true" className="w-full max-w-[325px] px-5 bmd:max-w-[825px]">
+            <div className="aspect-[2000/1092] w-full" />
+          </div>
+          <div className="absolute bottom-0 left-0 h-[90%] w-full overflow-hidden rounded-[16px] bsm:rounded-[24px]">
+            <img
+              src="https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/gallery/living/untitled-33-compressed.jpg"
+              alt=""
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
       </NavLink>

@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
+import { GALLERY_CATEGORIES } from "@/lib/galleryManifest";
 import { NavLink } from "./NavLink";
 import { Icon } from "./Icon";
 
@@ -44,8 +45,8 @@ const FEATURE = {
   cta: "View Gallery",
 };
 
-/** Gallery room categories, kept in sync with GalleryPage's `CATEGORIES`. */
-const CATEGORIES = ["Living", "Bathroom", "Exterior", "Dining", "Bedroom", "Kitchen", "Details"];
+/** Gallery room categories, kept in sync with the manifest generated from R2. */
+const CATEGORIES = GALLERY_CATEGORIES;
 
 export function GalleryZoom() {
   const root = useRef<HTMLElement>(null);
