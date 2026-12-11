@@ -38,6 +38,10 @@ ICONS.arrow_down = {
   viewBox: "0 0 10 25",
   inner: `<path d="M5 0.5L5 24.5" stroke="currentColor" stroke-linecap="round"/><path d="M9.5 19.5L5 24.5L0.5 19.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="bevel"/>`,
 };
+ICONS.chevron_down = {
+  viewBox: "0 0 12 8",
+  inner: `<path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+};
 ICONS.checkmark = {
   viewBox: "0 0 11 8",
   inner: `<path d="M0.640625 3.52606L3.92343 6.80896L10.0906 0.641846" stroke="currentColor" stroke-width="1.28358" stroke-linecap="round"/>`,

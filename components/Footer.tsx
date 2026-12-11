@@ -2,7 +2,6 @@
 import { M } from "@/lib/messages";
 import { SITE } from "@/lib/site";
 import { CONTACT_DETAILS } from "./ContactDetails";
-import { LETS_DO_WORK_PATHS, LETS_DO_WORK_VIEWBOX } from "@/lib/letsDoWork";
 import { NavLink } from "./NavLink";
 import { VISIBLE_LINKS } from "./Header";
 
@@ -16,33 +15,13 @@ const body = "font-sans text-[14px] leading-[1.45] font-normal tracking-[0.04em]
 const linkBase = `${body} block py-1 text-[#fff4d6] short:py-0`;
 const link = `${linkBase} uppercase`;
 
-/** Full-viewport footer (layout and styling cloned from brethrendesignco.com, content from this site). */
+/** Footer layout and styling cloned from brethrendesignco.com, content from this site. */
 export function Footer() {
   const links = M.Header.links;
   return (
-    <footer id="footer" className="brethren-scope relative flex min-h-screen min-h-[100svh] w-full flex-col overflow-x-clip bg-radial-[at_bottom_right] from-[#3E562E] to-[#2E3A26] px-4 pt-6 pb-6 text-[#fff4d6] bmd:px-8 bmd:pt-8 bmd:pb-8 blg:px-10 short:pt-4 short:pb-4 bmd:short:pt-5 bmd:short:pb-5 blg:pt-[88px] blg:short:pt-[80px]">
-      {/* "Let's Do Work!" call to action */}
-      <NavLink href="/contact" aria-label="Let's do work — get in touch" className="group flex min-h-0 w-full flex-1 cursor-pointer flex-col">
-        {/* headline scales to the space left on screen (never the photo) */}
-        <div className="relative min-h-[calc((100vw-32px)*0.1058)] w-full flex-1 bmd:min-h-[40px]">
-          <svg viewBox={LETS_DO_WORK_VIEWBOX} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Let's do work!" dangerouslySetInnerHTML={{ __html: LETS_DO_WORK_PATHS }} />
-        </div>
-        <div className="relative mt-3 flex w-full shrink-0 justify-center bmd:mt-4">
-          <div aria-hidden="true" className="w-full max-w-[325px] px-5 bmd:max-w-[825px]">
-            <div className="aspect-[2000/1092] w-full" />
-          </div>
-          <div className="absolute bottom-0 left-0 h-[90%] w-full overflow-hidden rounded-[16px] bsm:rounded-[24px]">
-            <img
-              src="https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/gallery/living/untitled-33-compressed.jpg"
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </div>
-      </NavLink>
-
+    <footer id="footer" className="brethren-scope relative flex w-full flex-col overflow-x-clip bg-radial-[at_bottom_right] from-[#3E562E] to-[#2E3A26] px-4 pt-6 pb-6 text-[#fff4d6] bmd:px-8 bmd:pt-8 bmd:pb-8 blg:px-10 short:pt-4 short:pb-4 bmd:short:pt-5 bmd:short:pb-5 blg:pt-[88px] blg:short:pt-[80px]">
       {/* columns */}
-      <div className="mt-5 flex shrink-0 flex-row flex-wrap justify-between gap-x-4 gap-y-5 bmd:mt-6 short:mt-2 short:gap-y-3">
+      <div className="flex shrink-0 flex-row flex-wrap justify-between gap-x-4 gap-y-5 bmd:mt-6 short:mt-2 short:gap-y-3">
         <div className="flex w-full flex-col gap-y-2 bmd:w-1/3">
           <div className={heading}>Explore</div>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-0 bmd:grid-cols-1 blg:grid-cols-2">
@@ -81,7 +60,6 @@ export function Footer() {
       {/* legal row */}
       <div className="flex shrink-0 flex-col justify-between gap-1 pt-4 bmd:flex-row bmd:gap-10 bmd:pt-6 short:pt-2">
         <div className={body}>All Rights Reserved {SITE.name} {SITE.year}</div>
-        <div className={body}>Site by {SITE.credit}</div>
       </div>
     </footer>
   );

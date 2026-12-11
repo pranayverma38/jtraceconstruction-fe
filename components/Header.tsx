@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { M } from "@/lib/messages";
 import { Icon } from "./Icon";
@@ -8,6 +9,7 @@ import { useMenu } from "./MenuContext";
 import { useLenis } from "./SmoothScroll";
 import { NavLink } from "./NavLink";
 import { SHOW_ABOUT_INVESTOR_PAGE, SHOW_BUSINESS_SECTION } from "@/lib/siteFlags";
+import { GALLERY_CATEGORIES } from "@/lib/galleryManifest";
 
 const LINKS = [
   { key: "home", href: "/" },
@@ -32,7 +34,9 @@ export function Header() {
   const lenisRef = useLenis();
   const panelRef = useRef<HTMLDivElement>(null);
   const [hidden, setHidden] = useState(false);
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const lastScroll = useRef(0);
+  const pathname = usePathname();
 
   // click outside closes the menu
   useEffect(() => {
@@ -47,6 +51,19 @@ export function Header() {
       document.removeEventListener("touchstart", onDown);
     };
   }, [isMenuOpen, closeMenu]);
+
+  // collapse the gallery categories sub-row whenever the mobile menu itself closes
+  useEffect(() => {
+    if (!isMenuOpen) setIsGalleryOpen(false);
+  }, [isMenuOpen]);
+
+  // the overlay menu only exists on phones; close it if the viewport grows past that
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 601px)");
+    const onChange = () => { if (mq.matches) closeMenu(); };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [closeMenu]);
 
   // lock scroll on small screens while the menu is open
   useEffect(() => {
@@ -88,20 +105,13 @@ export function Header() {
   return (
     <div
       className={cn(
-        "text-cream pointer-events-none fixed top-6 left-1/2 z-100 flex w-full max-w-160 -translate-x-1/2 justify-center rounded-[1.75rem] bg-[#1F261E]/80 backdrop-blur-lg transition-all ease-in-out max-lg:max-w-113 max-md:h-12.5 max-md:w-[calc(100%-3rem)] max-md:max-w-none max-md:overflow-y-hidden",
+        "text-cream pointer-events-none fixed top-6 left-1/2 z-100 flex w-full max-w-240 -translate-x-1/2 justify-center rounded-[1.75rem] bg-[#1F261E]/80 backdrop-blur-lg transition-all ease-in-out max-lg:max-w-[calc(100%-3rem)] max-md:w-[calc(100%-3rem)] max-md:max-w-none",
         hidden && !isMenuOpen && "max-lg:-translate-y-[calc(100%+1.5rem)]",
-        isMenuOpen && "max-md:top-0! max-md:h-full max-md:w-full max-md:overflow-y-auto! max-md:rounded-none!",
       )}
     >
-      <div
-        ref={panelRef}
-        className={cn(
-          "pointer-events-auto relative w-full overflow-hidden rounded-[1.75rem] p-2 transition-all",
-          isMenuOpen ? "pb-6 max-md:pt-8" : "pb-2",
-        )}
-      >
+      <div ref={panelRef} className="pointer-events-auto relative w-full overflow-hidden rounded-[1.75rem] p-2 pb-2 transition-all md:overflow-visible">
         <div className="relative z-10 flex items-center justify-between max-md:flex-row-reverse max-md:px-4">
-          <div className="relative z-10 flex-1 max-md:flex-0">
+          <div className="relative z-10 md:hidden">
             <button
               type="button"
               onClick={toggleMenu}
@@ -116,11 +126,66 @@ export function Header() {
               <span className="max-md:hidden">{h.menu}</span>
             </button>
           </div>
-          <NavLink href="/" className="relative z-10">
+          <NavLink href="/" className="relative z-10 shrink-0 md:pl-3" aria-label="Home">
             <Icon name="logo_symbol" className={cn("text-golden h-9 w-9 transition-all max-md:absolute max-md:top-1/2 max-md:left-0 max-md:-translate-y-1/2", isMenuOpen && "max-md:opacity-0")} />
             <Icon name="logotype" className={cn("text-golden hidden opacity-0 transition-all max-md:block", isMenuOpen ? "h-12 w-25 max-md:opacity-100" : "h-9 w-9")} />
           </NavLink>
-          <div className="relative z-10 flex flex-1 justify-end max-md:hidden">
+          <nav aria-label="Main" className="relative z-10 flex flex-1 items-center justify-center gap-1 px-4 max-md:hidden lg:gap-2">
+            {VISIBLE_LINKS.map((l) => {
+              const active = l.href === pathname;
+              if (l.key === "gallery") {
+                return (
+                  <div key={l.key} className="group/gallery relative">
+                    <NavLink
+                      href={l.href}
+                      aria-current={active ? "page" : undefined}
+                      aria-haspopup="true"
+                      className={cn(
+                        "group menu relative flex items-center gap-1.5 overflow-hidden rounded-full px-3 py-2 whitespace-nowrap uppercase transition-colors duration-300 hover:bg-green/25 lg:px-4",
+                        active ? "text-accent" : "text-cream",
+                      )}
+                    >
+                      <span className="relative overflow-hidden">
+                        <span className="block transition-transform duration-500 group-hover:-translate-y-[150%]">{h.links[l.key]}</span>
+                        <span aria-hidden className="text-accent absolute inset-x-0 top-full block text-center transition-all duration-500 group-hover:top-1/2 group-hover:-translate-y-1/2">{h.links[l.key]}</span>
+                      </span>
+                      <Icon name="chevron_down" className="h-1.5 w-2.5 shrink-0 transition-transform duration-300 group-hover/gallery:-rotate-180" />
+                      <span aria-hidden className={cn("bg-accent absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full transition-opacity", active ? "opacity-100" : "opacity-0")} />
+                    </NavLink>
+                    <div className="invisible absolute top-full left-1/2 z-20 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover/gallery:visible group-hover/gallery:opacity-100 group-focus-within/gallery:visible group-focus-within/gallery:opacity-100">
+                      <div className="flex min-w-44 flex-col gap-0.5 rounded-2xl border border-cream/10 bg-[#1F261E] p-2 shadow-xl">
+                        {GALLERY_CATEGORIES.map((c) => (
+                          <NavLink
+                            key={c}
+                            href={`/gallery?category=${encodeURIComponent(c)}`}
+                            className="rounded-full px-4 py-2 text-sm whitespace-nowrap text-cream uppercase transition-colors hover:bg-green/25 hover:text-accent"
+                          >
+                            {c}
+                          </NavLink>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              return (
+                <NavLink
+                  key={l.key}
+                  href={l.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "group menu relative overflow-hidden rounded-full px-3 py-2 whitespace-nowrap uppercase transition-colors duration-300 hover:bg-green/25 lg:px-4",
+                    active ? "text-accent" : "text-cream",
+                  )}
+                >
+                  <span className="block transition-transform duration-500 group-hover:-translate-y-[150%]">{h.links[l.key]}</span>
+                  <span aria-hidden className="text-accent absolute inset-x-0 top-full block text-center transition-all duration-500 group-hover:top-1/2 group-hover:-translate-y-1/2">{h.links[l.key]}</span>
+                  <span aria-hidden className={cn("bg-accent absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full transition-opacity", active ? "opacity-100" : "opacity-0")} />
+                </NavLink>
+              );
+            })}
+          </nav>
+          <div className="relative z-10 flex shrink-0 justify-end max-lg:hidden">
             <NavLink href="/contact">
               <Button variant="darkOutline" className="text-sand h-10 min-w-0" spanClassName="gap-4">
                 {h.cta}
@@ -130,32 +195,101 @@ export function Header() {
           </div>
         </div>
 
-        {/* expanding menu */}
-        <div className={cn("grid grid-cols-1 transition-all max-md:h-9/10 max-md:flex-1", isMenuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr] max-md:grid-rows-[1fr]")}>
-          <div className="flex h-full flex-col items-center justify-start overflow-hidden transition-all duration-500 max-md:justify-between max-md:gap-5">
-            <nav className="mt-12 flex flex-col max-md:mt-10">
-              {VISIBLE_LINKS.map((l, i) => (
-                <NavLink
-                  key={l.key}
-                  href={l.href}
-                  style={{ transitionDelay: isMenuOpen ? `${(i + 1) * 70}ms` : "0ms" }}
-                  className={cn("group heading-3 relative w-full overflow-hidden text-center transition max-md:text-[2rem]", isMenuOpen ? "opacity-100" : "opacity-0")}
+        {/* expanding menu: horizontal, stays inside the pill instead of going full-screen */}
+        <div className={cn("grid grid-cols-1 overflow-hidden transition-all duration-500 ease-in-out md:hidden", isMenuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+          <div className="min-h-0 overflow-hidden">
+            <div className="flex flex-col gap-3 px-1 pt-3 pb-1">
+              <div className="relative">
+                <nav
+                  aria-label="Mobile"
+                  className="flex items-center gap-1 overflow-x-auto px-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
-                  <span className="text-cream-dark block translate-y-0 py-1 leading-tight transition group-hover:-translate-y-full">{h.links[l.key]}</span>
-                  <span className="text-accent absolute top-1/2 left-0 block w-full translate-y-full py-1 text-center italic transition group-hover:-translate-y-1/2">{h.links[l.key]}</span>
+                  {VISIBLE_LINKS.map((l, i) => {
+                    const active = l.href === pathname;
+                    if (l.key === "gallery") {
+                      return (
+                        <div key={l.key} className="flex shrink-0 items-stretch">
+                          <NavLink
+                            href={l.href}
+                            aria-current={active ? "page" : undefined}
+                            style={{ transitionDelay: isMenuOpen ? `${(i + 1) * 60}ms` : "0ms" }}
+                            className={cn(
+                              "group relative shrink-0 overflow-hidden rounded-full py-2 pl-3.5 text-sm whitespace-nowrap uppercase transition-all duration-300 hover:bg-green/25",
+                              active ? "text-accent" : "text-cream",
+                              isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
+                            )}
+                          >
+                            {h.links[l.key]}
+                            <span aria-hidden className={cn("bg-accent absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full transition-opacity", active ? "opacity-100" : "opacity-0")} />
+                          </NavLink>
+                          <button
+                            type="button"
+                            onClick={() => setIsGalleryOpen((v) => !v)}
+                            aria-expanded={isGalleryOpen}
+                            aria-label="Toggle gallery categories"
+                            style={{ transitionDelay: isMenuOpen ? `${(i + 1) * 60}ms` : "0ms" }}
+                            className={cn(
+                              "flex shrink-0 items-center rounded-full py-2 pr-3 pl-1.5 transition-all duration-300 hover:bg-green/25",
+                              isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
+                            )}
+                          >
+                            <Icon name="chevron_down" className={cn("text-cream-dark h-2 w-2.5 transition-transform duration-300", isGalleryOpen && "rotate-180")} />
+                          </button>
+                        </div>
+                      );
+                    }
+                    return (
+                      <NavLink
+                        key={l.key}
+                        href={l.href}
+                        aria-current={active ? "page" : undefined}
+                        style={{ transitionDelay: isMenuOpen ? `${(i + 1) * 60}ms` : "0ms" }}
+                        className={cn(
+                          "group relative shrink-0 overflow-hidden rounded-full px-3.5 py-2 text-sm whitespace-nowrap uppercase transition-all duration-300 hover:bg-green/25",
+                          active ? "text-accent" : "text-cream",
+                          isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
+                        )}
+                      >
+                        {h.links[l.key]}
+                        <span aria-hidden className={cn("bg-accent absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full transition-opacity", active ? "opacity-100" : "opacity-0")} />
+                      </NavLink>
+                    );
+                  })}
+                </nav>
+                <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-[#1F261E] to-transparent" />
+                <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-[#1F261E] to-transparent" />
+              </div>
+              <div className={cn("grid grid-cols-1 overflow-hidden transition-all duration-300 ease-in-out", isGalleryOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                <div className="min-h-0 overflow-hidden">
+                  <nav
+                    aria-label="Gallery categories"
+                    className="flex items-center gap-1 overflow-x-auto px-1 pt-0.5 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  >
+                    {GALLERY_CATEGORIES.map((c) => (
+                      <NavLink
+                        key={c}
+                        href={`/gallery?category=${encodeURIComponent(c)}`}
+                        className="text-cream-dark border-cream/15 shrink-0 rounded-full border px-3 py-1.5 text-xs whitespace-nowrap uppercase transition-colors hover:bg-green/25 hover:text-accent"
+                      >
+                        {c}
+                      </NavLink>
+                    ))}
+                  </nav>
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-3 px-2">
+                <div className="flex gap-3 text-xs uppercase">
+                  <span className="text-cream-dark">ENG</span>
+                  <span className="text-green">SRB</span>
+                </div>
+                <NavLink href="/contact" className="button shrink-0">
+                  <Button variant="darkOutline" className="h-10 min-w-0 px-4 text-xs" spanClassName="gap-2">
+                    {h.cta}
+                    <Icon name="arrow_right" className="text-green h-2 w-5" />
+                  </Button>
                 </NavLink>
-              ))}
-            </nav>
-            <div className="mt-8 flex gap-4 uppercase">
-              <span className="text-cream-dark">ENG</span>
-              <span className="text-green">SRB</span>
+              </div>
             </div>
-            <NavLink href="/contact" className="button mt-15 hidden w-full max-md:mt-0 max-md:inline-block max-md:px-4">
-              <Button variant="darkOutline" className="w-full">
-                {h.cta}
-                <Icon name="arrow_right" className="text-green h-2.25 w-6" />
-              </Button>
-            </NavLink>
           </div>
         </div>
       </div>
