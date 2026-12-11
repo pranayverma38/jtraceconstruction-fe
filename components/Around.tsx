@@ -14,6 +14,8 @@ export type ActiveLocation = number | "office" | null;
 function MapStage({ hoveredIndex, onHoverChange, className = "" }: { hoveredIndex: ActiveLocation; onHoverChange: (i: ActiveLocation) => void; className?: string }) {
   const [wide, setWide] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [near, setNear] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const leave = () => setLeaving(true);
     window.addEventListener("site:leave", leave);
@@ -26,9 +28,25 @@ function MapStage({ hoveredIndex, onHoverChange, className = "" }: { hoveredInde
     mq.addEventListener("change", h);
     return () => mq.removeEventListener("change", h);
   }, []);
+  // Defer fetching/mounting the Three.js map scene until the section is actually
+  // about to scroll into view, instead of loading it eagerly on homepage mount.
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: "600px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const s = "calc(100% - 140px)";
   return (
-    <div className={`absolute top-1/2 right-0 z-10 w-[70vw] -translate-y-1/2 overflow-hidden bg-inherit max-xl:w-[60vw] ${className}`} style={{ aspectRatio: "16 / 9", borderRadius: "1.25rem" }}>
+    <div ref={stageRef} className={`absolute top-1/2 right-0 z-10 w-[70vw] -translate-y-1/2 overflow-hidden bg-inherit max-xl:w-[60vw] ${className}`} style={{ aspectRatio: "16 / 9", borderRadius: "1.25rem" }}>
       <svg className="absolute inset-0 h-full w-full" xmlns="http://www.w3.org/2000/svg" style={{ overflow: "visible", pointerEvents: "none", position: "absolute" }}>
         <defs>
           <filter id="feathered-mask-filter"><feGaussianBlur stdDeviation={24} /></filter>
@@ -38,7 +56,7 @@ function MapStage({ hoveredIndex, onHoverChange, className = "" }: { hoveredInde
         </defs>
       </svg>
       <div className="absolute inset-0" style={{ mask: "url(#feathered-mask)", WebkitMask: "url(#feathered-mask)" }}>
-        {wide && !leaving && <AroundMap hoveredIndex={hoveredIndex} onHoverChange={onHoverChange} />}
+        {wide && !leaving && near && <AroundMap hoveredIndex={hoveredIndex} onHoverChange={onHoverChange} />}
       </div>
       <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="xsmall text-golden/70 hover:text-golden pointer-events-auto absolute right-8 bottom-4 z-20 transition">Map data © OpenStreetMap contributors</a>
     </div>

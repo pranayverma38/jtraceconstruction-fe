@@ -66,7 +66,7 @@ export function BusinessSpaces() {
   return (
     <section ref={ref} id="BusinessSpaces" className="relative z-1">
       <div className="trigger relative flex min-h-screen w-full items-stretch overflow-clip py-30 max-xl:py-20 max-lg:pt-40 max-lg:pb-30">
-        <img src="/home/business/business.webp" alt="Location" className="background absolute top-1/3 h-[calc(100%+20rem)] w-full -translate-y-1/2 object-cover" loading="eager" />
+        <img src="/home/business/business.webp" alt="Location" className="background absolute top-1/3 h-[calc(100%+20rem)] w-full -translate-y-1/2 object-cover" loading="lazy" decoding="async" />
         <div className="wrapper relative z-1 flex flex-col justify-between max-lg:gap-30 max-md:gap-12">
           <SplitReveal as="h2" gsapVars={{ delay: 0.5 }} className="hero text-cream-dark uppercase w-3/4 max-md:w-3/4 max-xl:w-full max-lg:whitespace-normal">{t.heading}</SplitReveal>
           <div className="flex items-end justify-between gap-5 max-lg:flex-col max-lg:items-start">

@@ -83,8 +83,8 @@ export function ApTransition() {
       />
       <div aria-hidden="true" className="ap-transition-solid pointer-events-none absolute inset-x-0 top-0 z-[25] h-[50vh] bg-white opacity-0 desk:hidden" />
       <div aria-hidden="true" className="pointer-events-none absolute left-0 top-[-42vh] tab:top-[-52vh] z-30 h-[112vh] w-full">
-        <img src="/stillform/images/cloud-1-cropped.webp" alt="" className="ap-transition-cloud absolute left-0 top-[25%] h-auto w-full max-w-none opacity-0 desk:top-0" style={cloudStyle} />
-        <img src="/stillform/images/cloud-2-full.webp" alt="" className="ap-transition-cloud absolute left-0 top-[20%] h-auto w-full max-w-none opacity-0 desk:top-[8%]" style={cloudStyle} />
+        <img src="/stillform/images/cloud-1-cropped.webp" alt="" loading="lazy" decoding="async" className="ap-transition-cloud absolute left-0 top-[25%] h-auto w-full max-w-none opacity-0 desk:top-0" style={cloudStyle} />
+        <img src="/stillform/images/cloud-2-full.webp" alt="" loading="lazy" decoding="async" className="ap-transition-cloud absolute left-0 top-[20%] h-auto w-full max-w-none opacity-0 desk:top-[8%]" style={cloudStyle} />
       </div>
       <div className="sticky top-0 z-40 flex h-[100svh] w-full items-center justify-center px-6 desk:h-screen">
         <div className="ap-transition-copy flex flex-col items-center text-center opacity-0">

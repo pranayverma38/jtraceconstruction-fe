@@ -174,7 +174,7 @@ export function ResidenceTwo() {
         <div className="absolute inset-0">
           {APARTMENT.map((a) => (
             <div key={a.image.src} className="ap-img absolute overflow-hidden">
-              <img src={a.image.src} alt={a.image.alt} className="ap-img-inner h-full w-full object-cover will-change-transform" style={{ objectPosition: a.image.position }} />
+              <img src={a.image.src} alt={a.image.alt} loading="lazy" decoding="async" className="ap-img-inner h-full w-full object-cover will-change-transform" style={{ objectPosition: a.image.position }} />
             </div>
           ))}
           <div
