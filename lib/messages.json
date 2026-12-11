@@ -17,12 +17,12 @@
   }
  },
  "Footer": {
-  "heading": "JOIN THE WORLD OF BELGRADE ARBOR",
+  "heading": "JOIN THE WORLD OF JTRACE CONSTRUCTION",
   "subscribeText": "Subscribe to join our community and stay up to date.",
   "firstName": "First name*",
   "lastName": "Last name*",
   "email": "Email*",
-  "consent": "I consent to my information being collected in accordance with the Belgrade Arbor Privacy policy",
+  "consent": "I consent to my information being collected in accordance with the JTRACE CONSTRUCTION Privacy policy",
   "submit": "Let's begin",
   "privacyPolicy": "Privacy policy",
   "disclaimer": "",
@@ -76,7 +76,7 @@
   },
   "Residence": {
    "heading": "Residences",
-   "paragraph": "Designed with contemporary living in mind, each apartment at Belgrade Arbor balances functionality, comfort, and aesthetics. Open-plan layouts, excellent natural light, refined materials, and carefully considered details create spaces that feel both welcoming and enduring."
+   "paragraph": "Designed with contemporary living in mind, each residence balances functionality, comfort, and aesthetics. Open-plan layouts, excellent natural light, refined materials, and carefully considered details create spaces that feel both welcoming and enduring."
   },
   "ResidenceOptions": {
    "residenceTypes": [
@@ -135,7 +135,7 @@
   },
   "BusinessSpaces": {
    "heading": "Office spaces and retails",
-   "paragraph": "Business spaces and retail units at Belgrade Arbor are designed for companies of all sizes that see their business address as more than just a location—it is a reflection of their identity, reputation, and long-term vision."
+   "paragraph": "Business spaces and retail units are designed for companies of all sizes that see their business address as more than just a location-it is a reflection of their identity, reputation, and long-term vision."
   },
   "BusinessSpacesOptions": {
    "heading": "Business spaces",
@@ -160,27 +160,27 @@
     {
      "name": "Retail",
      "unitsAvailable": 18,
-     "description": "Belgrade Arbor complex features 18 retail and hospitality units distributed evenly across Wing A and Wing B. All premises are situated on the ground floor at the building's front, ensuring maximum visibility and direct street access."
+     "description": "The complex features 18 retail and hospitality units distributed evenly across Wing A and Wing B. All premises are situated on the ground floor at the building's front, ensuring maximum visibility and direct street access."
     }
    ]
   },
   "Roots": {
    "tag": "The way of living",
    "heading": "Your roots",
-   "description": "In Belgrade Arbor, each residence is crafted not merely for living, but as a space that evolves alongside you",
+   "description": "Each residence is crafted not merely for living, but as a space that evolves alongside you",
    "cta": "Explore residences"
   },
   "Amenities": {
    "tag": "WHAT SETS US APART",
    "heading": "Amenities",
-   "description": "Belgrade Arbor is more than a residence. It features two private gyms, two exclusive rooftop parks for residents and their guests, and a top-floor café-restaurant. These are curated spaces for unwinding and socializing a true sanctuary from the urban hustle, right at your doorstep."
+   "description": "This development is more than a residence. It features two private gyms, two exclusive rooftop parks for residents and their guests, and a top-floor cafe-restaurant. These are curated spaces for unwinding and socializing-a true sanctuary from the urban hustle, right at your doorstep."
   },
   "AmenitiesOptions": {
    "heading": "Amenities",
    "amenitiesTypes": [
     {
      "name": "Rooftop",
-     "description": "A place designed for an active and balanced lifestyle. A modernly equipped space that allows you to stay dedicated to yourself and your routines, with the comfort provided by life within the Belgrade Arbor complex.",
+     "description": "A place designed for an active and balanced lifestyle. A modernly equipped space that allows you to stay dedicated to yourself and your routines, with the comfort provided by life within the complex.",
      "images": [
       "/home/amenities-options/rooftop.webp"
      ]
@@ -224,7 +224,7 @@
  "Contact": {
   "title": "Submit",
   "request": "a request",
-  "description": "For more information regarding available properties at Belgrade Arbor, please fill out the form and we will contact you shortly.",
+  "description": "",
   "formFields": {
    "firstName": {
     "label": "First name",
@@ -243,11 +243,15 @@
     "label": "Phone",
     "error": "Phone is required"
    },
+   "projectLocation": {
+    "label": "Property Address / Project Location",
+    "error": "Property address / project location is required"
+   },
    "budget": {
     "label": "What is your approximate budget for this project?"
    },
    "projectDescription": {
-    "label": "Please describe your project requirements.",
+    "label": "Please Describe your project requirements",
     "error": "Please describe your project requirements"
    },
    "submitRequest": "Submit a request",
@@ -274,11 +278,11 @@
   "Projects": {
    "projects": [
     {
-     "name": "Belgrade Arbor",
+     "name": "Flagship Development",
      "location": "BELGRADE",
      "image": "/about-the-investor/slide1.webp",
      "descriptions": [
-      "Belgrade Arbor is one of our flagship projects and reflects our philosophy that every square meter should contribute to functionality, quality, and long-term value. Through a consistent approach to design, the careful selection of partners, and a strong commitment to detail, we are creating a modern mixed-use complex that meets the demands of contemporary living and working while contributing to the evolving urban identity of Belgrade."
+      "This flagship project reflects our philosophy that every square meter should contribute to functionality, quality, and long-term value. Through a consistent approach to design, the careful selection of partners, and a strong commitment to detail, we are creating a modern mixed-use complex that meets the demands of contemporary living and working while contributing to the evolving urban identity of Belgrade."
      ]
     },
     {

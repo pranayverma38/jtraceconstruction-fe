@@ -52,9 +52,11 @@ function Cover({ isSubmitted }: { isSubmitted: boolean }) {
         <SplitReveal as="h1" className="heading-1 text-sand uppercase max-lg:flex-1">
           {C.title} <span className="block">{C.request}</span>
         </SplitReveal>
-        <SplitReveal as="p" type="paragraph" triggerVars={{ start: "top bottom" }} className="paragraph text-sand mt-10 max-w-140 max-lg:mt-0 max-lg:max-w-60 max-md:max-w-full">
-          {C.description}
-        </SplitReveal>
+        {C.description ? (
+          <SplitReveal as="p" type="paragraph" triggerVars={{ start: "top bottom" }} className="paragraph text-sand mt-10 max-w-140 max-lg:mt-0 max-lg:max-w-60 max-md:max-w-full">
+            {C.description}
+          </SplitReveal>
+        ) : null}
       </div>
     </div>
   );
@@ -163,13 +165,9 @@ const requestSchema = z
     lastName: z.string().min(1, F.lastName.error),
     email: z.email(F.email.errorInvalid).min(1, F.email.error),
     phone,
+    projectLocation: z.string().trim().min(1, F.projectLocation.error),
     budget: z.number().min(BUDGET_MIN).max(BUDGET_MAX),
-    projectDescription: z.string().optional(),
-  })
-  .superRefine((v, ctx) => {
-    if (v.budget < BUDGET_DEFAULT && !v.projectDescription?.trim()) {
-      ctx.addIssue({ code: "custom", path: ["projectDescription"], message: F.projectDescription.error });
-    }
+    projectDescription: z.string().trim().min(1, F.projectDescription.error),
   });
 type RequestValues = z.infer<typeof requestSchema>;
 
@@ -179,14 +177,12 @@ function RequestForm({ onSuccess }: { onSuccess: () => void }) {
     register,
     handleSubmit,
     control,
-    watch,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<RequestValues>({
     resolver: zodResolver(requestSchema),
-    defaultValues: { firstName: "", lastName: "", email: "", phone: "", budget: BUDGET_DEFAULT, projectDescription: "" },
+    defaultValues: { firstName: "", lastName: "", email: "", phone: "", projectLocation: "", budget: BUDGET_DEFAULT, projectDescription: "" },
   });
-  const showDescription = watch("budget") < BUDGET_DEFAULT;
   const submit = async (v: RequestValues) => {
     try {
       if (!(await post("request", v, utm))) return void setError("root", { message: F.submitError });
@@ -202,27 +198,17 @@ function RequestForm({ onSuccess }: { onSuccess: () => void }) {
         <Field id="request-last-name" label={F.lastName.label} className="max-md:col-span-2" error={errors.lastName?.message} {...register("lastName")} />
         <Field id="request-email" label={F.email.label} type="email" className="max-md:col-span-2" error={errors.email?.message} {...register("email")} />
         <Field id="request-phone" label={F.phone.label} type="tel" className="max-md:col-span-2" error={errors.phone?.message} {...register("phone")} />
+        <Field id="request-project-location" label={F.projectLocation.label} className="col-span-2" error={errors.projectLocation?.message} {...register("projectLocation")} />
         <div className="col-span-2 max-md:pb-4">
           <Controller control={control} name="budget" render={({ field }) => <BudgetSlider value={field.value} onChange={field.onChange} label={F.budget.label} />} />
         </div>
-        <div
-          className={cn(
-            "col-span-2 grid overflow-hidden transition-all duration-500 ease-out",
-            showDescription ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-          )}
-          aria-hidden={!showDescription}
-        >
-          <div className="min-h-0 overflow-hidden">
-            <TextAreaField
-              id="request-project-description"
-              label={F.projectDescription.label}
-              className={cn("col-span-2 transition-transform duration-500 ease-out", showDescription ? "translate-y-0" : "-translate-y-4")}
-              error={errors.projectDescription?.message}
-              disabled={!showDescription}
-              {...register("projectDescription")}
-            />
-          </div>
-        </div>
+        <TextAreaField
+          id="request-project-description"
+          label={F.projectDescription.label}
+          className="col-span-2"
+          error={errors.projectDescription?.message}
+          {...register("projectDescription")}
+        />
       </div>
       <div className="space-y-15">
         <SubmitBlock submitting={isSubmitting} rootError={errors.root?.message} />

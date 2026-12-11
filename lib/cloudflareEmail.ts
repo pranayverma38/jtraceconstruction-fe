@@ -7,16 +7,14 @@ const CLOUDFLARE_API_BASE = "https://api.cloudflare.com/client/v4";
 const DEFAULT_EMAIL_TO = "support@jgpov.com";
 const DEFAULT_EMAIL_FROM = "submission@inquiry.jtraceconstruction.com";
 
-// Submissions with a budget strictly above this (in $K) are flagged as high priority.
-const HIGH_PRIORITY_BUDGET_THRESHOLD = 80;
-
 export type ContactSubmission = {
   firstName: string;
   lastName: string;
   email: string;
   phone: string;
+  projectLocation: string;
   budget: number;
-  projectDescription?: string;
+  projectDescription: string;
   utmSource?: string;
   utmMedium?: string;
   utmCampaign?: string;
@@ -30,9 +28,8 @@ function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 }
 
-function subjectFor(budget: number) {
-  const priority = budget > HIGH_PRIORITY_BUDGET_THRESHOLD ? "High Priority" : "Medium Priority";
-  return `${priority} - Form Submission`;
+function subjectFor() {
+  return "New Contact Form Submission";
 }
 
 function rowsFor(data: ContactSubmission): [string, string][] {
@@ -40,9 +37,10 @@ function rowsFor(data: ContactSubmission): [string, string][] {
     ["Name", `${data.firstName} ${data.lastName}`],
     ["Email", data.email],
     ["Phone", data.phone],
+    ["Property address / project location", data.projectLocation],
     ["Budget", `$${data.budget}K`],
   ];
-  if (data.projectDescription?.trim()) rows.push(["Project description", data.projectDescription.trim()]);
+  rows.push(["Project description", data.projectDescription.trim()]);
   for (const key of UTM_KEYS) {
     const value = data[key];
     if (value) rows.push([key, value]);
@@ -77,7 +75,7 @@ export async function sendContactNotificationEmail(data: ContactSubmission) {
   const res = await fetch(`${CLOUDFLARE_API_BASE}/accounts/${accountId}/email/sending/send`, {
     method: "POST",
     headers: { Authorization: `Bearer ${apiToken}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ to, from, subject: subjectFor(data.budget), html, text }),
+    body: JSON.stringify({ to, from, subject: subjectFor(), html, text }),
   });
 
   const json = await res.json().catch(() => null);

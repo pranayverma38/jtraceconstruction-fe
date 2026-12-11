@@ -3,17 +3,19 @@ import { z } from "zod";
 import { sendContactNotificationEmail } from "@/lib/cloudflareEmail";
 
 const utm = { utmSource: z.string().optional(), utmMedium: z.string().optional(), utmCampaign: z.string().optional(), utmTerm: z.string().optional(), utmContent: z.string().optional() };
-const BUDGET_THRESHOLD = 40;
 // Keep in sync with BUDGET_MAX in components/pages/ContactPage.tsx.
 const BUDGET_MAX = 150;
 const schemas = {
-  request: z
-    .object({ firstName: z.string().min(1), lastName: z.string().min(1), email: z.email(), phone: z.string().min(6), budget: z.number().min(10).max(BUDGET_MAX), projectDescription: z.string().optional(), ...utm })
-    .superRefine((v, ctx) => {
-      if (v.budget < BUDGET_THRESHOLD && !v.projectDescription?.trim()) {
-        ctx.addIssue({ code: "custom", path: ["projectDescription"], message: "Project description is required" });
-      }
-    }),
+  request: z.object({
+    firstName: z.string().min(1),
+    lastName: z.string().min(1),
+    email: z.email(),
+    phone: z.string().min(6),
+    projectLocation: z.string().trim().min(1),
+    budget: z.number().min(10).max(BUDGET_MAX),
+    projectDescription: z.string().trim().min(1),
+    ...utm,
+  }),
 } as const;
 
 /** Validates the enquiry the same way the client does, then e-mails it via Cloudflare's Email Sending API. */

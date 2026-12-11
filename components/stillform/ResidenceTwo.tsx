@@ -66,6 +66,7 @@ export function ResidenceTwo() {
       const imgs = gsap.utils.toArray<HTMLElement>(".ap-img", root);
       const inners = gsap.utils.toArray<HTMLElement>(".ap-img-inner", root);
       const heroPieces = gsap.utils.toArray<HTMLElement>(".ap-hero-piece", root);
+      const heroScrim = root.querySelector<HTMLElement>(".ap-hero-scrim");
       const texts = gsap.utils.toArray<HTMLElement>(".ap-text", root).map((t) => gsap.utils.toArray<HTMLElement>(".ap-piece", t));
       const label = root.querySelector<HTMLElement>(".ap-label");
       const countCol = root.querySelector<HTMLElement>(".ap-count-col");
@@ -93,6 +94,7 @@ export function ResidenceTwo() {
           imgs.forEach((el, i) => gsap.set(el, { ...toVars(slot(i, 0)), zIndex: N - i }));
           gsap.set(inners, { scale: (i: number) => (i === 0 ? 1 : 1.2) });
           gsap.set(heroPieces, { yPercent: 110, opacity: 0 });
+          gsap.set(heroScrim, { opacity: 0 });
           texts.forEach((t) => gsap.set(t, { yPercent: 110, opacity: 0 }));
           gsap.set(label, { opacity: 0 });
 
@@ -107,6 +109,8 @@ export function ResidenceTwo() {
           const tl = gsap.timeline({ paused: true });
           tl.addLabel("hidden", 0);
           tl.fromTo(heroPieces, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.09, ease: "power3.out", immediateRender: false }, 0);
+          // Fade the contrast shadow in alongside the hero text, once the photo is full-bleed.
+          tl.fromTo(heroScrim, { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power3.out" }, 0);
           // Bring in the first room copy as the lead image reaches its full-bleed state
           // so the transition feels immediate on both desktop and mobile.
           tl.to(texts[0], { yPercent: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out" }, 0.72);
@@ -130,6 +134,7 @@ export function ResidenceTwo() {
               tl.set(imgs[mainIndex(step - 1)], { zIndex: 2 }, t);
             }
             if (first) tl.fromTo(heroPieces, { yPercent: 0, opacity: 1 }, { yPercent: -110, opacity: 0, duration: 0.4, stagger: 0.05, ease: "power2.in", immediateRender: false }, t);
+            if (first) tl.to(heroScrim, { opacity: 0, duration: 0.4, ease: "power2.in" }, t);
             if (!first) tl.fromTo(texts[step - 2], { yPercent: 0, opacity: 1 }, { yPercent: -110, opacity: 0, duration: 0.2, stagger: 0.03, ease: "power2.in", immediateRender: false }, t);
             if (!first) tl.to(texts[step - 1], { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: "power3.out" }, t + 0.35);
             if (first) tl.to(label, { opacity: 1, duration: 0.6 }, t + 0.6);
@@ -172,7 +177,11 @@ export function ResidenceTwo() {
               <img src={a.image.src} alt={a.image.alt} className="ap-img-inner h-full w-full object-cover will-change-transform" style={{ objectPosition: a.image.position }} />
             </div>
           ))}
-          <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-4 p-6 text-white tab:p-8 desk:gap-5 desk:p-12 landscape-short:gap-2 landscape-short:p-6">
+          <div
+            aria-hidden
+            className="ap-hero-scrim pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[75%] bg-[radial-gradient(ellipse_120%_100%_at_bottom_left,_rgba(0,0,0,0.75)_0%,_rgba(0,0,0,0.45)_35%,_rgba(0,0,0,0.12)_60%,_rgba(0,0,0,0)_80%)]"
+          />
+          <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-4 p-6 text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.7),0_1px_4px_rgba(0,0,0,0.55)] tab:p-8 desk:gap-5 desk:p-12 landscape-short:gap-2 landscape-short:p-6">
             <Mask>
               <p className="ap-hero-piece text-[10px] uppercase tracking-[0.2em]">Residence 02</p>
             </Mask>

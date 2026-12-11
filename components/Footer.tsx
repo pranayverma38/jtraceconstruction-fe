@@ -10,7 +10,7 @@ import { VISIBLE_LINKS } from "./Header";
 const [STREET, ...CITY] = CONTACT_DETAILS.address.split(", ");
 const ADDRESS_LINES = [STREET, CITY.join(", ")];
 
-const heading = "font-sans text-[28px] leading-[0.95] font-bold uppercase bsm:text-[32px] bmd:text-[38px]";
+const heading = "font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-[#a68150] mb-1 bsm:text-[12px] bmd:text-[13px]";
 const body = "font-sans text-[14px] leading-[1.45] font-normal tracking-[0.04em] bsm:text-[15px] bmd:text-[16px]";
 const linkBase = `${body} block py-1 text-[#fff4d6] short:py-0`;
 const link = `${linkBase} uppercase`;
@@ -58,7 +58,7 @@ export function Footer() {
       </div>
 
       {/* legal row */}
-      <div className="flex shrink-0 flex-col justify-between gap-1 pt-4 bmd:flex-row bmd:gap-10 bmd:pt-6 short:pt-2">
+      <div className="flex shrink-0 flex-col justify-between gap-1 border-t border-[#a68150]/25 pt-4 bmd:flex-row bmd:gap-10 bmd:pt-6 short:pt-2">
         <div className={body}>All Rights Reserved {SITE.name} {SITE.year}</div>
       </div>
     </footer>

@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   title: "JTrace Construction",
-  description: "Premium apartments and business spaces in New Belgrade.",
+  description: "Premium apartments and business spaces.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
