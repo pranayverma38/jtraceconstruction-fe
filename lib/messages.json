@@ -11,9 +11,10 @@
    "location": "Location",
    "amenities": "Amenities",
    "gallery": "Gallery",
+   "about": "About Us",
    "team": "Our Team",
    "contact": "Contact",
-   "about": "About the investor"
+   "aboutInvestor": "About the investor"
   }
  },
  "Footer": {
@@ -336,6 +337,66 @@
    "heading": "At Perose Property Group, we believe that successful developments are built on a foundation of quality, responsibility, and long-term vision.",
    "description": "Through every residential, commercial, and mixed-use project we undertake, our goal is to create spaces that deliver lasting value, enhance urban environments, and improve the everyday lives of the people who use them.",
    "description2": "As we continue to grow, we remain committed to the same principles that define our work today - thoughtful planning, high construction standards, sustainable development, and attention to detail. Looking ahead, we will continue to invest in innovative projects that contribute to the future of Serbia's cities while building communities designed for generations to come."
+  }
+ },
+ "AboutUs": {
+  "Hero": {
+   "kicker": "About J-Trace Construction",
+   "heading": "Construction as Art.",
+   "paragraph": "For 13 years, J-Trace Construction has built whole-house remodels in Dallas's most established neighborhoods — Highland Park, University Park and Preston Hollow — turning a designer's vision into a home you can actually live in.",
+   "ctaPrimary": "Start a project",
+   "ctaSecondary": "Meet the team"
+  },
+  "Story": {
+   "kicker": "Our Story",
+   "heading": "Thirteen years of trust, one project at a time.",
+   "paragraph1": "For 13 years, J-Trace Construction has built whole-house remodels in Dallas's most established neighborhoods, including Highland Park, University Park and Preston Hollow. Most of our clients find us through the designers we work with, and we take that trust seriously on every project.",
+   "paragraph2": "Our clients come to us for a timeline they can count on and a finished home that honors the design. We make the construction process painless and efficient."
+  },
+  "Stats": {
+   "kicker": "By The Numbers",
+   "heading": "A small team, a sharp focus",
+   "items": [
+    { "prefix": "", "value": 13, "suffix": "", "label": "Years building in Dallas" },
+    { "prefix": "$", "value": 150, "suffix": "K+", "label": "Typical project investment" },
+    { "prefix": "", "value": 5, "suffix": "", "label": "People on our team" }
+   ],
+   "tag": "Designer-Led",
+   "tagDescription": "Most of our projects begin with a trusted interior designer."
+  },
+  "Philosophy": {
+   "kicker": "Our Philosophy",
+   "heading": "We treat construction like a craft, not a commodity.",
+   "paragraph": "A clear design vision, exceptional craftsmanship, and carefully considered details make every J-Trace project a home where comfort and timeless elegance naturally converge.",
+   "tagline": "Construction as Art."
+  },
+  "Leadership": {
+   "kicker": "Leadership",
+   "name": "Traci Flores",
+   "role": "President, J-Trace Construction",
+   "bio": "Traci Flores founded J-Trace Construction thirteen years ago and still leads every project personally. Her focus: whole-house remodels across Dallas, typically $150K and up, delivered by a close-knit team of about five. Most of her work comes through the interior designers she partners with, and the trust they place in her is something she never takes lightly.",
+   "quote": "Construction as Art.",
+   "cta": "Meet the full team"
+  },
+  "Neighborhoods": {
+   "kicker": "Where We Build",
+   "heading": "Dallas's most established neighborhoods",
+   "paragraph": "Three neighborhoods, one standard of craftsmanship.",
+   "items": [
+    { "name": "Highland Park", "blurb": "Grand lots and architectural pedigree — remodels that respect a neighborhood's history." },
+    { "name": "University Park", "blurb": "Walkable streets and classic facades, rebuilt inside for how families actually live today." },
+    { "name": "Preston Hollow", "blurb": "Private, wooded estates where craftsmanship has plenty of room to breathe." }
+   ]
+  },
+  "GalleryStrip": {
+   "kicker": "A Glimpse Inside",
+   "heading": "Spaces we've helped bring to life",
+   "cta": "View full gallery"
+  },
+  "Cta": {
+   "heading": "Let's build something that lasts.",
+   "paragraph": "Working with a designer on a whole-house remodel? We'd love to hear about it.",
+   "cta": "Get in touch"
   }
  }
 }
