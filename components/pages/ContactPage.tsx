@@ -91,7 +91,7 @@ function TextAreaField({ id, label, error, className, ...reg }: { id: string; la
 
 /* ------------------------------ budget slider ------------------------------ */
 const BUDGET_MIN = 10;
-const BUDGET_MAX = 150;
+const BUDGET_MAX = 250;
 const BUDGET_STEP = 1;
 const BUDGET_DEFAULT = 80;
 const fmtK = (v: number) => `$${v}K${v >= BUDGET_MAX ? "+" : ""}`;

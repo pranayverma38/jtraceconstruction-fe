@@ -4,7 +4,7 @@ import { sendContactNotificationEmail } from "@/lib/cloudflareEmail";
 
 const utm = { utmSource: z.string().optional(), utmMedium: z.string().optional(), utmCampaign: z.string().optional(), utmTerm: z.string().optional(), utmContent: z.string().optional() };
 // Keep in sync with BUDGET_MAX in components/pages/ContactPage.tsx.
-const BUDGET_MAX = 150;
+const BUDGET_MAX = 250;
 const schemas = {
   request: z.object({
     firstName: z.string().min(1),

@@ -56,6 +56,7 @@
    "office": {
     "name": "JTrace Construction",
     "address": "9514 Alta Mira Dr",
+   "displayAddress": "5728 Prospect Ave, Suite 1003, Dallas, TX 75206",
     "lat": 32.8256339,
     "lng": -96.6959819,
     "title": "Main Office",

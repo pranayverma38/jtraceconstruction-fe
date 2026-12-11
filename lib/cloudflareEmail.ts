@@ -5,6 +5,7 @@
 
 const CLOUDFLARE_API_BASE = "https://api.cloudflare.com/client/v4";
 const DEFAULT_EMAIL_TO = "support@jgpov.com";
+const SECONDARY_EMAIL_TO = "traci@jtraceconstruction.com";
 const DEFAULT_EMAIL_FROM = "submission@inquiry.jtraceconstruction.com";
 
 export type ContactSubmission = {
@@ -23,13 +24,15 @@ export type ContactSubmission = {
 };
 
 const UTM_KEYS = ["utmSource", "utmMedium", "utmCampaign", "utmTerm", "utmContent"] as const;
+const HIGH_PRIORITY_BUDGET_THRESHOLD = 100;
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 }
 
-function subjectFor() {
-  return "New Contact Form Submission";
+function subjectFor(budget: number) {
+  const priority = budget > HIGH_PRIORITY_BUDGET_THRESHOLD ? "High Priority" : "Medium Priority";
+  return `${priority} - New Contact Form Submission`;
 }
 
 function rowsFor(data: ContactSubmission): [string, string][] {
@@ -57,6 +60,11 @@ function bodyFor(data: ContactSubmission) {
   return { text, html };
 }
 
+function recipientsFor() {
+  const configured = process.env.CONTACT_EMAIL_TO || DEFAULT_EMAIL_TO;
+  return [...new Set([...configured.split(",").map((email) => email.trim()).filter(Boolean), SECONDARY_EMAIL_TO])];
+}
+
 /**
  * Sends a notification e-mail for a contact-form submission. Throws if the Cloudflare
  * credentials are missing or if the Cloudflare API reports a failure.
@@ -68,19 +76,22 @@ export async function sendContactNotificationEmail(data: ContactSubmission) {
     throw new Error("Cloudflare email service is not configured: missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN.");
   }
 
-  const to = process.env.CONTACT_EMAIL_TO || DEFAULT_EMAIL_TO;
   const from = process.env.CONTACT_EMAIL_FROM || DEFAULT_EMAIL_FROM;
   const { text, html } = bodyFor(data);
+  const recipients = recipientsFor();
 
-  const res = await fetch(`${CLOUDFLARE_API_BASE}/accounts/${accountId}/email/sending/send`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiToken}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ to, from, subject: subjectFor(), html, text }),
-  });
+  for (const to of recipients) {
+    const res = await fetch(`${CLOUDFLARE_API_BASE}/accounts/${accountId}/email/sending/send`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ to, from, subject: subjectFor(data.budget), html, text }),
+    });
 
-  const json = await res.json().catch(() => null);
-  if (!res.ok || !json?.success) {
-    throw new Error(`Cloudflare email send failed (${res.status}): ${JSON.stringify(json?.errors ?? json)}`);
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json?.success) {
+      throw new Error(`Cloudflare email send failed (${res.status}) for ${to}: ${JSON.stringify(json?.errors ?? json)}`);
+    }
   }
-  return json as { success: true; result: { message_id: string } };
+
+  return { success: true as const };
 }

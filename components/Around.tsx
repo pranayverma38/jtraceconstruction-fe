@@ -97,6 +97,7 @@ export function Around() {
             <div className="relative mt-8 min-h-[15rem]">
               <div className="absolute inset-0 transition-opacity" style={{ opacity: +(active === "office"), pointerEvents: active === "office" ? "auto" : "none", transitionDuration: "220ms", transitionDelay: active === "office" ? "40ms" : "0ms" }}>
                 <p className="kicker mb-4 uppercase">{t.office.title}</p>
+                <p className="paragraph text-pine-green/80">{t.office.displayAddress}</p>
                 <p className="paragraph mt-4">{t.office.description}</p>
               </div>
               {t.locations.map((l, i) => (
