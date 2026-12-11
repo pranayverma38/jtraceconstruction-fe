@@ -92,6 +92,19 @@ function Shell({ children }: { children: ReactNode }) {
     <NavContext.Provider value={{ navigate }}>
       <Header />
       <CursorTrail />
+      {pathname !== "/gallery" ? (
+        <a
+          href="/gallery"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            navigate("/gallery");
+          }}
+          className="bg-sand text-pine-green fixed top-1/2 right-0 z-90 hidden translate-x-[35%] -translate-y-1/2 rotate-90 px-6 py-4 text-xs font-medium uppercase tracking-[0.24em] transition-opacity duration-300 hover:opacity-80 md:block"
+        >
+          View Gallery
+        </a>
+      ) : null}
       <div ref={page} className="w-full">
         <main className="min-h-screen w-full">{children}</main>
       </div>

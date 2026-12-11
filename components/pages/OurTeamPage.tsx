@@ -15,7 +15,7 @@ export function OurTeamPage() {
             The people behind every J-Trace project
           </SplitReveal>
           <SplitReveal as="p" type="paragraph" triggerVars={{ start: "top bottom" }} className="paragraph text-cream/70 mt-8 max-w-xl">
-            A small, dedicated team of builders, designers, and client partners working together to bring exceptional craftsmanship to every home we touch.
+            A dedicated team of builders, designers, and client partners working together to bring exceptional craftsmanship to every home we touch.
           </SplitReveal>
         </div>
       </section>
