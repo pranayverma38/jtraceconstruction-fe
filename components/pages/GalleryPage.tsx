@@ -3,6 +3,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
+import { Icon } from "@/components/Icon";
 import { Footer } from "@/components/Footer";
 import { GALLERY_CATEGORIES, GALLERY_IMAGES, type GalleryCategory } from "@/lib/galleryManifest";
 
@@ -35,17 +36,29 @@ function getColumnCount() {
   return 2;
 }
 
-type LightboxImage = { src: string; alt: string };
+type LightboxImage = { src: string; alt: string; index: number; total: number };
 
 function getImageAlt(category: Category) {
   return category === "Details" ? "Architectural detail photo" : `${category} photo`;
 }
 
-/** Fullscreen preview with a gradual open/close animation; works for mouse and touch alike. */
-function Lightbox({ image, onClose }: { image: LightboxImage | null; onClose: () => void }) {
+/** Fullscreen preview with a gradual open/close animation and inline gallery navigation. */
+function Lightbox({
+  image,
+  onClose,
+  onPrev,
+  onNext,
+}: {
+  image: LightboxImage | null;
+  onClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+}) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closingRef = useRef(false);
+  const hasPrev = !!image && image.index > 0;
+  const hasNext = !!image && image.index < image.total - 1;
 
   useEffect(() => {
     if (!image) return;
@@ -60,6 +73,14 @@ function Lightbox({ image, onClose }: { image: LightboxImage | null; onClose: ()
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft" && hasPrev) {
+        e.preventDefault();
+        onPrev();
+      }
+      if (e.key === "ArrowRight" && hasNext) {
+        e.preventDefault();
+        onNext();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -67,7 +88,7 @@ function Lightbox({ image, onClose }: { image: LightboxImage | null; onClose: ()
       window.removeEventListener("keydown", onKey);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [image]);
+  }, [image, hasNext, hasPrev, onNext, onPrev]);
 
   const close = () => {
     if (closingRef.current || !image) return;
@@ -99,8 +120,40 @@ function Lightbox({ image, onClose }: { image: LightboxImage | null; onClose: ()
           <path d="M1 1L15 15M15 1L1 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       </button>
+      {image.total > 1 ? (
+        <>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (hasPrev) onPrev();
+            }}
+            aria-label="Previous image"
+            disabled={!hasPrev}
+            className="border-cream-dark/60 text-cream fixed top-1/2 left-6 z-10 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border bg-black/50 backdrop-blur-sm transition-colors hover:bg-black/80 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-black/50 max-md:left-4 max-md:h-11 max-md:w-11"
+          >
+            <Icon name="arrow_right" className="h-4 w-6 rotate-180" />
+          </button>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (hasNext) onNext();
+            }}
+            aria-label="Next image"
+            disabled={!hasNext}
+            className="border-cream-dark/60 text-cream fixed top-1/2 right-6 z-10 flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border bg-black/50 backdrop-blur-sm transition-colors hover:bg-black/80 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-black/50 max-md:right-4 max-md:h-11 max-md:w-11"
+          >
+            <Icon name="arrow_right" className="h-4 w-6" />
+          </button>
+        </>
+      ) : null}
       <div ref={dialogRef} onClick={(e) => e.stopPropagation()} className="relative max-h-full max-w-full">
+        <div className="text-cream/85 absolute top-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/45 px-3 py-1 text-xs tracking-[0.18em] uppercase backdrop-blur-sm max-md:top-3">
+          {image.index + 1} / {image.total}
+        </div>
         <img
+          key={image.src}
           src={image.src}
           alt={image.alt}
           className="max-h-[85svh] max-w-[90vw] rounded-2xl object-contain shadow-2xl max-md:max-h-[80svh] max-md:max-w-[94vw]"
@@ -146,7 +199,7 @@ function GallerySection() {
   const [category, setCategory] = useState<Category>(() => resolveCategory(searchParams.get("category")));
   const [count, setCount] = useState(INITIAL_BATCH);
   const [columnCount, setColumnCount] = useState(4);
-  const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const enteredRef = useRef<Set<string>>(new Set());
@@ -154,6 +207,12 @@ function GallerySection() {
 
   const pool = POOLS[category];
   const visible = useMemo(() => pool.slice(0, count), [pool, count]);
+  const lightbox = useMemo<LightboxImage | null>(() => {
+    if (lightboxIndex === null) return null;
+    const current = pool[lightboxIndex];
+    if (!current) return null;
+    return { src: current.src, alt: getImageAlt(category), index: lightboxIndex, total: pool.length };
+  }, [category, lightboxIndex, pool]);
 
   // Track the responsive column count in JS (instead of CSS multi-column) so appending new
   // tiles only extends a column instead of re-balancing/reflowing every column's content.
@@ -169,6 +228,12 @@ function GallerySection() {
       mqSm.removeEventListener("change", update);
     };
   }, []);
+
+  useEffect(() => {
+    if (lightboxIndex !== null && !pool[lightboxIndex]) {
+      setLightboxIndex(null);
+    }
+  }, [lightboxIndex, pool]);
 
   // Deterministically bucket tiles into columns by index, so a tile's column never changes
   // once assigned - new tiles only ever append to the end of a column.
@@ -240,6 +305,17 @@ function GallerySection() {
     });
   };
 
+  const openLightbox = (index: number) => {
+    setCount((current) => Math.max(current, index + 1));
+    setLightboxIndex(index);
+  };
+
+  const goToLightboxIndex = (index: number) => {
+    if (index < 0 || index >= pool.length) return;
+    setCount((current) => Math.max(current, index + 1));
+    setLightboxIndex(index);
+  };
+
   return (
     <>
       <GalleryTabs active={category} onChange={handleTabChange} />
@@ -253,11 +329,11 @@ function GallerySection() {
                 role="button"
                 tabIndex={0}
                 aria-label={`Open ${category} photo`}
-                onClick={() => setLightbox({ src: tile.src, alt: getImageAlt(category) })}
+                onClick={() => openLightbox(index)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setLightbox({ src: tile.src, alt: getImageAlt(category) });
+                    openLightbox(index);
                   }
                 }}
                 className={cn(
@@ -278,7 +354,16 @@ function GallerySection() {
         ))}
       </div>
       <div ref={sentinelRef} aria-hidden className="h-1 w-full" />
-      <Lightbox image={lightbox} onClose={() => setLightbox(null)} />
+      <Lightbox
+        image={lightbox}
+        onClose={() => setLightboxIndex(null)}
+        onPrev={() => {
+          if (lightboxIndex !== null) goToLightboxIndex(lightboxIndex - 1);
+        }}
+        onNext={() => {
+          if (lightboxIndex !== null) goToLightboxIndex(lightboxIndex + 1);
+        }}
+      />
     </>
   );
 }

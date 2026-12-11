@@ -176,7 +176,7 @@ export function ResidenceTwo() {
             <Mask>
               <p className="ap-hero-piece text-[10px] uppercase tracking-[0.2em]">Residence 02</p>
             </Mask>
-            <h2 className="font-still-sans text-[clamp(44px,12vw,88px)] leading-[0.92] tracking-[-0.05em] desk:text-[7vw] landscape-short:text-[7vw]">
+            <h2 className="font-editorialOld text-[clamp(44px,12vw,88px)] leading-[0.92] tracking-[-0.05em] desk:text-[7vw] landscape-short:text-[7vw]">
               {HEADING.map((l) => (
                 <Mask key={l}>
                   <span className="ap-hero-piece block">{l}</span>
@@ -192,7 +192,7 @@ export function ResidenceTwo() {
                     <p className="ap-piece text-[10px] uppercase tracking-[0.2em]">{a.eyebrow}</p>
                   </Mask>
                 ) : null}
-                <h2 className="font-still-sans text-[clamp(24px,6.5vw,44px)] leading-[0.98] tracking-[-0.04em] desk:text-[2.8vw] landscape-short:text-[2.8vw]">
+                <h2 className="font-editorialOld text-[clamp(24px,6.5vw,44px)] leading-[0.98] tracking-[-0.04em] desk:text-[2.8vw] landscape-short:text-[2.8vw]">
                   {a.lines.map((l) => (
                     <Mask key={l}>
                       <span className="ap-piece block">{l}</span>

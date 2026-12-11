@@ -94,7 +94,7 @@ export function ApTransition() {
             data-scroll=""
             data-duration="1"
             data-stagger="0.02"
-            className="ap-transition-heading max-w-[15ch] font-still-serif text-[clamp(36px,9vw,128px)] leading-[94%]"
+            className="ap-transition-heading max-w-[15ch] font-editorialOld text-[clamp(36px,9vw,128px)] leading-[94%]"
           >
             Not every space
             <br />

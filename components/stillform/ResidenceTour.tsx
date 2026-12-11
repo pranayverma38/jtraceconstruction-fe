@@ -87,7 +87,7 @@ export function ResidenceTour({ href = "#" }: { href?: string }) {
                       <li key={c.label} className="flex items-center gap-2.5">
                         <span className="flex items-center gap-1">
                           {c.keys.map((k) => (
-                            <kbd key={k} className="inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-white/70 px-1.5 font-still-sans text-[11px] font-medium tracking-normal">{k}</kbd>
+                            <kbd key={k} className="inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-white/70 px-1.5 font-sans text-[11px] font-medium tracking-normal">{k}</kbd>
                           ))}
                         </span>
                         <span>{c.label}</span>
@@ -98,7 +98,7 @@ export function ResidenceTour({ href = "#" }: { href?: string }) {
               </div>
             </div>
             <div className="flex flex-col gap-6 desk:flex-row desk:items-end desk:justify-between desk:gap-10">
-              <h2 className="font-still-sans text-[clamp(44px,12vw,88px)] leading-[0.9] tracking-[-0.05em] desk:text-[7.5vw]">
+              <h2 className="font-editorialOld text-[clamp(44px,12vw,88px)] leading-[0.9] tracking-[-0.05em] desk:text-[7.5vw]">
                 <Mask>
                   <span className="tour-piece block">Step inside.</span>
                 </Mask>

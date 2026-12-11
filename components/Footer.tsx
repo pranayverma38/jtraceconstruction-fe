@@ -10,7 +10,7 @@ import { VISIBLE_LINKS } from "./Header";
 const [STREET, ...CITY] = CONTACT_DETAILS.address.split(", ");
 const ADDRESS_LINES = [STREET, CITY.join(", ")];
 
-const heading = "[font-family:Roboto,Arial,sans-serif] text-[28px] leading-[0.95] font-bold uppercase bsm:text-[32px] bmd:text-[38px]";
+const heading = "font-sans text-[28px] leading-[0.95] font-bold uppercase bsm:text-[32px] bmd:text-[38px]";
 const body = "font-sans text-[14px] leading-[1.45] font-normal tracking-[0.04em] bsm:text-[15px] bmd:text-[16px]";
 const linkBase = `${body} block py-1 text-[#fff4d6] short:py-0`;
 const link = `${linkBase} uppercase`;
