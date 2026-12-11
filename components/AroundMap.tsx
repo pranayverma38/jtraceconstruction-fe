@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { Home } from "@/lib/messages";
 import { clampKm, offsetKm } from "@/lib/aroundGeo";
 import { Icon } from "./Icon";
+import type { ActiveLocation } from "./Around";
 
 /* ---- custom map shader: textured plane + soft circular "light" that follows the pointer (uv-space) ---- */
 const vertexShader = /* glsl */ `
@@ -73,7 +74,7 @@ function Marker({ position, name, image, icon, isActive, onEnter, onLeave }: { p
   );
 }
 
-function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: number | null; onHoverChange: (i: number | null) => void }) {
+function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: ActiveLocation; onHoverChange: (i: ActiveLocation) => void }) {
   const locations = useMemo(
     () => Home.Around.locations.map((l) => ({ ...l, position: positionFor(l.lat, l.lng) })),
     [],
@@ -153,8 +154,14 @@ function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: number | null; o
             <meshStandardMaterial color="#A68150" />
           </mesh>
           <Html as="div" center position={[0, 0, 0.06]} className="w-7">
-            <img className="h-12 w-full" src="/icons/jtrace-pin.svg" alt="JTrace Construction" />
-            <p className="small text-pine-green absolute top-[calc(100%+0.25rem)] left-1/2 -translate-x-1/2 text-center font-medium whitespace-nowrap">{Home.Around.office.address}</p>
+            <div
+              className="group cursor-pointer"
+              onMouseEnter={() => onHoverChange("office")}
+              onMouseLeave={() => onHoverChange(null)}
+            >
+              <img className={cn("h-12 w-full origin-bottom transition-transform duration-300 group-hover:scale-110", hoveredIndex === "office" && "scale-110")} src="/icons/jtrace-pin.svg" alt="JTrace Construction" />
+              <p className="small text-pine-green absolute top-[calc(100%+0.25rem)] left-1/2 -translate-x-1/2 text-center font-medium whitespace-nowrap">{Home.Around.office.address}</p>
+            </div>
           </Html>
         </group>
         {locations.map((l, i) => (
@@ -165,7 +172,7 @@ function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: number | null; o
   );
 }
 
-export default function AroundMap({ hoveredIndex, onHoverChange }: { hoveredIndex: number | null; onHoverChange: (i: number | null) => void }) {
+export default function AroundMap({ hoveredIndex, onHoverChange }: { hoveredIndex: ActiveLocation; onHoverChange: (i: ActiveLocation) => void }) {
   return (
     <Canvas camera={{ position: [0, -0.1, 4.1], fov: 42 }} className="absolute top-0 left-0 h-full w-full">
       <fog attach="fog" args={["#FDFBEF", 4, 8]} />

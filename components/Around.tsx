@@ -9,7 +9,9 @@ import { AroundTablet } from "./AroundTablet";
 
 const AroundMap = dynamic(() => import("./AroundMap"), { ssr: false });
 
-function MapStage({ hoveredIndex, onHoverChange, className = "" }: { hoveredIndex: number | null; onHoverChange: (i: number | null) => void; className?: string }) {
+export type ActiveLocation = number | "office" | null;
+
+function MapStage({ hoveredIndex, onHoverChange, className = "" }: { hoveredIndex: ActiveLocation; onHoverChange: (i: ActiveLocation) => void; className?: string }) {
   const [wide, setWide] = useState(false);
   const [leaving, setLeaving] = useState(false);
   useEffect(() => {
@@ -45,11 +47,11 @@ function MapStage({ hoveredIndex, onHoverChange, className = "" }: { hoveredInde
 
 export function Around() {
   const t = Home.Around;
-  const [active, setActive] = useState<number | null>(null);
+  const [active, setActive] = useState<ActiveLocation>(null);
   const [bar, setBar] = useState({ top: 0, height: 0, visible: false });
-  const items = useRef<(HTMLDivElement | null)[]>([]);
+  const items = useRef<Partial<Record<number | "office", HTMLDivElement | null>>>({});
 
-  const onHover = useCallback((i: number | null) => {
+  const onHover = useCallback((i: ActiveLocation) => {
     if (i == null) {
       setBar((b) => ({ ...b, visible: false }));
       setActive(null);
@@ -78,6 +80,10 @@ export function Around() {
             <SplitReveal as="p" className="kicker uppercase">{t.whatsAround}</SplitReveal>
             <div className="list border-b-golden/40 relative border-b pt-12 pb-15" onMouseLeave={() => onHover(null)}>
               <div className="bg-pine-green pointer-events-none absolute top-0 -left-4 w-0.5 transition-all duration-300" style={{ height: `${bar.height}px`, transform: `translateY(${bar.top}px)`, opacity: +bar.visible }} />
+              <div ref={(el) => { items.current.office = el; }} className="group relative cursor-default overflow-hidden" onMouseEnter={() => onHover("office")}>
+                <SplitReveal as="p" className={`heading-2 text-golden pt-4 pb-4 leading-none transition group-hover:-translate-y-full ${active === "office" ? "-translate-y-full" : ""}`}>{t.office.title}</SplitReveal>
+                <span className={`heading-2 absolute left-0 h-full w-full italic transition-all group-hover:top-4 ${active === "office" ? "top-4" : "top-[120%]"}`}>{t.office.title}</span>
+              </div>
               {t.locations.map((l, i) => {
                 const on = active === i;
                 return (
@@ -89,6 +95,10 @@ export function Around() {
               })}
             </div>
             <div className="relative mt-8 min-h-[15rem]">
+              <div className="absolute inset-0 transition-opacity" style={{ opacity: +(active === "office"), pointerEvents: active === "office" ? "auto" : "none", transitionDuration: "220ms", transitionDelay: active === "office" ? "40ms" : "0ms" }}>
+                <p className="kicker mb-4 uppercase">{t.office.title}</p>
+                <p className="paragraph mt-4">{t.office.description}</p>
+              </div>
               {t.locations.map((l, i) => (
                 <div key={l.name} className="absolute inset-0 transition-opacity" style={{ opacity: +(active === i), pointerEvents: active === i ? "auto" : "none", transitionDuration: "220ms", transitionDelay: active === i ? "40ms" : "0ms" }}>
                   <p className="kicker mb-4 uppercase">{l.name}</p>

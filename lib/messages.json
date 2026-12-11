@@ -53,7 +53,14 @@
   },
   "Around": {
    "whatsAround": "What's around",
-   "office": { "name": "JTrace Construction", "address": "9514 Alta Mira Dr", "lat": 32.8256339, "lng": -96.6959819 },
+   "office": {
+    "name": "JTrace Construction",
+    "address": "9514 Alta Mira Dr",
+    "lat": 32.8256339,
+    "lng": -96.6959819,
+    "title": "Main Office",
+    "description": "For 13 years, J-Trace Construction has built whole-house remodels in Dallas's most established neighborhoods, including Highland Park, University Park and Preston Hollow. Most of our clients find us through the designers we work with, and we take that trust seriously on every project."
+   },
    "locations": [
     {
      "name": "White Rock Lake",

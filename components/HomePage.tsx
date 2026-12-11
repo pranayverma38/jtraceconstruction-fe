@@ -27,13 +27,13 @@ export function HomePage() {
         <Hero />
         {SHOW_HOME_INTRODUCTION ? <Introduction /> : null}
         <Around />
+        <GalleryZoom />
         {SHOW_BUSINESS_SECTION ? <BusinessSpaces /> : null}
         {SHOW_BUSINESS_SECTION ? <BusinessSpacesOptions /> : null}
         {SHOW_ROOTS_SECTION ? <Roots /> : null}
         {SHOW_VIEW_FROM_ABOVE ? <Horizontal /> : null}
         <ApTransition />
         <ResidenceTwo />
-        <GalleryZoom />
       </div>
       <Footer />
     </>
