@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { SmoothScroll, useLenis } from "./SmoothScroll";
@@ -17,6 +17,7 @@ function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const lenisRef = useLenis();
   const { closeMenu } = useMenu();
+  const [hideGalleryCta, setHideGalleryCta] = useState(false);
   const curtain = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
@@ -88,6 +89,20 @@ function Shell({ children }: { children: ReactNode }) {
       .to(p, { y: 0, duration: 1, ease: EASE }, 0);
   }, [pathname, lenisRef, scrollToHash]);
 
+  useEffect(() => {
+    if (pathname !== "/") return void setHideGalleryCta(false);
+    const target = document.querySelector<HTMLElement>("[data-hide-gallery-cta]");
+    if (!target) return void setHideGalleryCta(false);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setHideGalleryCta(entry.isIntersecting),
+      { threshold: 0.01 },
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [pathname]);
+
   return (
     <NavContext.Provider value={{ navigate }}>
       <Header />
@@ -100,7 +115,7 @@ function Shell({ children }: { children: ReactNode }) {
             e.preventDefault();
             navigate("/gallery");
           }}
-          className="bg-sand text-pine-green fixed top-1/2 right-0 z-90 hidden translate-x-[35%] -translate-y-1/2 rotate-90 px-6 py-4 text-xs font-medium uppercase tracking-[0.24em] transition-opacity duration-300 hover:opacity-80 md:block"
+          className={`bg-sand text-pine-green fixed top-1/2 right-0 z-90 hidden translate-x-[35%] -translate-y-1/2 rotate-90 px-6 py-4 text-xs font-medium uppercase tracking-[0.24em] transition-opacity duration-300 md:block ${hideGalleryCta ? "pointer-events-none opacity-0" : "opacity-100 hover:opacity-80"}`}
         >
           View Gallery
         </a>

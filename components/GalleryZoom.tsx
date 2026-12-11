@@ -14,6 +14,9 @@ type Tile = {
   speed: number;
   /** Entrance drift (% of own height) while the section scrolls into view. */
   drift: number;
+  /** Shown on hover (desktop/web only). */
+  title: string;
+  location: string;
 };
 
 /**
@@ -25,17 +28,17 @@ type Tile = {
  */
 const TILES: Tile[] = [
   // left column, tall (right edge sits 28 from the centre column)
-  { src: "/home/residences-options/1.webp", alt: "Residence interior", speed: 1.0, drift: 16, className: "left-[11.85%] top-[9.29%] w-[21%] aspect-[0.665] portrait:left-[5.13%] portrait:top-[7.66%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
+  { src: "/home/residences-options/1.webp", alt: "Residence interior", speed: 1.0, drift: 16, title: "The Hamilton Residence", location: "Highland Park, TX", className: "left-[11.85%] top-[9.29%] w-[21%] aspect-[0.665] portrait:left-[5.13%] portrait:top-[7.66%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
   // left column, below the tall one (28 gap)
-  { src: "/home/residences-options/7.webp", alt: "Residence kitchen", speed: 1.3, drift: 26, className: "left-[14.85%] top-[66.03%] w-[18%] aspect-[1.259] portrait:left-[5.13%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[1]" },
+  { src: "/home/residences-options/7.webp", alt: "Residence kitchen", speed: 1.3, drift: 26, title: "The Preston Residence", location: "Preston Hollow, TX", className: "left-[14.85%] top-[66.03%] w-[18%] aspect-[1.259] portrait:left-[5.13%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[1]" },
   // above the feature (28 gap)
-  { src: "/home/residences-options/4.webp", alt: "Residence detail", speed: 1.0, drift: 12, className: "left-[34.25%] top-[3.27%] w-[31.5%] aspect-[1.909] portrait:left-[51.54%] portrait:top-[10.3%] portrait:w-[43.33%] portrait:aspect-[1]" },
+  { src: "/home/residences-options/4.webp", alt: "Residence detail", speed: 1.0, drift: 12, title: "The Westover Residence", location: "University Park, TX", className: "left-[34.25%] top-[3.27%] w-[31.5%] aspect-[1.909] portrait:left-[51.54%] portrait:top-[10.3%] portrait:w-[43.33%] portrait:aspect-[1]" },
   // below the feature (28 gap)
-  { src: "/home/residences-options/10.webp", alt: "Residence living space", speed: 1.15, drift: 22, className: "left-[34.25%] top-[68.27%] w-[31.5%] aspect-[1.881] portrait:hidden" },
+  { src: "/home/residences-options/10.webp", alt: "Residence living space", speed: 1.15, drift: 22, title: "The Turtle Creek Residence", location: "Turtle Creek, TX", className: "left-[34.25%] top-[68.27%] w-[31.5%] aspect-[1.881] portrait:hidden" },
   // right column, upper (28 from the feature)
-  { src: "/home/residences-options/11.webp", alt: "Residence bedroom", speed: 1.1, drift: 14, className: "left-[67.15%] top-[19.43%] w-[21%] aspect-[1.1] portrait:hidden" },
+  { src: "/home/residences-options/11.webp", alt: "Residence bedroom", speed: 1.1, drift: 14, title: "The Vaquero Residence", location: "Westlake, TX", className: "left-[67.15%] top-[19.43%] w-[21%] aspect-[1.1] portrait:hidden" },
   // right column, lower (28 gap)
-  { src: "/home/residences-options/9.webp", alt: "Residence exterior", speed: 1.35, drift: 28, className: "left-[67.15%] top-[54.69%] w-[18%] aspect-[1.2] portrait:left-[51.54%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
+  { src: "/home/residences-options/9.webp", alt: "Residence exterior", speed: 1.35, drift: 28, title: "The Bluffview Residence", location: "Bluffview, TX", className: "left-[67.15%] top-[54.69%] w-[18%] aspect-[1.2] portrait:left-[51.54%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
 ];
 
 const FEATURE = {
@@ -159,19 +162,26 @@ export function GalleryZoom() {
         </p>
       </div>
 
-      <div className="gz-stage relative h-svh w-full overflow-hidden">
+      <div data-hide-gallery-cta className="gz-stage relative h-svh w-full overflow-hidden">
         {/* Fixed-aspect box (≈1.72:1) that scales to fit the viewport, so the photos keep their relative
             positions and can never overlap on wide or short screens. Portrait screens use a 0.49:1 box. */}
         <div className="gz-cluster absolute inset-0 m-auto h-[min(84svh,calc(92vw/1.72))] w-[min(92vw,calc(84svh*1.72))] portrait:h-[min(100svh,calc(100vw/0.49))] portrait:w-[min(100vw,calc(100svh*0.49))]">
           {TILES.map((t) => (
-            <img
-              key={t.src}
-              src={t.src}
-              alt={t.alt}
-              loading="lazy"
-              decoding="async"
-              className={cn("gz-tile absolute rounded-2xl object-cover select-none", t.className)}
-            />
+            // Web-only hover: the frame clips a scaled-up image (so the zoom stays inside the card) and
+            // reveals the project name/location beneath it. `.gz-tile` keeps driving the scroll animations below.
+            <div key={t.src} className={cn("gz-tile group absolute overflow-hidden rounded-2xl", t.className)}>
+              <img
+                src={t.src}
+                alt={t.alt}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover select-none transition-transform duration-500 ease-out lg:group-hover:scale-110"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-2 flex-col gap-0.5 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-4 pt-10 pb-3 opacity-0 transition-all duration-500 ease-out lg:flex lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                <p className="font-sans text-xs font-medium tracking-[0.04em] text-white uppercase">{t.title}</p>
+                <p className="font-sans text-[11px] tracking-[0.03em] text-white/70">{t.location}</p>
+              </div>
+            </div>
           ))}
 
           <div className="gz-feature absolute top-1/2 left-1/2 aspect-[1.703] w-[31.5%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl portrait:w-[52%] portrait:aspect-[3/4]">
