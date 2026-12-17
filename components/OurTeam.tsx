@@ -126,7 +126,7 @@ export function OurTeam() {
           // incoming portrait: glides in from the right, clearly visible against the outgoing one leaving
           .fromTo(medias[i + 1], { opacity: 0, xPercent: SLIDE_IN }, { opacity: 1, xPercent: 0, duration: 1.02, ease: "power2.out", immediateRender: false }, t + 0.36)
           .fromTo(glows[i + 1], { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1.08, ease: "power2.out", immediateRender: false }, t + 0.39)
-          .fromTo(bignums[i + 1], { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out", immediateRender: false }, t + 0.42)
+          .fromTo(bignums[i + 1], { opacity: 0 }, { opacity: 0.06, duration: 0.9, ease: "power2.out", immediateRender: false }, t + 0.42)
           // copy reveals one beat at a time: title, subtitle, (underline), description
           .fromTo(title, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.54, ease: "power3.out", immediateRender: false }, t + 0.78)
           .fromTo(subtitle, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.54, ease: "power3.out", immediateRender: false }, t + 1.11)
@@ -185,7 +185,7 @@ export function OurTeam() {
         })
         .to(medias[0], { opacity: 1, xPercent: 0, duration: 1.02, ease: "power3.out" }, 0)
         .to(glows[0], { opacity: 1, scale: 1, duration: 1.14, ease: "power2.out" }, 0.06)
-        .to(bignums[0], { opacity: 1, duration: 0.84, ease: "power2.out" }, 0.18)
+        .to(bignums[0], { opacity: 0.06, duration: 0.84, ease: "power2.out" }, 0.18)
         .to(entranceTitle, { opacity: 1, y: 0, duration: 0.54, ease: "power3.out" }, 0.54)
         .to(entranceSubtitle, { opacity: 1, y: 0, duration: 0.54, ease: "power3.out" }, 0.87)
         .to(underlines[0], { scaleX: 1, duration: 0.66, ease: "power2.out" }, 1.14)
@@ -218,12 +218,17 @@ export function OurTeam() {
             key={m.name}
             className="team-card absolute inset-0 flex items-center pt-28 pb-24 max-lg:flex-col max-lg:justify-center max-lg:gap-6 max-lg:pt-32 max-lg:pb-28 max-md:pt-28 max-md:pb-24"
           >
-            {/* giant faint serial number, purely decorative depth layer */}
+            {/* giant faint logo, purely decorative depth layer */}
             <span
               aria-hidden
-              className="team-bignum font-editorialOld text-cream/[0.06] pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[42vw] leading-none select-none max-lg:text-[55vw]"
+              className="team-bignum pointer-events-none absolute top-1/2 left-1/2 w-[42vw] -translate-x-1/2 -translate-y-1/2 select-none max-lg:w-[55vw]"
             >
-              {pad(i + 1)}
+              <img
+                src="/logo/logo-for-light-bg_png.png?v=20261217"
+                alt=""
+                draggable={false}
+                className="h-auto w-full"
+              />
             </span>
 
             {/* portrait: pinned to the full stage height on desktop (ignoring the card's own

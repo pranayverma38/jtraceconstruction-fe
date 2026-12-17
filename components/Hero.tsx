@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
-import { Icon } from "./Icon";
 import { useLenis } from "./SmoothScroll";
 
 /** Loader (0→100 % over 2 s) → hero video plays → "JTRACE CONSTRUCTION" types in when the video ends. */
@@ -60,7 +60,15 @@ export function Hero({ src = "/home/hero2.mp4" }) {
       />
       {loading && (
         <div className="loader fixed inset-0 z-1000 flex flex-col items-center justify-center gap-6 bg-vanilla text-golden">
-          <Icon name="logo_symbol" className="loader-core h-20 w-20 text-golden max-md:h-16 max-md:w-16" />
+          <Image
+            src="/logo/logo-for-light-bg_png.png?v=20261217"
+            alt="JTrace Construction"
+            width={80}
+            height={80}
+            priority
+            unoptimized
+            className="loader-core h-20 w-20 max-md:h-16 max-md:w-16"
+          />
           <div className="h-px w-32 overflow-hidden rounded-full bg-golden/12 max-md:w-24">
             <div className="loader-line-fill loader-progress-fill h-full rounded-full bg-golden/85" />
           </div>
@@ -68,7 +76,7 @@ export function Hero({ src = "/home/hero2.mp4" }) {
       )}
       <div ref={textWrap} className="absolute inset-0 z-10 flex items-end justify-center bg-transparent px-4 py-20 opacity-0 md:px-10 lg:px-14 max-md:py-10">
         <h1 ref={title} className="heading huge text-sand text-center text-[7.8vw] leading-[0.92] font-normal uppercase whitespace-nowrap max-md:text-[12vw] max-md:leading-[0.95] max-md:whitespace-normal">
-          <span className="block whitespace-nowrap md:inline">JTRACE</span>
+          <span className="block whitespace-nowrap md:inline">J.TRACE</span>
           <span className="block whitespace-nowrap md:inline md:ml-[0.28em]">Construction</span>
         </h1>
       </div>

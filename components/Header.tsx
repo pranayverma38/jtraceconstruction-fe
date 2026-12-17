@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { M } from "@/lib/messages";
 import { Icon } from "./Icon";
@@ -127,8 +128,22 @@ export function Header() {
             </button>
           </div>
           <NavLink href="/" className="relative z-10 shrink-0 md:pl-3" aria-label="Home">
-            <Icon name="logo_symbol" className={cn("text-golden h-9 w-9 transition-all max-md:absolute max-md:top-1/2 max-md:left-0 max-md:-translate-y-1/2", isMenuOpen && "max-md:opacity-0")} />
-            <Icon name="logotype" className={cn("text-golden hidden opacity-0 transition-all max-md:block", isMenuOpen ? "h-12 w-25 max-md:opacity-100" : "h-9 w-9")} />
+            <Image
+              src="/logo/logo-for-light-bg_png.png?v=20261217"
+              alt="JTrace Construction"
+              width={36}
+              height={36}
+              unoptimized
+              className={cn("h-9 w-9 transition-all max-md:absolute max-md:top-1/2 max-md:left-0 max-md:-translate-y-1/2", isMenuOpen && "max-md:opacity-0")}
+            />
+            <Image
+              src="/logo/logo-for-light-bg_png.png?v=20261217"
+              alt="JTrace Construction"
+              width={48}
+              height={48}
+              unoptimized
+              className={cn("hidden opacity-0 transition-all max-md:block", isMenuOpen ? "h-12 w-12 max-md:opacity-100" : "h-9 w-9")}
+            />
           </NavLink>
           <nav aria-label="Main" className="relative z-10 flex flex-1 items-center justify-center gap-1 px-4 max-md:hidden lg:gap-2">
             {VISIBLE_LINKS.map((l) => {
