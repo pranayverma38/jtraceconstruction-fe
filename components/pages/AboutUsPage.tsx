@@ -127,10 +127,10 @@ function Story() {
         </div>
 
         <div className="relative flex w-1/2 items-center justify-center max-lg:w-full max-lg:pt-4">
-          <div className="au-story-img au-story-img-main mask-[url('/about-the-investor/mask1.svg')] mask-contain mask-center mask-no-repeat relative h-130 w-100 max-lg:h-90 max-lg:w-70 max-md:h-75 max-md:w-56">
+          <div className="au-story-img au-story-img-main relative h-130 w-100 overflow-hidden rounded-[2.5rem] max-lg:h-90 max-lg:w-70 max-md:h-75 max-md:w-56">
             <img src={STORY_IMG_MAIN} alt="J-Trace Construction kitchen remodel" loading="lazy" decoding="async" className="h-full w-full scale-115 object-cover object-center" />
           </div>
-          <div className="au-story-img au-story-img-accent mask-[url('/about-the-investor/mask2.svg')] mask-contain mask-center mask-no-repeat absolute -right-4 bottom-0 h-80 w-62 shadow-2xl max-lg:-right-2 max-lg:h-54 max-lg:w-44 max-md:h-44 max-md:w-36">
+          <div className="au-story-img au-story-img-accent absolute -right-4 bottom-0 h-80 w-62 overflow-hidden rounded-[2rem] shadow-2xl max-lg:-right-2 max-lg:h-54 max-lg:w-44 max-md:h-44 max-md:w-36">
             <img src={STORY_IMG_ACCENT} alt="A refined architectural detail from a J-Trace project" loading="lazy" decoding="async" className="h-full w-full scale-115 object-cover object-center" />
           </div>
         </div>
