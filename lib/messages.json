@@ -374,9 +374,9 @@
    "heading": "Dallas's most established neighborhoods",
    "paragraph": "Three neighborhoods, one standard of craftsmanship.",
    "items": [
-    { "name": "Highland Park", "blurb": "Grand lots and architectural pedigree — remodels that respect a neighborhood's history." },
-    { "name": "University Park", "blurb": "Walkable streets and classic facades, rebuilt inside for how families actually live today." },
-    { "name": "Preston Hollow", "blurb": "Private, wooded estates where craftsmanship has plenty of room to breathe." }
+    { "name": "Project 1", "blurb": "Grand lots and architectural pedigree — remodels that respect a neighborhood's history." },
+    { "name": "Project 2", "blurb": "Walkable streets and classic facades, rebuilt inside for how families actually live today." },
+    { "name": "Project 3", "blurb": "Private, wooded estates where craftsmanship has plenty of room to breathe." }
    ]
   },
   "GalleryStrip": {
