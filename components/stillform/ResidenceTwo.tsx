@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { Mask } from "./Mask";
 
-const HEADING = ["A different", "way to stay."];
+const HEADING = ["A different", "way to dwell."];
 const APARTMENT = [
   {
     image: { src: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/DSC06169.webp", alt: "Interior living space", position: "50% 50%" },
@@ -22,7 +22,7 @@ const APARTMENT = [
   {
     image: { src: "https://pub-1e975e515b6c46b9b238f5c847c06be6.r2.dev/images/finalSMfirstset-45.webp", alt: "Architectural pool design", position: "45% 50%" },
     eyebrow: "",
-    lines: ["Bespoke Aquatic", "Architecture"],
+    lines: ["Precision in", "every curve."],
     copy: "Transforming private estates into timeless sanctuaries of serene water.",
     details: "",
   },
