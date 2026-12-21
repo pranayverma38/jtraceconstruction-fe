@@ -147,7 +147,7 @@ function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: ActiveLocation; 
           <planeGeometry args={[7, 7]} />
           <shaderMaterial ref={mat} uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} transparent fog />
         </mesh>
-        {/* the office: gold bar + JTrace pin + address */}
+        {/* the office: gold bar + J-Trace pin + address */}
         <group position={[ANCHOR[0], ANCHOR[1], 0.01]}>
           <mesh rotation-z={1.09}>
             <boxGeometry args={[0.03, 0.22, 0.03]} />
@@ -159,7 +159,7 @@ function Scene({ hoveredIndex, onHoverChange }: { hoveredIndex: ActiveLocation; 
               onMouseEnter={() => onHoverChange("office")}
               onMouseLeave={() => onHoverChange(null)}
             >
-              <img className={cn("h-12 w-full origin-bottom transition-transform duration-300 group-hover:scale-110", hoveredIndex === "office" && "scale-110")} src="/icons/jtrace-pin.svg" alt="JTrace Construction" />
+              <img className={cn("h-12 w-full origin-bottom transition-transform duration-300 group-hover:scale-110", hoveredIndex === "office" && "scale-110")} src="/icons/jtrace-pin.svg" alt="J-Trace Construction" />
               <p className="small text-pine-green absolute top-[calc(100%+0.25rem)] left-1/2 -translate-x-1/2 text-center font-medium whitespace-nowrap">{Home.Around.office.address}</p>
             </div>
           </Html>

@@ -130,7 +130,7 @@ export function Header() {
           <NavLink href="/" className="relative z-10 shrink-0 md:pl-3" aria-label="Home">
             <Image
               src="/logo/logo-for-light-bg_png.png?v=20261217"
-              alt="JTrace Construction"
+              alt="J-Trace Construction"
               width={36}
               height={36}
               unoptimized
@@ -138,7 +138,7 @@ export function Header() {
             />
             <Image
               src="/logo/logo-for-light-bg_png.png?v=20261217"
-              alt="JTrace Construction"
+              alt="J-Trace Construction"
               width={48}
               height={48}
               unoptimized
@@ -292,11 +292,7 @@ export function Header() {
                   </nav>
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-3 px-2">
-                <div className="flex gap-3 text-xs uppercase">
-                  <span className="text-cream-dark">ENG</span>
-                  <span className="text-green">SRB</span>
-                </div>
+              <div className="flex items-center justify-end gap-3 px-2">
                 <NavLink href="/contact" className="button shrink-0">
                   <Button variant="darkOutline" className="h-10 min-w-0 px-4 text-xs" spanClassName="gap-2">
                     {h.cta}

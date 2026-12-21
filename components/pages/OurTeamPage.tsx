@@ -12,10 +12,10 @@ export function OurTeamPage() {
             Our Team
           </SplitReveal>
           <SplitReveal as="h1" className="heading-1 mt-4 max-w-3xl uppercase">
-            The people behind every J.Trace project
+            The people behind every J-Trace project
           </SplitReveal>
           <SplitReveal as="p" type="paragraph" triggerVars={{ start: "top bottom" }} className="paragraph text-cream/70 mt-8 max-w-xl">
-            A dedicated team of builders, designers, and client partners working together to bring exceptional craftsmanship to every home we touch.
+            Full team profiles and photos are on their way. In the meantime, meet the person leading every J-Trace project.
           </SplitReveal>
         </div>
       </section>

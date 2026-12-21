@@ -119,10 +119,20 @@ function Story() {
       <div className="wrapper flex min-h-svh items-center gap-24 py-28 max-lg:flex-col max-lg:gap-14 max-lg:py-20 max-md:py-16">
         <div className="w-5/12 space-y-10 max-lg:w-full">
           <SplitReveal as="p" className="kicker text-golden uppercase">{t.kicker}</SplitReveal>
-          <SplitReveal as="h2" className="heading-2 max-w-md">{t.heading}</SplitReveal>
-          <div className="space-y-6">
-            <SplitReveal type="paragraph" as="p" triggerVars={{ start: "top 85%" }} className="paragraph text-pine-green/80 max-w-md">{t.paragraph1}</SplitReveal>
-            <SplitReveal type="paragraph" as="p" triggerVars={{ start: "top 90%" }} className="paragraph text-pine-green/80 max-w-md">{t.paragraph2}</SplitReveal>
+          <SplitReveal as="h2" className="heading-2 max-w-lg">{t.heading}</SplitReveal>
+          <SplitReveal type="paragraph" as="p" triggerVars={{ start: "top 85%" }} className="paragraph text-pine-green/80 max-w-md">{t.paragraph1}</SplitReveal>
+          <div className="space-y-5">
+            <p className="detail text-golden uppercase">{t.pillarsLabel}</p>
+            <ul className="space-y-4">
+              {t.pillars.map((pillar) => (
+                <li key={pillar.label} className="flex gap-4">
+                  <span className="bg-golden mt-2 h-1.5 w-1.5 shrink-0 rounded-full" />
+                  <p className="paragraph text-pine-green/80 max-w-md">
+                    <span className="text-pine-green font-medium">{pillar.label}:</span> {pillar.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -139,8 +149,8 @@ function Story() {
   );
 }
 
-/* ------------------------------ Philosophy ------------------------------ */
-function Philosophy() {
+/* ------------------------------ Owner Bio ------------------------------ */
+function OwnerBio() {
   const t = A.Philosophy;
   const root = useRef<HTMLElement>(null);
 
@@ -159,15 +169,16 @@ function Philosophy() {
   );
 
   return (
-    <section ref={root} id="Philosophy" className="relative flex min-h-[100svh] items-center overflow-clip bg-black">
+    <section ref={root} id="OwnerBio" className="relative flex min-h-[100svh] items-center overflow-clip bg-black">
       <img src={PHILOSOPHY_IMG} alt="A living room completed by J-Trace Construction" loading="lazy" decoding="async" className="au-phil-img absolute inset-0 h-full w-full object-cover opacity-70" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/35" />
-      <div className="wrapper relative z-1 flex flex-col gap-14 py-20 max-md:gap-10 max-md:py-16">
+      <div className="wrapper relative z-1 flex flex-col gap-10 py-20 max-md:gap-8 max-md:py-16">
         <SplitReveal as="p" className="kicker text-golden uppercase">{t.kicker}</SplitReveal>
-        <SplitReveal as="h2" className="heading-1 text-sand max-w-4xl">{t.heading}</SplitReveal>
-        <div className="flex items-end justify-between gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-8">
-          <SplitReveal type="paragraph" as="p" triggerVars={{ start: "top 85%" }} className="paragraph text-sand/75 max-w-lg">{t.paragraph}</SplitReveal>
-          <p className="font-editorialOld text-golden text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] italic max-lg:text-[3rem]">{t.tagline}</p>
+        <SplitReveal as="h2" className="heading-1 text-sand max-w-4xl">{t.name}, {t.role}</SplitReveal>
+        <div className="max-w-2xl space-y-6">
+          {t.paragraphs.map((paragraph, i) => (
+            <SplitReveal key={i} type="paragraph" as="p" triggerVars={{ start: "top 90%" }} className="paragraph text-sand/75">{paragraph}</SplitReveal>
+          ))}
         </div>
       </div>
     </section>
@@ -296,7 +307,7 @@ export function AboutUsPage() {
     <>
       <Hero />
       <Story />
-      <Philosophy />
+      <OwnerBio />
       <Neighborhoods />
       <GalleryStrip />
       <Cta />

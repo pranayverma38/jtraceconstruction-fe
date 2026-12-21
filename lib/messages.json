@@ -18,23 +18,23 @@
   }
  },
  "Footer": {
-  "heading": "JOIN THE WORLD OF JTRACE CONSTRUCTION",
+  "heading": "JOIN THE WORLD OF J-TRACE CONSTRUCTION",
   "subscribeText": "Subscribe to join our community and stay up to date.",
   "firstName": "First name*",
   "lastName": "Last name*",
   "email": "Email*",
-  "consent": "I consent to my information being collected in accordance with the JTRACE CONSTRUCTION Privacy policy",
+  "consent": "I consent to my information being collected in accordance with the J-TRACE CONSTRUCTION Privacy policy",
   "submit": "Let's begin",
   "privacyPolicy": "Privacy policy",
   "disclaimer": "",
   "copyright": "All Rights Reserved.",
-  "brand": "JTRACE CONSTRUCTION",
+  "brand": "J-TRACE CONSTRUCTION",
   "contact": ""
  },
  "Home": {
   "Introduction": {
    "Screen1": {
-    "tag": "JTrace Construction",
+    "tag": "J-Trace Construction",
     "heading": "J-Trace Construction transforms luxury homes through thoughtful design, exceptional craftsmanship, and refined architectural vision, creating spaces that inspire and endure.",
     "cta": "Explore in 3d"
    },
@@ -55,11 +55,11 @@
   "Around": {
    "whatsAround": "What's around",
    "office": {
-    "name": "JTrace Construction",
-    "address": "9514 Alta Mira Dr",
+    "name": "J-Trace Construction",
+    "address": "5728 Prospect Ave",
    "displayAddress": "5728 Prospect Ave, Suite 1003, Dallas, TX 75206",
-    "lat": 32.8256339,
-    "lng": -96.6959819,
+    "lat": 32.8146005,
+    "lng": -96.7688626,
     "title": "Main Office",
     "description": "For 13 years, J-Trace Construction has built whole-house remodels in Dallas's most established neighborhoods, including Highland Park, University Park and Preston Hollow. Most of our clients find us through the designers we work with, and we take that trust seriously on every project."
    },
@@ -341,42 +341,33 @@
  },
  "AboutUs": {
   "Hero": {
-   "kicker": "About J.Trace Construction",
+   "kicker": "About J-Trace Construction",
    "heading": "Construction as Art.",
-   "paragraph": "For 13 years, J-Trace Construction has built whole-house remodels in Dallas's most established neighborhoods — Highland Park, University Park and Preston Hollow — turning a designer's vision into a home you can actually live in.",
+   "paragraph": "When you hire J-Trace, you get a builder who treats your home like a piece of art.",
    "ctaPrimary": "Start a project",
    "ctaSecondary": "Meet the team"
   },
   "Story": {
-   "kicker": "Our Story",
-   "heading": "Thirteen years of trust, one project at a time.",
-   "paragraph1": "For 13 years, J-Trace Construction has built whole-house remodels in Dallas's most established neighborhoods, including Highland Park, University Park and Preston Hollow. Most of our clients find us through the designers we work with, and we take that trust seriously on every project.",
-   "paragraph2": "Our clients come to us for a timeline they can count on and a finished home that honors the design. We make the construction process painless and efficient."
-  },
-  "Stats": {
-   "kicker": "By The Numbers",
-   "heading": "A small team, a sharp focus",
-   "items": [
-    { "prefix": "", "value": 13, "suffix": "", "label": "Years building in Dallas" },
-    { "prefix": "$", "value": 150, "suffix": "K+", "label": "Typical project investment" },
-    { "prefix": "", "value": 5, "suffix": "", "label": "People on our team" }
-   ],
-   "tag": "Designer-Led",
-   "tagDescription": "Most of our projects begin with a trusted interior designer."
+   "kicker": "Company Bio",
+   "heading": "J-Trace Construction is a residential construction company in Dallas, Texas, built on one belief: construction as art.",
+   "paragraph1": "To us, a home is more than a structure. Like any craft, it takes vision, skill, and patience, and it shows in the details: a clean line, a tight joint, a finish that holds up for years. That standard guides everything we do.",
+   "pillarsLabel": "What sets us apart",
+   "pillars": [
+    { "label": "Quality", "text": "we don't cut corners, and we sweat the details others skip." },
+    { "label": "Workmanship", "text": "every member of our team takes pride in the craft." },
+    { "label": "Time management", "text": "we respect your schedule and keep projects moving." },
+    { "label": "Education", "text": "we teach our team and our clients, so you always understand what's happening in your home and why." }
+   ]
   },
   "Philosophy": {
-   "kicker": "Our Philosophy",
-   "heading": "We treat construction like a craft, not a commodity.",
-   "paragraph": "A clear design vision, exceptional craftsmanship, and carefully considered details make every J-Trace project a home where comfort and timeless elegance naturally converge.",
-   "tagline": "Construction as Art."
-  },
-  "Leadership": {
-   "kicker": "Leadership",
+   "kicker": "Owner Bio",
    "name": "Traci Flores",
-   "role": "President, J-Trace Construction",
-   "bio": "Traci Flores founded J-Trace Construction thirteen years ago and still leads every project personally. Her focus: whole-house remodels across Dallas, typically $150K and up, delivered by a close-knit team of about five. Most of her work comes through the interior designers she partners with, and the trust they place in her is something she never takes lightly.",
-   "quote": "Construction as Art.",
-   "cta": "Meet the full team"
+   "role": "Owner",
+   "paragraphs": [
+    "I was born in Oxnard, California, and moved to Texas my senior year of high school. I went on to graduate from the University of Hawaii at Manoa, then came back to Texas and spent three years working in the medical field. Then I renovated my own home, and I became hooked on construction.",
+    "I met my mentor and former business partner, Justin Jeffrey, along with an architect who also mentored me. They taught me how to build, and I was obsessed with learning every part of it. That was 15 years ago, and I'm still learning today.",
+    "I'm the owner of J-Trace Construction, and I also own Slate Plumbing. I live in Dallas and care deeply about doing this work the right way: with quality, craftsmanship, and respect for my clients' time."
+   ]
   },
   "Neighborhoods": {
    "kicker": "Where We Build",

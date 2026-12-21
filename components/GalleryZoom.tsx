@@ -28,17 +28,19 @@ type Tile = {
  */
 const TILES: Tile[] = [
   // left column, tall (right edge sits 28 from the centre column)
-  { src: "/home/residences-options/1.webp", alt: "Residence interior", speed: 1.0, drift: 16, title: "The Hamilton Residence", location: "Highland Park, TX", className: "left-[11.85%] top-[9.29%] w-[21%] aspect-[0.665] portrait:left-[5.13%] portrait:top-[7.66%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
+  // NOTE: titles/locations are intentionally generic placeholders - the real project names and
+  // neighborhoods have not been confirmed by Traci yet. Swap in real values once she approves them.
+  { src: "/home/residences-options/1.webp", alt: "Residence interior", speed: 1.0, drift: 16, title: "Project 1", location: "Dallas, TX", className: "left-[11.85%] top-[9.29%] w-[21%] aspect-[0.665] portrait:left-[5.13%] portrait:top-[7.66%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
   // left column, below the tall one (28 gap)
-  { src: "/home/residences-options/7.webp", alt: "Residence kitchen", speed: 1.3, drift: 26, title: "The Preston Residence", location: "Preston Hollow, TX", className: "left-[14.85%] top-[66.03%] w-[18%] aspect-[1.259] portrait:left-[5.13%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[1]" },
+  { src: "/home/residences-options/7.webp", alt: "Residence kitchen", speed: 1.3, drift: 26, title: "Project 2", location: "Dallas, TX", className: "left-[14.85%] top-[66.03%] w-[18%] aspect-[1.259] portrait:left-[5.13%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[1]" },
   // above the feature (28 gap)
-  { src: "/home/residences-options/4.webp", alt: "Residence detail", speed: 1.0, drift: 12, title: "The Westover Residence", location: "University Park, TX", className: "left-[34.25%] top-[3.27%] w-[31.5%] aspect-[1.909] portrait:left-[51.54%] portrait:top-[10.3%] portrait:w-[43.33%] portrait:aspect-[1]" },
+  { src: "/home/residences-options/4.webp", alt: "Residence detail", speed: 1.0, drift: 12, title: "Project 3", location: "Dallas, TX", className: "left-[34.25%] top-[3.27%] w-[31.5%] aspect-[1.909] portrait:left-[51.54%] portrait:top-[10.3%] portrait:w-[43.33%] portrait:aspect-[1]" },
   // below the feature (28 gap)
-  { src: "/home/residences-options/10.webp", alt: "Residence living space", speed: 1.15, drift: 22, title: "The Turtle Creek Residence", location: "Turtle Creek, TX", className: "left-[34.25%] top-[68.27%] w-[31.5%] aspect-[1.881] portrait:hidden" },
+  { src: "/home/residences-options/10.webp", alt: "Residence living space", speed: 1.15, drift: 22, title: "Project 4", location: "Dallas, TX", className: "left-[34.25%] top-[68.27%] w-[31.5%] aspect-[1.881] portrait:hidden" },
   // right column, upper (28 from the feature)
-  { src: "/home/residences-options/11.webp", alt: "Residence bedroom", speed: 1.1, drift: 14, title: "The Vaquero Residence", location: "Westlake, TX", className: "left-[67.15%] top-[19.43%] w-[21%] aspect-[1.1] portrait:hidden" },
+  { src: "/home/residences-options/11.webp", alt: "Residence bedroom", speed: 1.1, drift: 14, title: "Project 5", location: "Dallas, TX", className: "left-[67.15%] top-[19.43%] w-[21%] aspect-[1.1] portrait:hidden" },
   // right column, lower (28 gap)
-  { src: "/home/residences-options/9.webp", alt: "Residence exterior", speed: 1.35, drift: 28, title: "The Bluffview Residence", location: "Bluffview, TX", className: "left-[67.15%] top-[54.69%] w-[18%] aspect-[1.2] portrait:left-[51.54%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
+  { src: "/home/residences-options/9.webp", alt: "Residence exterior", speed: 1.35, drift: 28, title: "Project 6", location: "Dallas, TX", className: "left-[67.15%] top-[54.69%] w-[18%] aspect-[1.2] portrait:left-[51.54%] portrait:top-[68.47%] portrait:w-[43.33%] portrait:aspect-[0.89]" },
 ];
 
 const FEATURE = {

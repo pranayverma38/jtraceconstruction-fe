@@ -59,7 +59,7 @@ export function Footer() {
 
       {/* legal row */}
       <div className="flex shrink-0 flex-col justify-between gap-1 border-t border-[#a68150]/25 pt-4 bmd:flex-row bmd:gap-10 bmd:pt-6 short:pt-2">
-        <div className={body}>All Rights Reserved {SITE.name} {SITE.year}</div>
+        <div className={body}>© {SITE.year} {SITE.name}. All rights reserved.</div>
       </div>
     </footer>
   );

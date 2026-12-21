@@ -4,7 +4,7 @@ import Image from "next/image";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useLenis } from "./SmoothScroll";
 
-/** Loader (0→100 % over 2 s) → hero video plays → "JTRACE CONSTRUCTION" types in when the video ends. */
+/** Loader (0→100 % over 2 s) → hero video plays → "J-TRACE CONSTRUCTION" types in when the video ends. */
 export function Hero({ src = "/home/hero2.mp4" }) {
   const video = useRef<HTMLVideoElement>(null);
   const shadow = useRef<HTMLDivElement>(null);
@@ -62,7 +62,7 @@ export function Hero({ src = "/home/hero2.mp4" }) {
         <div className="loader fixed inset-0 z-1000 flex flex-col items-center justify-center gap-6 bg-vanilla text-golden">
           <Image
             src="/logo/logo-for-light-bg_png.png?v=20261217"
-            alt="JTrace Construction"
+            alt="J-Trace Construction"
             width={80}
             height={80}
             priority
@@ -76,7 +76,7 @@ export function Hero({ src = "/home/hero2.mp4" }) {
       )}
       <div ref={textWrap} className="absolute inset-0 z-10 flex items-end justify-center bg-transparent px-4 py-20 opacity-0 md:px-10 lg:px-14 max-md:py-10">
         <h1 ref={title} className="heading huge text-sand text-center text-[7.8vw] leading-[0.92] font-normal uppercase whitespace-nowrap max-md:text-[12vw] max-md:leading-[0.95] max-md:whitespace-normal">
-          <span className="block whitespace-nowrap md:inline">J.TRACE</span>
+          <span className="block whitespace-nowrap md:inline">J-TRACE</span>
           <span className="block whitespace-nowrap md:inline md:ml-[0.28em]">Construction</span>
         </h1>
       </div>

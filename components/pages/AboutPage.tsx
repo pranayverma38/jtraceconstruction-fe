@@ -391,7 +391,7 @@ function ContactSection() {
       <div className="wrapper flex items-start justify-between gap-10 max-lg:flex-col">
         <div className="max-w-3xl">
           <p className="kicker text-golden uppercase">Contact</p>
-          <h2 className="heading-2 text-pine-green mt-4 max-md:text-[2.25rem]">Reach out to JTrace Construction.</h2>
+          <h2 className="heading-2 text-pine-green mt-4 max-md:text-[2.25rem]">Reach out to J-Trace Construction.</h2>
         </div>
         <div className="w-1/3 max-lg:w-full">
           <ContactDetails labelClassName="text-golden" valueClassName="text-pine-green" />

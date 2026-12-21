@@ -8,8 +8,8 @@ export const CONTACT_DETAILS = {
   email: "info@jtraceconstruction.com",
   phoneDisplay: "(469) 601-4464",
   phoneHref: "tel:+14696014464",
-  address: "9514 Alta Mira Dr, Dallas, TX 75218",
-  addressUrl: "https://www.google.com/maps/search/?api=1&query=9514+Alta+Mira+Dr,+Dallas,+TX+75218",
+  address: "5728 Prospect Ave, Suite 1003, Dallas, TX 75206",
+  addressUrl: "https://www.google.com/maps/search/?api=1&query=5728+Prospect+Ave,+Suite+1003,+Dallas,+TX+75206",
 } as const;
 
 type ContactDetailsProps = {
